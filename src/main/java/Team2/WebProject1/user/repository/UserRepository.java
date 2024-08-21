@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface UserRepositoryImpl extends JpaRepository<User, Integer> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 
     // 이메일을 기준으로 유저를 찾는 메서드
     Optional<User> findByUsrEmail(String usrEmail);
