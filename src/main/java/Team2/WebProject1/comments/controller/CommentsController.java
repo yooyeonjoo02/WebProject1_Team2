@@ -23,7 +23,7 @@ public class CommentsController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Comments> getCommentById(@PathVariable int id) {
+    public ResponseEntity<Comments> getCommentById(@PathVariable("id") int id) {
         Comments comment = commentsService.getCommentById(id);
         if (comment != null) {
             return ResponseEntity.ok(comment);

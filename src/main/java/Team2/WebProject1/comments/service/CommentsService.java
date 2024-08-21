@@ -2,6 +2,7 @@ package Team2.WebProject1.comments.service;
 
 import Team2.WebProject1.comments.entity.Comments;
 import Team2.WebProject1.comments.repository.CommentsRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.Optional;
 public class CommentsService {
 
     private final CommentsRepository commentsRepository;
-
+    @Autowired
     public CommentsService(CommentsRepository commentsRepository) {
         this.commentsRepository = commentsRepository;
     }
