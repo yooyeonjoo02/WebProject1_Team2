@@ -25,7 +25,7 @@ public class Comments {
     @Column(nullable = false)
     private LocalDateTime cmt_date;
 
-    @Column(nullable = false, columnDefinition = "boolean default false")
+    @Column(nullable = false)
     private boolean is_registeration;
 /*
     @ManyToOne
