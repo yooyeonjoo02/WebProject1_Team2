@@ -47,4 +47,10 @@ public class UserService {
     public void deleteUserById(Integer id) {
         userRepository.deleteById(id);
     }
+    // 로그인 메서드 추가
+    public Optional<UserDTO> login(String email, String password) {
+        return userRepository.findByUsrEmail(email)
+                .filter(user -> password.equals(user.getUsrPassword()))
+                .map(UserMapper::toDTO);
+    }
 }

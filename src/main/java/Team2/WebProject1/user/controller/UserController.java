@@ -65,4 +65,14 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
+    // 로그인 엔드포인트 추가
+    @PostMapping("/login")
+    public ResponseEntity<UserDTO> login(@RequestParam String email, @RequestParam String password) {
+        Optional<UserDTO> userOpt = userService.login(email, password);
+        if (userOpt.isPresent()) {
+            return ResponseEntity.ok(userOpt.get());
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+    }
 }
