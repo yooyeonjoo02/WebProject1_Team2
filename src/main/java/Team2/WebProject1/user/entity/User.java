@@ -23,20 +23,20 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "usr_id", nullable = false)
-    private int id;
+    private int usrId;
 
     @Column(name = "usr_email", nullable = false, unique = true, length = 20)
-    private String email;
+    private String usrEmail;
 
     @Column(name = "usr_pw", nullable = false, length = 20)
-    private String password;
+    private String usrPassword;
 
     @Column(name = "usr_name", nullable = false, length = 20)
-    private String name;
+    private String usrName;
 
     @Column(name = "usr_phone", nullable = false, length = 20)
-    private String phone;
+    private String usrPhone;
 
     @Column(name = "usr_sports", nullable = false, length = 20)
-    private String sports;
+    private String usrSports;
 }
