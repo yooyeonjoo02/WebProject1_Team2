@@ -1,5 +1,7 @@
 package Team2.WebProject1.post.entity;
 
+import Team2.WebProject1.board.entity.Board;
+import Team2.WebProject1.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -11,9 +13,9 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Entity
-@Table(name = "posts")
+
 public class Post {
 
     @Id
@@ -33,12 +35,12 @@ public class Post {
     @Column(name = "post_updated")
     private LocalDateTime postUpdated;
 
-//    @ManyToOne
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private Users userId;
-//
-//    @ManyToOne
-//    @JoinColumn(name = "board_id", nullable = false)
-//    private Board boardId;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "board_id", nullable = false)
+    private Board board;
 
 }
