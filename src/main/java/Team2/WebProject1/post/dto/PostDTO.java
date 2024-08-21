@@ -18,6 +18,6 @@ public class PostDTO {
     private String content;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private int userId;  // 사용자 ID
-    private int boardId; // 게시판 ID
+    private int userId;
+    private int boardId;
 }
