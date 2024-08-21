@@ -27,7 +27,7 @@ public class Comments {
 
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean is_registeration = false;
-    /*
+/*
     @ManyToOne
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
