@@ -1,12 +1,15 @@
 package Team2.WebProject1.user.service;
 
+import Team2.WebProject1.user.dto.UserDTO;
 import Team2.WebProject1.user.entity.User;
+import Team2.WebProject1.user.mapper.UserMapper;
 import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
@@ -18,29 +21,30 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public Optional<User> getUserById(Integer id) {
-        return userRepository.findById(id);
+    public Optional<UserDTO> getUserById(Integer id) {
+        return userRepository.findById(id)
+                .map(UserMapper::toDTO);
     }
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public List<UserDTO> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(UserMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
-    public User createUser(User user) {
-        // 이메일 중복 체크
-        if (userRepository.findByUsrEmail(user.getUsrEmail()).isPresent()) {
-            throw new IllegalArgumentException("이 이메일은 중복된 이메일입니다.");
-        }
-        return userRepository.save(user);
+    public UserDTO createUser(UserDTO userDTO) {
+        User user = UserMapper.toEntity(userDTO);
+        User savedUser = userRepository.save(user);
+        return UserMapper.toDTO(savedUser);
     }
 
-    public User updateUser(User user) {
-        return userRepository.save(user);
+    public UserDTO updateUser(UserDTO userDTO) {
+        User user = UserMapper.toEntity(userDTO);
+        User updatedUser = userRepository.save(user);
+        return UserMapper.toDTO(updatedUser);
     }
 
     public void deleteUserById(Integer id) {
         userRepository.deleteById(id);
     }
-
-
 }
