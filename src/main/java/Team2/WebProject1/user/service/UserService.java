@@ -27,6 +27,10 @@ public class UserService {
     }
 
     public User createUser(User user) {
+        // 이메일 중복 체크
+        if (userRepository.findByUsrEmail(user.getUsrEmail()).isPresent()) {
+            throw new IllegalArgumentException("이 이메일은 중복된 이메일입니다.");
+        }
         return userRepository.save(user);
     }
 
