@@ -2,10 +2,12 @@ package Team2.WebProject1.comments.controller;
 
 import Team2.WebProject1.comments.dto.CommentsDTO;
 import Team2.WebProject1.comments.service.CommentsService;
+import Team2.WebProject1.user.dto.UserDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("/comments")
@@ -33,8 +35,18 @@ public class CommentsController {
     }
 
     @PostMapping
-    public CommentsDTO createComment(@RequestBody CommentsDTO comment) {
-        return commentsService.saveComment(comment);
+    public ResponseEntity<String> createComment(@RequestBody CommentsDTO comment, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");
+        }
+
+        // 세션에서 가져온 유저 정보를 DTO에 설정
+        comment.setUsrId(loggedInUser.getUsrId());
+
+        commentsService.saveComment(comment);
+        return ResponseEntity.ok("댓글이 성공적으로 생성되었습니다.");
     }
 
     @PutMapping("/{id}")
