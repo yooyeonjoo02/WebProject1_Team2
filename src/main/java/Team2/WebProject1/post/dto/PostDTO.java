@@ -1,5 +1,7 @@
 package Team2.WebProject1.post.dto;
 
+import Team2.WebProject1.board.entity.Board;
+import Team2.WebProject1.user.entity.User;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -14,10 +16,10 @@ import java.time.LocalDateTime;
 public class PostDTO {
 
     private int postId;
-    private String title;
-    private String content;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private int usrId;
-    private int boardId;
+    private String postName;
+    private String postContent;
+    private LocalDateTime postDate;
+    private LocalDateTime postUpdated;
+    private User user;
+    private Board board;
 }
