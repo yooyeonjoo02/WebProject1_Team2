@@ -76,9 +76,11 @@ public class UserController {
         return "user/login-form";  // 로그인 폼 페이지
     }
 
+
+
     // 로그인 처리
     @PostMapping("/login")
-    public String login(@RequestParam String email, @RequestParam String password, HttpSession session) {
+    public String login(@RequestParam("email") String email, @RequestParam("password") String password, HttpSession session) {
         Optional<UserDTO> userOpt = userService.login(email, password);
         if (userOpt.isPresent()) {
             session.setAttribute("loggedInUser", userOpt.get());
