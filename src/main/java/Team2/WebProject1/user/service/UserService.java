@@ -49,8 +49,7 @@ public class UserService {
     }
     // 로그인 메서드 추가
     public Optional<UserDTO> login(String email, String password) {
-        return userRepository.findByUsrEmail(email)
-                .filter(user -> password.equals(user.getUsrPassword()))
-                .map(UserMapper::toDTO);
+        Optional<User> userOpt = userRepository.findByUsrEmailAndUsrPassword(email, password);
+        return userOpt.map(user -> new UserDTO(user.getUsrId(), user.getUsrEmail(), user.getUsrPassword(), user.getUsrName(), user.getUsrPhone(), user.getUsrSports()));
     }
 }
