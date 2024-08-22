@@ -25,11 +25,6 @@ public class PostService {
         this.userRepository = userRepository;
     }
 
-//    @Autowired
-//    public PostService(PostRepository postRepository) {
-//        this.postRepository = postRepository;
-//    }
-
     public List<PostDTO> getAllPosts() {
         return postRepository.findAll().stream()
                 .map(PostMapper::toDTO)
@@ -82,4 +77,8 @@ public class PostService {
         // 게시글 객체를 데이터베이스에 저장
         postRepository.save(post);
     }
+
+
+
+
 }
