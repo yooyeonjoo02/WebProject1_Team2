@@ -18,4 +18,5 @@ public class PostDTO {
     private LocalDateTime postUpdated;
     private LocalDateTime postCreated;
     private int usrId;  // User ID만 포함
+    //private String usrPassword;
 }
