@@ -1,48 +1,89 @@
 package Team2.WebProject1.board.service;
 
-import Team2.WebProject1.board.repository.BoardRepository;
+import Team2.WebProject1.board.dto.BoardRequestDTO;
+import Team2.WebProject1.board.dto.BoardResponseDTO;
 import Team2.WebProject1.board.entity.Board;
+import Team2.WebProject1.board.repository.BoardRepository;
+import Team2.WebProject1.user.entity.User;
+import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BoardService {
 
-    private final BoardRepository boardRepository;
+    @Autowired
+    private BoardRepository boardRepository;
 
     @Autowired
-    public BoardService(BoardRepository boardRepository) {
-        this.boardRepository = boardRepository;
+    private UserRepository userRepository; // User 엔티티를 위한 레포지토리
+
+    @Transactional
+    public BoardResponseDTO createBoard(BoardRequestDTO requestDTO) {
+        User user = userRepository.findById(requestDTO.getUsrId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
+
+        Board board = new Board();
+        board.setBrdName(requestDTO.getBrdName());
+        board.setBrdIntro(requestDTO.getBrdIntro());
+        board.setBrdDate(requestDTO.getBrdDate());
+        board.setUser(user);
+
+        Board savedBoard = boardRepository.save(board);
+
+        return mapToResponseDTO(savedBoard);
     }
 
-    public List<Board> getBoardsByUserId(int usrId) {
-        return boardRepository.findByUsrId(usrId);
+    public List<BoardResponseDTO> getAllBoards() {
+        List<Board> boards = boardRepository.findAll();
+        return boards.stream().map(this::mapToResponseDTO).collect(Collectors.toList());
     }
 
-    public Board getBoardById(int boardId) {
-        return boardRepository.findById(boardId).orElseThrow(() -> new RuntimeException("게시판을 찾을 수 없음"));
+    public BoardResponseDTO getBoardById(int id) {
+        Board board = boardRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Board not found with ID: " + id));
+        return mapToResponseDTO(board);
     }
 
-    // 게시판 생성
-    public Board createBoard(Board board) {
-        board.setBrdDate(LocalDateTime.now());
-        return boardRepository.save(board);
+    @Transactional
+    public BoardResponseDTO updateBoard(int id, BoardRequestDTO requestDTO) {
+        Board board = boardRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Board not found with ID: " + id));
+
+        User user = userRepository.findById(requestDTO.getUsrId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
+
+        board.setBrdName(requestDTO.getBrdName());
+        board.setBrdIntro(requestDTO.getBrdIntro());
+        board.setBrdDate(requestDTO.getBrdDate());
+        board.setUser(user);
+
+        Board updatedBoard = boardRepository.save(board);
+
+        return mapToResponseDTO(updatedBoard);
     }
 
-    // 게시판 수정
-    public Board updateBoard(int boardId, Board boardDetails) {
-        Board board = getBoardById(boardId);
-        board.setBrdName(boardDetails.getBrdName());
-        board.setBrdIntro(boardDetails.getBrdIntro());
-        return boardRepository.save(board);
+    @Transactional
+    public void deleteBoard(int id) {
+        if (!boardRepository.existsById(id)) {
+            throw new IllegalArgumentException("Board not found with ID: " + id);
+        }
+        boardRepository.deleteById(id);
     }
 
-    // 게시판 삭제
-    public void deleteBoard(int boardId) {
-        Board board = getBoardById(boardId);
-        boardRepository.delete(board);
+    private BoardResponseDTO mapToResponseDTO(Board board) {
+        BoardResponseDTO responseDTO = new BoardResponseDTO();
+        responseDTO.setBoardId(board.getBoardId());
+        responseDTO.setBrdName(board.getBrdName());
+        responseDTO.setBrdIntro(board.getBrdIntro());
+        responseDTO.setBrdDate(board.getBrdDate());
+        responseDTO.setUsrId(board.getUser().getUsrId());
+        responseDTO.setUsrName(board.getUser().getUsrName()); // User 엔티티의 이름 등을 추가
+
+        return responseDTO;
     }
 }
