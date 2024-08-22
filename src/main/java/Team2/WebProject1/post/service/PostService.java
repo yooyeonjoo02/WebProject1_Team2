@@ -21,8 +21,8 @@ public class PostService {
 
     // 게시물 생성
     public Post createPost(Post post, int userId) {
-//        User user = userRepository.findById(userId).orElseThrow(()-> new IllegalArgumentException("Invalid user ID"));
-//        post.setUser(user);
+        User user = userRepository.findById(userId).orElseThrow(()-> new IllegalArgumentException("Invalid user ID"));
+        post.setUser(user);
         return postRepository.save(post);
     }
 
