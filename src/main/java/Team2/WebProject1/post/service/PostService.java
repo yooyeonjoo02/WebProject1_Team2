@@ -1,4 +1,85 @@
 package Team2.WebProject1.post.service;
 
+import Team2.WebProject1.post.dto.PostDTO;
+import Team2.WebProject1.post.entity.Post;
+import Team2.WebProject1.post.mapper.PostMapper;
+import Team2.WebProject1.post.repository.PostRepository;
+import Team2.WebProject1.user.entity.User;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import Team2.WebProject1.user.repository.UserRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
 public class PostService {
+
+    private final PostRepository postRepository;
+    private final UserRepository userRepository;
+
+    @Autowired
+    public PostService(PostRepository postRepository, UserRepository userRepository) {
+        this.postRepository = postRepository;
+        this.userRepository = userRepository;
+    }
+
+//    @Autowired
+//    public PostService(PostRepository postRepository) {
+//        this.postRepository = postRepository;
+//    }
+
+    public List<PostDTO> getAllPosts() {
+        return postRepository.findAll().stream()
+                .map(PostMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+
+    public PostDTO getPostById(int id) {
+        return postRepository.findById(id)
+                .map(PostMapper::toDTO)
+                .orElse(null);
+    }
+
+    public PostDTO savePost(PostDTO postDTO) {
+        Post post = PostMapper.toEntity(postDTO);
+        return PostMapper.toDTO(postRepository.save(post));
+    }
+
+    public PostDTO updatePost(int id, PostDTO postDetails) {
+        return postRepository.findById(id).map(post -> {
+            post.setPostName(postDetails.getPostName());
+            post.setPostContent(postDetails.getPostContent());
+            post.setPostDate(postDetails.getPostDate());
+            post.setPostUpdated(postDetails.getPostUpdated());
+            post.setPostCreated(postDetails.getPostCreated());
+            return PostMapper.toDTO(postRepository.save(post));
+        }).orElse(null);
+    }
+
+    public boolean deletePost(int id) {
+        return postRepository.findById(id).map(post -> {
+            postRepository.delete(post);
+            return true;
+        }).orElse(false);
+    }
+
+
+    @Transactional
+    public void createPost(PostDTO postDTO) {
+        // 사용자 정보를 조회
+        User user = userRepository.findById(postDTO.getUsrId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
+
+        // 새 게시글 객체 생성 및 설정
+        Post post = new Post();
+        post.setPostName(postDTO.getPostName());
+        post.setPostContent(postDTO.getPostContent());
+        post.setPostDate(postDTO.getPostDate()); // 게시글 작성일 (날짜 형식에 맞게 변환 필요)
+        post.setUser(user); // 게시글 작성자 설정
+
+        // 게시글 객체를 데이터베이스에 저장
+        postRepository.save(post);
+    }
 }
