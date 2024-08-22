@@ -18,17 +18,14 @@ public class BoardController {
     @Autowired
     private BoardService boardService;
 
-    /*@PostMapping
-    public ResponseEntity<BoardResponseDTO> createBoard(@RequestBody BoardRequestDTO requestDTO) {
-        BoardResponseDTO createdBoard = boardService.createBoard(requestDTO);
-        return ResponseEntity.ok(createdBoard);
-    }*/
-    @PostMapping("/boards")
-    public String createBoard(@ModelAttribute BoardRequestDTO boardRequestDTO, HttpSession session) {
+
+    // todo 08/22 15:53 createBoard 수정
+    @PostMapping
+    public ResponseEntity<String> createBoard(@RequestBody BoardRequestDTO boardRequestDTO, HttpSession session) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
         if (loggedInUser == null) {
-            return "redirect:/users/login";  // 로그인되지 않은 경우 로그인 페이지로 리디렉션
+            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");  // 로그인되지 않은 경우 401 Unauthorized 응답
         }
 
         // 세션에서 가져온 유저 정보를 DTO에 설정
@@ -36,7 +33,7 @@ public class BoardController {
         boardRequestDTO.setUsrName(loggedInUser.getUsrName());
 
         boardService.createBoard(boardRequestDTO);
-        return "redirect:/boards";
+        return ResponseEntity.ok("게시판 생성이 성공했습니다.");
     }
 
     @GetMapping
