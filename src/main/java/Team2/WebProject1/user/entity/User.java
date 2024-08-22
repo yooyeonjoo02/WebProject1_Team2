@@ -40,4 +40,3 @@ public class User {
     @Column(name = "usr_sports", nullable = false, length = 20)
     private String usrSports;
 }
-
