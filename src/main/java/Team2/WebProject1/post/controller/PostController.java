@@ -19,8 +19,8 @@ public class PostController {
 
     // 게시물 생성
     @PostMapping
-    public ResponseEntity<Post> createPost(@RequestBody Post post) {
-        Post createdPost = postService.createPost(post);
+    public ResponseEntity<Post> createPost(@RequestBody Post post, @RequestParam int userId) {
+        Post createdPost = postService.createPost(post, userId);
         return new ResponseEntity<>(createdPost, HttpStatus.CREATED);
     }
 
@@ -51,4 +51,6 @@ public class PostController {
         postService.deletePost(id);
         return ResponseEntity.noContent().build();
     }
+
+
 }
