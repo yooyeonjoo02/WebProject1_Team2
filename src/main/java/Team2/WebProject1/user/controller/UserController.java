@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.http.HttpSession;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -75,4 +77,22 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
         }
     }
+//    // 로그인 엔드포인트 (세션 사용)
+//    @PostMapping("/login")
+//    public ResponseEntity<UserDTO> login(@RequestParam String email, @RequestParam String password, HttpSession session) {
+//        Optional<UserDTO> userOpt = userService.login(email, password);
+//        if (userOpt.isPresent()) {
+//            session.setAttribute("user", userOpt.get());
+//            return ResponseEntity.ok(userOpt.get());
+//        } else {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+//        }
+//    }
+//
+//    // 로그아웃 엔드포인트
+//    @PostMapping("/logout")
+//    public ResponseEntity<Void> logout(HttpSession session) {
+//        session.invalidate();
+//        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+//    }
 }
