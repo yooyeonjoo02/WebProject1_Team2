@@ -31,9 +31,9 @@ public class Comments {
     @Column(nullable = false)
     private boolean registration;
 
-    @ManyToOne
-    @JoinColumn(name = "post_id", nullable = false)
-    private Post post;
+//    @ManyToOne
+//    @JoinColumn(name = "post_id", nullable = false)
+//    private Post post;
 
     @ManyToOne
     @JoinColumn(name = "usr_id", nullable = false)
