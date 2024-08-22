@@ -22,10 +22,10 @@ public class PostController {
         this.postService = postService;
     }
 
-//    @GetMapping
-//    public List<PostDTO> getAllPosts() {
-//        return postService.getAllPosts();
-//    }
+    @GetMapping
+    public List<PostDTO> getAllPosts() {
+        return postService.getAllPosts();
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<PostDTO> getPostById(@PathVariable("id") int id) {
@@ -64,15 +64,15 @@ public class PostController {
         return ResponseEntity.ok("Post creation successful.");
     }
 
-    @GetMapping("/posts")
-    public String getAllPosts(HttpSession session, Model model) {
-        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-        if (loggedInUser == null) {
-            return "redirect:/users/login"; // 로그인이 되지 않은 경우
-        }
-        model.addAttribute("posts", postService.getAllPosts());
-        return "post-list";
-    }
+//    @GetMapping("/posts")
+//    public String getAllPosts(HttpSession session, Model model) {
+//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+//        if (loggedInUser == null) {
+//            return "redirect:/users/login"; // 로그인이 되지 않은 경우
+//        }
+//        model.addAttribute("posts", postService.getAllPosts());
+//        return "post-list";
+//    }
 
 
     @PutMapping("/{id}")
