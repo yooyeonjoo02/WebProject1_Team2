@@ -1,14 +1,14 @@
 package Team2.WebProject1.post.service;
 
+import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.entity.Post;
+import Team2.WebProject1.post.mapper.PostMapper;
 import Team2.WebProject1.post.repository.PostRepository;
-import Team2.WebProject1.user.entity.User;
-import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class PostService {
@@ -16,42 +16,42 @@ public class PostService {
     private final PostRepository postRepository;
 
     @Autowired
-    public PostService(PostRepository postRepository){
+    public PostService(PostRepository postRepository) {
         this.postRepository = postRepository;
     }
 
-    @Autowired
-    private UserRepository userRepository;
-
-    // 게시물 생성
-    public Post createPost(Post post, int usrId) {
-        User user = userRepository.findById(usrId).orElseThrow(()-> new IllegalArgumentException("Invalid user ID"));
-        post.setUser(user);
-        return postRepository.save(post);
+    public List<PostDTO> getAllPosts() {
+        return postRepository.findAll().stream()
+                .map(PostMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
-    // 게시물 ID로 조회
-    public Optional<Post> getPostById(int postId) {
-        return postRepository.findById(postId);
+    public PostDTO getPostById(int id) {
+        return postRepository.findById(id)
+                .map(PostMapper::toDTO)
+                .orElse(null);
     }
 
-    // 모든 게시물 조회
-    public List<Post> getAllPosts() {
-        return postRepository.findAll();
+    public PostDTO savePost(PostDTO postDTO) {
+        Post post = PostMapper.toEntity(postDTO);
+        return PostMapper.toDTO(postRepository.save(post));
     }
 
-    // 게시물 업데이트
-    public Post updatePost(int postId, Post updatedPost) {
-        if (postRepository.existsById(postId)) {
-            updatedPost.setPostId(postId);
-            return postRepository.save(updatedPost);
-        } else {
-            return null;
-        }
+    public PostDTO updatePost(int id, PostDTO postDetails) {
+        return postRepository.findById(id).map(post -> {
+            post.setPostName(postDetails.getPostName());
+            post.setPostContent(postDetails.getPostContent());
+            post.setPostDate(postDetails.getPostDate());
+            post.setPostUpdated(postDetails.getPostUpdated());
+            post.setPostCreated(postDetails.getPostCreated());
+            return PostMapper.toDTO(postRepository.save(post));
+        }).orElse(null);
     }
 
-    // 게시물 삭제
-    public void deletePost(int postId) {
-        postRepository.deleteById(postId);
+    public boolean deletePost(int id) {
+        return postRepository.findById(id).map(post -> {
+            postRepository.delete(post);
+            return true;
+        }).orElse(false);
     }
 }

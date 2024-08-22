@@ -36,11 +36,14 @@ public class Post {
     @Column(name = "post_updated")
     private LocalDateTime postUpdated;
 
+    @Column(name = "post_created")
+    private LocalDateTime postCreated;
+
     @ManyToOne
     @JoinColumn(name = "usr_id", nullable = false)
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "board_id", nullable = false)
-    private Board board;
+//    @ManyToOne
+//    @JoinColumn(name = "board_id", nullable = false)
+//    private Board board;
 }
