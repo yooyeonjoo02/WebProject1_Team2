@@ -42,5 +42,4 @@ public class Post {
 //    @ManyToOne
 //    @JoinColumn(name = "board_id", nullable = false)
 //    private Board board;
-
 }
