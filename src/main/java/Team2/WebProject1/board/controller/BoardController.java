@@ -3,6 +3,8 @@ package Team2.WebProject1.board.controller;
 import Team2.WebProject1.board.dto.BoardRequestDTO;
 import Team2.WebProject1.board.dto.BoardResponseDTO;
 import Team2.WebProject1.board.service.BoardService;
+import Team2.WebProject1.user.dto.UserDTO;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +18,22 @@ public class BoardController {
     @Autowired
     private BoardService boardService;
 
+
+    // todo 08/22 15:53 createBoard 수정
     @PostMapping
-    public ResponseEntity<BoardResponseDTO> createBoard(@RequestBody BoardRequestDTO requestDTO) {
-        BoardResponseDTO createdBoard = boardService.createBoard(requestDTO);
-        return ResponseEntity.ok(createdBoard);
+    public ResponseEntity<String> createBoard(@RequestBody BoardRequestDTO boardRequestDTO, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");  // 로그인되지 않은 경우 401 Unauthorized 응답
+        }
+
+        // 세션에서 가져온 유저 정보를 DTO에 설정
+        boardRequestDTO.setUsrId(loggedInUser.getUsrId());
+        boardRequestDTO.setUsrName(loggedInUser.getUsrName());
+
+        boardService.createBoard(boardRequestDTO);
+        return ResponseEntity.ok("게시판 생성이 성공했습니다.");
     }
 
     @GetMapping
