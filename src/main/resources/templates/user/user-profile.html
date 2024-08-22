@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>User Profile</title>
+</head>
+<body>
+<h1>User Profile</h1>
+<p>Email: <span th:text="${user.usrEmail}"></span></p>
+<p>Name: <span th:text="${user.usrName}"></span></p>
+<p>Phone: <span th:text="${user.usrPhone}"></span></p>
+<p>Favorite Sport: <span th:text="${user.usrSports}"></span></p>
+<form th:action="@{/users/logout}" method="post">
+	<button type="submit">Logout</button>
+</form>
+</body>
+</html>

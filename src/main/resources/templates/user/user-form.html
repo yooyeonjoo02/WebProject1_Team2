@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Create User</title>
+</head>
+<body>
+<h1>Create User</h1>
+<form th:action="@{/users}" th:object="${user}" method="post">
+	<div>
+		<label for="usrEmail">Email:</label>
+		<input type="email" id="usrEmail" th:field="*{usrEmail}" required>
+	</div>
+	<div>
+		<label for="usrPassword">Password:</label>
+		<input type="password" id="usrPassword" th:field="*{usrPassword}" required>
+	</div>
+	<div>
+		<label for="usrName">Name:</label>
+		<input type="text" id="usrName" th:field="*{usrName}" required>
+	</div>
+	<div>
+		<label for="usrPhone">Phone:</label>
+		<input type="text" id="usrPhone" th:field="*{usrPhone}" required>
+	</div>
+	<div>
+		<label for="usrSports">Favorite Sport:</label>
+		<input type="text" id="usrSports" th:field="*{usrSports}" required>
+	</div>
+	<button type="submit">Create</button>
+</form>
+</body>
+</html>

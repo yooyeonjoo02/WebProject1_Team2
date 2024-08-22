@@ -15,7 +15,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
-@RestController
+@Controller
 @RequestMapping("/users")
 public class UserController {
 
@@ -73,7 +73,7 @@ public class UserController {
     // 로그인 폼 페이지
     @GetMapping("/login")
     public String loginForm() {
-        return "login-form";  // 로그인 폼 페이지
+        return "user/login-form";  // 로그인 폼 페이지
     }
 
     // 로그인 처리
@@ -101,7 +101,7 @@ public class UserController {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
         if (loggedInUser != null) {
             model.addAttribute("user", loggedInUser);
-            return "user-profile";  // 프로필 페이지
+            return "user/user-profile";  // 프로필 페이지
         } else {
             return "redirect:/users/login";  // 로그인되지 않은 경우 로그인 페이지로 리디렉션
         }
