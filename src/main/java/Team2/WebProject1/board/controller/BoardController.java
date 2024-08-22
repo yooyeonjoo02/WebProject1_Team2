@@ -18,6 +18,11 @@ public class BoardController {
     @Autowired
     private BoardService boardService;
 
+    /*@PostMapping
+    public ResponseEntity<BoardResponseDTO> createBoard(@RequestBody BoardRequestDTO requestDTO) {
+        BoardResponseDTO createdBoard = boardService.createBoard(requestDTO);
+        return ResponseEntity.ok(createdBoard);
+    }*/
     @PostMapping("/boards")
     public String createBoard(@ModelAttribute BoardRequestDTO boardRequestDTO, HttpSession session) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
