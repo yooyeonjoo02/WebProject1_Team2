@@ -1,6 +1,6 @@
 package Team2.WebProject1.comments.controller;
 
-import Team2.WebProject1.comments.entity.Comments;
+import Team2.WebProject1.comments.dto.CommentsDTO;
 import Team2.WebProject1.comments.service.CommentsService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,13 +18,13 @@ public class CommentsController {
     }
 
     @GetMapping
-    public List<Comments> getAllComments() {
+    public List<CommentsDTO> getAllComments() {
         return commentsService.getAllComments();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Comments> getCommentById(@PathVariable("id") int id) {
-        Comments comment = commentsService.getCommentById(id);
+    public ResponseEntity<CommentsDTO> getCommentById(@PathVariable("id") int id) {
+        CommentsDTO comment = commentsService.getCommentById(id);
         if (comment != null) {
             return ResponseEntity.ok(comment);
         } else {
@@ -33,13 +33,13 @@ public class CommentsController {
     }
 
     @PostMapping
-    public Comments createComment(@RequestBody Comments comment) {
+    public CommentsDTO createComment(@RequestBody CommentsDTO comment) {
         return commentsService.saveComment(comment);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Comments> updateComment(@PathVariable int id, @RequestBody Comments commentDetails) {
-        Comments updatedComment = commentsService.updateComment(id, commentDetails);
+    public ResponseEntity<CommentsDTO> updateComment(@PathVariable int id, @RequestBody CommentsDTO commentDetails) {
+        CommentsDTO updatedComment = commentsService.updateComment(id, commentDetails);
         if (updatedComment != null) {
             return ResponseEntity.ok(updatedComment);
         } else {
