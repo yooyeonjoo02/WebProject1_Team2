@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
-
 import java.util.List;
 
 @RestController
@@ -37,11 +36,6 @@ public class PostController {
         }
     }
 
-//    @PostMapping
-//    public PostDTO createPost(@RequestBody PostDTO post) {
-//        return postService.savePost(post);
-//    }
-
     @PostMapping
     public ResponseEntity<String> createPost(@RequestBody PostDTO postDTO, HttpSession session) {
         // 세션에서 로그인된 사용자 정보 가져오기
@@ -64,17 +58,6 @@ public class PostController {
         return ResponseEntity.ok("Post creation successful.");
     }
 
-//    @GetMapping("/posts")
-//    public String getAllPosts(HttpSession session, Model model) {
-//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-//        if (loggedInUser == null) {
-//            return "redirect:/users/login"; // 로그인이 되지 않은 경우
-//        }
-//        model.addAttribute("posts", postService.getAllPosts());
-//        return "post-list";
-//    }
-
-
     @PutMapping("/{id}")
     public ResponseEntity<PostDTO> updatePost(@PathVariable int id, @RequestBody PostDTO postDetails) {
         PostDTO updatedPost = postService.updatePost(id, postDetails);
@@ -92,9 +75,5 @@ public class PostController {
         } else {
             return ResponseEntity.notFound().build();
         }
-
-
-
-
     }
 }
