@@ -18,6 +18,6 @@ public class PostDTO {
     private String content;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private int userId;
+    private int usrId;
     private int boardId;
 }

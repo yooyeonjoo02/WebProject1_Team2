@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 
+
 public class Post {
 
     @Id
@@ -36,7 +37,7 @@ public class Post {
     private LocalDateTime postUpdated;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "usr_id", nullable = false)
     private User user;
 
     @ManyToOne

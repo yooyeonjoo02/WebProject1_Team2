@@ -19,8 +19,8 @@ public class PostController {
 
     // 게시물 생성
     @PostMapping
-    public ResponseEntity<Post> createPost(@RequestBody Post post, @RequestParam int userId) {
-        Post createdPost = postService.createPost(post, userId);
+    public ResponseEntity<Post> createPost(@RequestBody Post post, @RequestParam int usrId) {
+        Post createdPost = postService.createPost(post, usrId);
         return new ResponseEntity<>(createdPost, HttpStatus.CREATED);
     }
 
