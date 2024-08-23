@@ -1,4 +1,5 @@
 package Team2.WebProject1.post.service;
+import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.entity.Post;
 import Team2.WebProject1.post.mapper.PostMapper;
@@ -29,21 +30,30 @@ public class PostService {
 //                .map(PostMapper::toDTO)
 //                .collect(Collectors.toList());
 //    }
+
     public List<PostDTO> getAllPostsByBoardId(int boardId) {
-        // 리포지토리에서 특정 게시판의 게시물들을 조회
+        // Board 엔티티를 생성하거나 가져오기
+        Board board = new Board();
+        board.setBoardId(boardId);
+
+        // Board 엔티티를 사용하여 게시물 조회
         List<Post> posts = postRepository.findByBoardId(boardId);
 
-        // Entity를 DTO로 변환 (예: Post -> PostDTO)
+        // DTO로 변환
         return posts.stream()
-                .map(post -> new PostDTO(post))
+                .map(PostDTO::new)
                 .collect(Collectors.toList());
     }
 
     public PostDTO getPostById(int boardId, int postId) {
-        // 리포지토리에서 boardId와 postId에 해당하는 게시물을 조회
+        // Board 엔티티를 생성하거나 가져오기
+        Board board = new Board();
+        board.setBoardId(boardId);
+
+        // Board 엔티티와 postId를 사용하여 게시물 조회
         Optional<Post> post = postRepository.findByBoardIdAndId(boardId, postId);
 
-        // 게시물이 존재하면 DTO로 변환 후 반환
+        // DTO로 변환
         return post.map(PostDTO::new).orElse(null);
     }
 
