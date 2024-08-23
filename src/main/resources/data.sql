@@ -15,7 +15,7 @@ VALUES ('Basketball Insights', 'All about basketball strategies', '2024-08-23 11
 
 INSERT INTO Board (brd_name, brd_intro, brd_date, usr_id)
 VALUES ('Tennis Talk', 'Talk about the latest tennis matches', '2024-08-23 12:00:00', 3);
-
+/*
 INSERT INTO Posts (post_name, post_content, post_date, post_updated, post_created, usr_id)
 VALUES ('Football Training Tips', 'Learn the best football training techniques from experts.', '2024-08-23 09:00:00', '2024-08-23 09:30:00', '2024-08-23 09:00:00', 1);
 
@@ -37,3 +37,4 @@ VALUES ('Very informative post on tactics.', '2024-08-24 11:00:00', true, 3, 2);
 
 INSERT INTO Comments (content, date, registration, usr_id, post_id)
 VALUES ('Thanks for the techniques! Very helpful.', '2024-08-25 12:00:00', true, 1, 3);
+*/
