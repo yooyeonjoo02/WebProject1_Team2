@@ -1,4 +1,4 @@
-package Team2.WebProject1.board.controller;
+/*package Team2.WebProject1.board.controller;
 
 import Team2.WebProject1.board.dto.BoardRequestDTO;
 import Team2.WebProject1.board.dto.BoardResponseDTO;
@@ -61,4 +61,4 @@ public class BoardController {
         boardService.deleteBoard(id);
         return ResponseEntity.noContent().build();
     }
-}
+}*/

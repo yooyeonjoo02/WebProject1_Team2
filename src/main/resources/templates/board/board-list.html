@@ -21,9 +21,9 @@
     </thead>
     <tbody>
     <tr th:each="board : ${boards}">
-        <td th:text="${board.boardId}"></td>
-        <td th:text="${board.brdName}"></td>
-        <td th:text="${board.brdIntro}"></td>
+        <td th:text="${board.boardId}">1</td>
+        <td th:text="${board.brdName}">스포츠 명칭입니다.</td>
+        <td th:text="${board.brdIntro}">스포츠 게시판입니다.</td>
         <td th:text="${#dates.format(board.brdDate, 'yyyy-MM-dd HH:mm')}"></td>
         <td th:text="${board.usrName}"></td>
         <td>
@@ -38,3 +38,5 @@
 <a href="/boards/new">Create New Board</a>
 </body>
 </html>
+
+

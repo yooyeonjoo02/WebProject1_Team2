@@ -1,18 +1,18 @@
 package Team2.WebProject1.board.service;
 
-import Team2.WebProject1.board.dto.BoardRequestDTO;
-import Team2.WebProject1.board.dto.BoardResponseDTO;
+import Team2.WebProject1.board.dto.AddBoardRequest;
+import Team2.WebProject1.board.dto.UpdateBoardRequest;
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.board.repository.BoardRepository;
-import Team2.WebProject1.user.entity.User;
 import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
+@RequiredArgsConstructor
 @Service
 public class BoardService {
 
@@ -22,7 +22,34 @@ public class BoardService {
     @Autowired
     private UserRepository userRepository; // User 엔티티를 위한 레포지토리
 
+    public Board save(AddBoardRequest requestDTO) {
+        return boardRepository.save(requestDTO.toEntity());
+    }
+
+    public List<Board> findAll() {
+        return boardRepository.findAll();
+    }
+
+    public Board findById(int id) {
+        return boardRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(id + "를 찾을 수 없습니다."));
+    }
+
+    public void delete(int id) {
+        boardRepository.deleteById(id);
+    }
+
     @Transactional
+    public Board update(int id, UpdateBoardRequest request) {
+        Board board = boardRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(id + "를 찾을 수 없습니다."));
+
+        board.update(request.getTitle(), request.getContent());
+
+        return board;
+    }
+
+    /*@Transactional
     public BoardResponseDTO createBoard(BoardRequestDTO requestDTO) {
         User user = userRepository.findById(requestDTO.getUsrId())
                 .orElseThrow(() -> new IllegalArgumentException("유효하지 않은 사용자입니다."));
@@ -85,6 +112,6 @@ public class BoardService {
         responseDTO.setUsrName(board.getUser().getUsrName()); // User 엔티티의 이름 등을 추가
 
         return responseDTO;
-    }
+    }*/
 
 }

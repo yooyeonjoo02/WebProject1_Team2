@@ -1,4 +1,4 @@
-package Team2.WebProject1.board.dto;
+/*package Team2.WebProject1.board.dto;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -14,4 +14,4 @@ public class BoardRequestDTO {
     private LocalDateTime brdDate;
     private int usrId; // User 엔티티의 ID
     private String usrName;
-}
+}*/
