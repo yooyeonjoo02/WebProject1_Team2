@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpSession;
+import Team2.WebProject1.post.dto.PostDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +25,13 @@ public class UserController {
     @Autowired
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    // 회원가입 폼 페이지로 이동하는 메서드
+    @GetMapping("/register")
+    public String registerForm(Model model) {
+        model.addAttribute("user", new UserDTO());
+        return "user/register-form";  // 회원가입 폼 페이지
     }
 
     @PostMapping
@@ -107,8 +115,8 @@ public class UserController {
             model.addAttribute("user", loggedInUser);
 
             // 유저가 쓴 게시글 리스트 추가
-//            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
-//            model.addAttribute("userPosts", userPosts);
+            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
+            model.addAttribute("userPosts", userPosts);
 
             return "user/user-profile";  // 프로필 페이지
         } else {
