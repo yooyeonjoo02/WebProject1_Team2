@@ -46,7 +46,7 @@ public class PostService {
             post.setPostContent(postDetails.getPostContent());
             post.setPostDate(postDetails.getPostDate());
             post.setPostUpdated(postDetails.getPostUpdated());
-            post.setPostCreated(postDetails.getPostCreated());
+//            post.setPostCreated(postDetails.getPostCreated());
             return PostMapper.toDTO(postRepository.save(post));
         }).orElse(null);
     }

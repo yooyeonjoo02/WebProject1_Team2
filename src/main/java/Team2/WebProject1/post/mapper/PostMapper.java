@@ -15,7 +15,7 @@ public class PostMapper {
                 .postUpdated(postDTO.getPostUpdated())
 //                .postCreated(postDTO.getPostCreated())
                 .user(User.builder().usrId(postDTO.getUsrId()).build())  // usrId를 User로 변환
-                .board(Board.builder().boardId(postDTO.getBoardId()).build())
+//                .board(Board.builder().boardId(postDTO.getBoardId()).build())
                 .build();
     }
 
