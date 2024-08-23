@@ -37,7 +37,7 @@ public class UserService {
         User savedUser = userRepository.save(user);
         return UserMapper.toDTO(savedUser);
     }
-
+    //todo 유저업데이트시 이메일 중복에 의해 작동 안하는 이슈 발생
     public UserDTO updateUser(UserDTO userDTO) {
         User user = UserMapper.toEntity(userDTO);
         User updatedUser = userRepository.save(user);
@@ -52,4 +52,20 @@ public class UserService {
         Optional<User> userOpt = userRepository.findByUsrEmailAndUsrPassword(email, password);
         return userOpt.map(user -> new UserDTO(user.getUsrId(), user.getUsrEmail(), user.getUsrPassword(), user.getUsrName(), user.getUsrPhone(), user.getUsrSports()));
     }
+    //유저가 쓴 게시글 받아오는 메소드 추가
+    public List<PostDTO> getUserPosts(int usrId) {
+        List<Post> posts = postRepository.findByUsrId(usrId);
+        return posts.stream()
+                .map(post -> PostDTO.builder()
+                        .postId(post.getPostId())
+                        .postName(post.getPostName())
+                        .postContent(post.getPostContent())
+                        .postDate(post.getPostDate())
+                        .postUpdated(post.getPostUpdated())
+                        .postCreated(post.getPostCreated())
+                        .usrId(post.getUsrId())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
 }
