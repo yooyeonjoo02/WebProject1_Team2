@@ -101,8 +101,15 @@ public class UserController {
     @GetMapping("/profile")
     public String userProfile(HttpSession session, Model model) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
         if (loggedInUser != null) {
+            // 유저 정보 추가
             model.addAttribute("user", loggedInUser);
+
+            // 유저가 쓴 게시글 리스트 추가
+//            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
+//            model.addAttribute("userPosts", userPosts);
+
             return "user/user-profile";  // 프로필 페이지
         } else {
             return "redirect:/users/login";  // 로그인되지 않은 경우 로그인 페이지로 리디렉션
