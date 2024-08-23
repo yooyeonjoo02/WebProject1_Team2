@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/posts/{postId}/comments/view")
+@RequestMapping("/posts/{postId}/comments")
 public class CommentsViewController {
 
     private final CommentsService commentsService;
@@ -18,7 +18,7 @@ public class CommentsViewController {
         this.commentsService = commentsService;
     }
 
-    @GetMapping
+    @GetMapping("/view")
     public String getCommentsPage(@PathVariable("postId") int postId, Model model) {
         List<CommentsDTO> comments = commentsService.getAllCommentsByPostId(postId);
         model.addAttribute("comments", comments);

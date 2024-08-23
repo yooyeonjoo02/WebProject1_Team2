@@ -6,6 +6,7 @@
 <body>
 <h1>Comments for Post ID: <span th:text="${postId}"></span></h1>
 
+<!-- 'view' 부분을 제거하여 올바른 경로로 수정 -->
 <a th:href="@{/posts/{postId}/comments/new(postId=${postId})}">Add New Comment</a>
 
 <ul>
