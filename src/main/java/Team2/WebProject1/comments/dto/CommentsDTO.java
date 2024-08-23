@@ -17,4 +17,5 @@ public class CommentsDTO {
     private LocalDateTime date;
     private boolean registration;
     private int usrId;  // User 대신 usrId만 포함
+    private int postId;  // post ID 추가
 }
