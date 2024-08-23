@@ -1,5 +1,4 @@
 package Team2.WebProject1.post.controller;
-
 import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.service.PostService;
 import Team2.WebProject1.user.dto.UserDTO;
@@ -8,8 +7,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
-
-
 import java.util.List;
 
 @RestController
@@ -22,28 +19,44 @@ public class PostController {
         this.postService = postService;
     }
 
+    // ---------------------------------------------------------------------------------
+    // 모든 게시글 가져오기
     @GetMapping
     public List<PostDTO> getAllPosts() {
         return postService.getAllPosts();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<PostDTO> getPostById(@PathVariable("id") int id) {
-        PostDTO post = postService.getPostById(id);
+    // boardId로 게시글 가져오기
+    @GetMapping("/boards/{boardId}/posts")
+    public List<PostDTO> getAllPostsByBoardId(@PathVariable("boardId") int boardId) {
+        return postService.getAllPostsByBoardId(boardId);
+    }
+//
+//    // 게시판에 있는 특정 게시글 가져오기
+//    @GetMapping("/boards/{boardId}/posts/{postId}")
+//    public ResponseEntity<PostDTO> getPostById(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
+//        PostDTO post = postService.getPostById(boardId, postId);
+//        if (post != null) {
+//            return ResponseEntity.ok(post);
+//        } else {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
+
+    // 특정 게시글 가져오기
+    @GetMapping("/{postId}")
+    public ResponseEntity<PostDTO> getPostById(@PathVariable("postId") int postId) {
+        PostDTO post = postService.getPostById(postId);
         if (post != null) {
             return ResponseEntity.ok(post);
         } else {
             return ResponseEntity.notFound().build();
         }
     }
+    //------------------------------------------------------------------------------
 
-//    @PostMapping
-//    public PostDTO createPost(@RequestBody PostDTO post) {
-//        return postService.savePost(post);
-//    }
-
-    @PostMapping
-    public ResponseEntity<String> createPost(@RequestBody PostDTO postDTO, HttpSession session) {
+    @PostMapping("/boards/{boardId}/posts")
+    public ResponseEntity<String> createPost(@PathVariable("boardId") int boardId, @RequestBody PostDTO postDTO, HttpSession session) {
         // 세션에서 로그인된 사용자 정보 가져오기
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
@@ -56,24 +69,18 @@ public class PostController {
         // 세션에서 가져온 유저 정보를 DTO에 설정
         postDTO.setUsrId(loggedInUser.getUsrId());
         //postDTO.setUsrName(loggedInUser.getUsrName());
+        postDTO.setBoardId(boardId);
 
         // 게시글 생성 서비스 호출
         postService.createPost(postDTO);
 
         // 성공 메시지와 함께 200 OK 응답 반환
-        return ResponseEntity.ok("Post creation successful.");
+        return ResponseEntity.ok("게시글이 성공적으로 생성되었습니다.");
     }
 
-//    @GetMapping("/posts")
-//    public String getAllPosts(HttpSession session, Model model) {
-//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-//        if (loggedInUser == null) {
-//            return "redirect:/users/login"; // 로그인이 되지 않은 경우
-//        }
-//        model.addAttribute("posts", postService.getAllPosts());
-//        return "post-list";
-//    }
 
+
+    //-----------------------------------------------------------------------------------------------
 
     @PutMapping("/{id}")
     public ResponseEntity<PostDTO> updatePost(@PathVariable int id, @RequestBody PostDTO postDetails) {
@@ -92,9 +99,5 @@ public class PostController {
         } else {
             return ResponseEntity.notFound().build();
         }
-
-
-
-
     }
 }
