@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Comment</title>
+</head>
+<body>
+<h1>Edit Comment</h1>
+<form th:action="@{/posts/{postId}/comments/{id}(postId=${postId}, id=${comment.commentId})}" method="post">
+    <input type="hidden" name="_method" value="put"/>
+    <textarea name="content" th:field="*{content}"></textarea>
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>
