@@ -4,6 +4,7 @@ import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.entity.Post;
 import Team2.WebProject1.post.mapper.PostMapper;
 import Team2.WebProject1.post.repository.PostRepository;
+import Team2.WebProject1.board.repository.BoardRepository;
 import Team2.WebProject1.user.entity.User;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,11 +19,13 @@ public class PostService {
 
     private final PostRepository postRepository;
     private final UserRepository userRepository;
+    private final BoardRepository boardRepository;
 
     @Autowired
-    public PostService(PostRepository postRepository, UserRepository userRepository) {
+    public PostService(PostRepository postRepository, UserRepository userRepository, BoardRepository boardRepository) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
+        this.boardRepository = boardRepository;
     }
 
 
@@ -93,21 +96,26 @@ public class PostService {
         }).orElse(false);
     }
 
-
     @Transactional
     public void createPost(PostDTO postDTO) {
         // 사용자 정보를 조회
         User user = userRepository.findById(postDTO.getUsrId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
 
+        // Board 엔티티를 boardId를 통해 조회
+        Board board = boardRepository.findById(postDTO.getBoardId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid board ID"));
+
         // 새 게시글 객체 생성 및 설정
         Post post = new Post();
         post.setPostName(postDTO.getPostName());
         post.setPostContent(postDTO.getPostContent());
-        post.setPostDate(postDTO.getPostDate()); // 게시글 작성일 (날짜 형식에 맞게 변환 필요)
+        post.setPostDate(postDTO.getPostDate()); // 게시글 작성일
         post.setUser(user); // 게시글 작성자 설정
+        post.setBoard(board); // 게시글이 속한 게시판 설정
 
         // 게시글 객체를 데이터베이스에 저장
         postRepository.save(post);
     }
+
 }
