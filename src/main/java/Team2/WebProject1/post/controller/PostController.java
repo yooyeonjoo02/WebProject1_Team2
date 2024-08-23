@@ -55,8 +55,8 @@ public class PostController {
     }
     //------------------------------------------------------------------------------
 
-    @PostMapping
-    public ResponseEntity<String> createPost(@RequestBody PostDTO postDTO, HttpSession session) {
+    @PostMapping("/boards/{boardId}/posts")
+    public ResponseEntity<String> createPost(@PathVariable("boardId") int boardId, @RequestBody PostDTO postDTO, HttpSession session) {
         // 세션에서 로그인된 사용자 정보 가져오기
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
@@ -69,13 +69,18 @@ public class PostController {
         // 세션에서 가져온 유저 정보를 DTO에 설정
         postDTO.setUsrId(loggedInUser.getUsrId());
         //postDTO.setUsrName(loggedInUser.getUsrName());
+        postDTO.setBoardId(boardId);
 
         // 게시글 생성 서비스 호출
         postService.createPost(postDTO);
 
         // 성공 메시지와 함께 200 OK 응답 반환
-        return ResponseEntity.ok("Post creation successful.");
+        return ResponseEntity.ok("게시글이 성공적으로 생성되었습니다.");
     }
+
+
+
+    //-----------------------------------------------------------------------------------------------
 
     @PutMapping("/{id}")
     public ResponseEntity<PostDTO> updatePost(@PathVariable int id, @RequestBody PostDTO postDetails) {

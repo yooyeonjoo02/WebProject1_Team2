@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface PostRepository extends JpaRepository<Post, Integer> {
     // 특정 게시판의 모든 게시물 가져오기
-    List<Post> findByBoardId(int boardId);
+    List<Post> findByBoard_BoardId(int boardId);
 
 
 

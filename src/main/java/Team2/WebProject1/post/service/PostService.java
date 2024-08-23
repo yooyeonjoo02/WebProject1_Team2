@@ -41,7 +41,7 @@ public class PostService {
 //        board.setBoardId(boardId);
 
         // Board 엔티티를 사용하여 게시글 조회
-        List<Post> posts = postRepository.findByBoardId(boardId);
+        List<Post> posts = postRepository.findByBoard_BoardId(boardId);
 
         // DTO로 변환
         return posts.stream()
