@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpSession;
+import Team2.WebProject1.post.dto.PostDTO;
 
 import java.util.List;
 import java.util.Optional;

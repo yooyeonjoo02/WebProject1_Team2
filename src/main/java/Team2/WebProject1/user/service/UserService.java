@@ -10,15 +10,20 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import Team2.WebProject1.post.entity.Post;
+import Team2.WebProject1.post.dto.PostDTO;
+import Team2.WebProject1.post.repository.PostRepository;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PostRepository postRepository;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PostRepository postRepository) {
         this.userRepository = userRepository;
+        this.postRepository = postRepository;
     }
 
     public Optional<UserDTO> getUserById(Integer id) {
@@ -52,9 +57,10 @@ public class UserService {
         Optional<User> userOpt = userRepository.findByUsrEmailAndUsrPassword(email, password);
         return userOpt.map(user -> new UserDTO(user.getUsrId(), user.getUsrEmail(), user.getUsrPassword(), user.getUsrName(), user.getUsrPhone(), user.getUsrSports()));
     }
-    //유저가 쓴 게시글 받아오는 메소드 추가
+
+    // 유저가 쓴 게시글 받아오는 메소드 추가
     public List<PostDTO> getUserPosts(int usrId) {
-        List<Post> posts = postRepository.findByUsrId(usrId);
+        List<Post> posts = postRepository.findByUser_UsrId(usrId);
         return posts.stream()
                 .map(post -> PostDTO.builder()
                         .postId(post.getPostId())
@@ -62,8 +68,8 @@ public class UserService {
                         .postContent(post.getPostContent())
                         .postDate(post.getPostDate())
                         .postUpdated(post.getPostUpdated())
-                        .postCreated(post.getPostCreated())
-                        .usrId(post.getUsrId())
+//                        .postCreated(post.getPostCreated())
+//                        .usrId(post.getUsrId())
                         .build())
                 .collect(Collectors.toList());
     }
