@@ -12,7 +12,7 @@ public interface PostRepository extends JpaRepository<Post, Integer> {
     // 특정 게시판의 모든 게시물 가져오기
     List<Post> findByBoard_BoardId(int boardId);
 
-    List<Post> findByUsrId(int usrId);
+    List<Post> findByUser_UsrId(int usrId);
 
 
 
