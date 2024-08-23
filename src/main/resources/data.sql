@@ -15,17 +15,19 @@ VALUES ('Basketball Insights', 'All about basketball strategies', '2024-08-23 11
 
 INSERT INTO Board (brd_name, brd_intro, brd_date, usr_id)
 VALUES ('Tennis Talk', 'Talk about the latest tennis matches', '2024-08-23 12:00:00', 3);
-/*
-INSERT INTO Posts (post_name, post_content, post_date, post_updated, post_created, usr_id)
-VALUES ('Football Training Tips', 'Learn the best football training techniques from experts.', '2024-08-23 09:00:00', '2024-08-23 09:30:00', '2024-08-23 09:00:00', 1);
 
+-- 'Football Training Tips' 포스트는 'Football Forum' 보드(1)에 속함
+INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, board_id)
+VALUES ('Football Training Tips', 'Learn the best football training techniques from experts.', '2024-08-23 09:00:00', '2024-08-23 09:30:00', 1, 1);
 
-INSERT INTO Posts (post_name, post_content, post_date, post_updated, post_created, usr_id)
-VALUES ('Basketball Tactics', 'Advanced tactics for winning basketball games.', '2024-08-24 10:00:00', '2024-08-24 10:15:00', '2024-08-24 10:00:00', 2);
+-- 'Basketball Tactics' 포스트는 'Basketball Insights' 보드(2)에 속함
+INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, board_id)
+VALUES ('Basketball Tactics', 'Advanced tactics for winning basketball games.', '2024-08-24 10:00:00', '2024-08-24 10:15:00', 2, 2);
 
+-- 'Tennis Techniques' 포스트는 'Tennis Talk' 보드(3)에 속함
+INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, board_id)
+VALUES ('Tennis Techniques', 'Mastering tennis techniques for beginners.', '2024-08-25 11:00:00', '2024-08-25 11:20:00', 3, 3);
 
-INSERT INTO Posts (post_name, post_content, post_date, post_updated, post_created, usr_id)
-VALUES ('Tennis Techniques', 'Mastering tennis techniques for beginners.', '2024-08-25 11:00:00', '2024-08-25 11:20:00', '2024-08-25 11:00:00', 3);
 
 INSERT INTO Comments (content, date, registration, usr_id, post_id)
 VALUES ('Great tips! I will try them out.', '2024-08-23 10:00:00', true, 2, 1);
@@ -37,4 +39,4 @@ VALUES ('Very informative post on tactics.', '2024-08-24 11:00:00', true, 3, 2);
 
 INSERT INTO Comments (content, date, registration, usr_id, post_id)
 VALUES ('Thanks for the techniques! Very helpful.', '2024-08-25 12:00:00', true, 1, 3);
-*/
+
