@@ -1,7 +1,5 @@
 package Team2.WebProject1.post.dto;
-
 import lombok.*;
-
 import java.time.LocalDateTime;
 
 @Getter
@@ -16,7 +14,8 @@ public class PostDTO {
     private String postContent;
     private LocalDateTime postDate;
     private LocalDateTime postUpdated;
-    private LocalDateTime postCreated;
+//    private LocalDateTime postCreated;
     private int usrId;  // User ID만 포함
+    private int boardId;
     //private String usrPassword;
 }

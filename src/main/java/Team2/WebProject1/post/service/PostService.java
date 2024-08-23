@@ -1,5 +1,4 @@
 package Team2.WebProject1.post.service;
-
 import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.entity.Post;
 import Team2.WebProject1.post.mapper.PostMapper;
@@ -9,7 +8,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import Team2.WebProject1.user.repository.UserRepository;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -77,8 +75,4 @@ public class PostService {
         // 게시글 객체를 데이터베이스에 저장
         postRepository.save(post);
     }
-
-
-
-
 }

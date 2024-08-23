@@ -1,5 +1,4 @@
 package Team2.WebProject1.post.controller;
-
 import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.service.PostService;
 import Team2.WebProject1.user.dto.UserDTO;
@@ -8,7 +7,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
-
 import java.util.List;
 
 @RestController

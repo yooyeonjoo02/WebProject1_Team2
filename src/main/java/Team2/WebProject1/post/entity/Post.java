@@ -1,10 +1,8 @@
 package Team2.WebProject1.post.entity;
-
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -15,7 +13,6 @@ import java.time.LocalDateTime;
 @Entity
 @Builder
 @Table(name = "Posts")
-
 
 public class Post {
 
@@ -36,14 +33,14 @@ public class Post {
     @Column(name = "post_updated")
     private LocalDateTime postUpdated;
 
-    @Column(name = "post_created")
-    private LocalDateTime postCreated;
+//    @Column(name = "post_created")
+//    private LocalDateTime postCreated;
 
     @ManyToOne
     @JoinColumn(name = "usr_id", nullable = false)
     private User user;
 
-//    @ManyToOne
-//    @JoinColumn(name = "board_id", nullable = false)
-//    private Board board;
+    @ManyToOne
+    @JoinColumn(name = "board_id", nullable = false)
+    private Board board;
 }
