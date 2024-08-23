@@ -37,12 +37,12 @@ public class UserService {
         User savedUser = userRepository.save(user);
         return UserMapper.toDTO(savedUser);
     }
-
-    public UserDTO updateUser(UserDTO userDTO) {
-        User user = UserMapper.toEntity(userDTO);
-        User updatedUser = userRepository.save(user);
-        return UserMapper.toDTO(updatedUser);
-    }
+    //todo 유저업데이트시 이메일 중복에 의해 작동 안하는 이슈 발생
+//    public UserDTO updateUser(UserDTO userDTO) {
+//        User user = UserMapper.toEntity(userDTO);
+//        User updatedUser = userRepository.save(user);
+//        return UserMapper.toDTO(updatedUser);
+//    }
 
     public void deleteUserById(Integer id) {
         userRepository.deleteById(id);
