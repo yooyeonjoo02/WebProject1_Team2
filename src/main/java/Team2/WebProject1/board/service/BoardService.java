@@ -25,7 +25,7 @@ public class BoardService {
     @Transactional
     public BoardResponseDTO createBoard(BoardRequestDTO requestDTO) {
         User user = userRepository.findById(requestDTO.getUsrId())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
+                .orElseThrow(() -> new IllegalArgumentException("유효하지 않은 사용자입니다."));
 
         Board board = new Board();
         board.setBrdName(requestDTO.getBrdName());
@@ -45,17 +45,17 @@ public class BoardService {
 
     public BoardResponseDTO getBoardById(int id) {
         Board board = boardRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Board not found with ID: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(id +"ID로 게시판을 찾을 수 없습니다."));
         return mapToResponseDTO(board);
     }
 
     @Transactional
     public BoardResponseDTO updateBoard(int id, BoardRequestDTO requestDTO) {
         Board board = boardRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Board not found with ID: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(id +"ID로 게시판을 찾을 수 없습니다."));
 
         User user = userRepository.findById(requestDTO.getUsrId())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
+                .orElseThrow(() -> new IllegalArgumentException("유효하지 않은 사용자입니다."));
 
         board.setBrdName(requestDTO.getBrdName());
         board.setBrdIntro(requestDTO.getBrdIntro());
@@ -70,7 +70,7 @@ public class BoardService {
     @Transactional
     public void deleteBoard(int id) {
         if (!boardRepository.existsById(id)) {
-            throw new IllegalArgumentException("Board not found with ID: " + id);
+            throw new IllegalArgumentException(id +"ID로 게시판을 찾을 수 없습니다.");
         }
         boardRepository.deleteById(id);
     }
