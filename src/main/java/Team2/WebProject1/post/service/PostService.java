@@ -25,18 +25,22 @@ public class PostService {
         this.userRepository = userRepository;
     }
 
-//    public List<PostDTO> getAllPosts() {
-//        return postRepository.findAll().stream()
-//                .map(PostMapper::toDTO)
-//                .collect(Collectors.toList());
-//    }
 
+    //-------------------------------------------------------------------------
+    // 모든 게시글 가져오기
+    public List<PostDTO> getAllPosts() {
+        return postRepository.findAll().stream()
+                .map(PostMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+
+    // 해당 게시판의 모든 게시글 가져오기
     public List<PostDTO> getAllPostsByBoardId(int boardId) {
-        // Board 엔티티를 생성하거나 가져오기
-        Board board = new Board();
-        board.setBoardId(boardId);
+//        // Board 엔티티를 생성하거나 가져오기
+//        Board board = new Board();
+//        board.setBoardId(boardId);
 
-        // Board 엔티티를 사용하여 게시물 조회
+        // Board 엔티티를 사용하여 게시글 조회
         List<Post> posts = postRepository.findByBoardId(boardId);
 
         // DTO로 변환
@@ -45,23 +49,26 @@ public class PostService {
                 .collect(Collectors.toList());
     }
 
-    public PostDTO getPostById(int boardId, int postId) {
-        // Board 엔티티를 생성하거나 가져오기
-        Board board = new Board();
-        board.setBoardId(boardId);
-
-        // Board 엔티티와 postId를 사용하여 게시물 조회
-        Optional<Post> post = postRepository.findByBoardIdAndId(boardId, postId);
-
-        // DTO로 변환
-        return post.map(PostDTO::new).orElse(null);
-    }
-
-//    public PostDTO getPostById(int id) {
-//        return postRepository.findById(id)
-//                .map(PostMapper::toDTO)
-//                .orElse(null);
+//    // 해당 게시판의 해당 postId 게시글 가져오기
+//    public PostDTO getPostById(int boardId, int postId) {
+////        // Board 엔티티를 생성하거나 가져오기
+////        Board board = new Board();
+////        board.setBoardId(boardId);
+//
+//        // Board 엔티티와 postId를 사용하여 게시물 조회
+//        Optional<Post> post = postRepository.findByBoardIdAndId(boardId, postId);
+//
+//        // DTO로 변환
+//        return post.map(PostDTO::new).orElse(null);
 //    }
+
+    // 특정 게시글 가져오기
+    public PostDTO getPostById(int postId) {
+        return postRepository.findById(postId)
+                .map(PostMapper::toDTO)
+                .orElse(null);
+    }
+    //-------------------------------------------------------------------------------
 
     public PostDTO savePost(PostDTO postDTO) {
         Post post = PostMapper.toEntity(postDTO);

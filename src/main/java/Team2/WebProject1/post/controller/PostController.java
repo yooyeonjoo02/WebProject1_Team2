@@ -19,36 +19,41 @@ public class PostController {
         this.postService = postService;
     }
 
-//    @GetMapping
-//    public List<PostDTO> getAllPosts() {
-//        return postService.getAllPosts();
-//    }
+    // ---------------------------------------------------------------------------------
+    // 모든 게시글 가져오기
+    @GetMapping
+    public List<PostDTO> getAllPosts() {
+        return postService.getAllPosts();
+    }
+
+    // boardId로 게시글 가져오기
     @GetMapping("/boards/{boardId}/posts")
     public List<PostDTO> getAllPostsByBoardId(@PathVariable("boardId") int boardId) {
         return postService.getAllPostsByBoardId(boardId);
     }
-
-    @GetMapping("/boards/{boardId}/posts/{postId}")
-    public ResponseEntity<PostDTO> getPostById(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
-        PostDTO post = postService.getPostById(boardId, postId);
-        if (post != null) {
-            return ResponseEntity.ok(post);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
-
-
-//    @GetMapping("/{id}")
-//    public ResponseEntity<PostDTO> getPostById(@PathVariable("id") int id) {
-//        PostDTO post = postService.getPostById(id);
+//
+//    // 게시판에 있는 특정 게시글 가져오기
+//    @GetMapping("/boards/{boardId}/posts/{postId}")
+//    public ResponseEntity<PostDTO> getPostById(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
+//        PostDTO post = postService.getPostById(boardId, postId);
 //        if (post != null) {
 //            return ResponseEntity.ok(post);
 //        } else {
 //            return ResponseEntity.notFound().build();
 //        }
 //    }
+
+    // 특정 게시글 가져오기
+    @GetMapping("/{postId}")
+    public ResponseEntity<PostDTO> getPostById(@PathVariable("postId") int postId) {
+        PostDTO post = postService.getPostById(postId);
+        if (post != null) {
+            return ResponseEntity.ok(post);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+    //------------------------------------------------------------------------------
 
     @PostMapping
     public ResponseEntity<String> createPost(@RequestBody PostDTO postDTO, HttpSession session) {
