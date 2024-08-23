@@ -117,5 +117,4 @@ public class PostService {
         // 게시글 객체를 데이터베이스에 저장
         postRepository.save(post);
     }
-
 }
