@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 
@@ -35,6 +36,7 @@ public class BoardController {
         boardService.createBoard(boardRequestDTO);
         return ResponseEntity.ok("게시판 생성이 성공했습니다.");
     }
+
 
     @GetMapping
     public ResponseEntity<List<BoardResponseDTO>> getAllBoards() {
