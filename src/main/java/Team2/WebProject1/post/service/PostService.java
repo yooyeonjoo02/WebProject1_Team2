@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import Team2.WebProject1.user.repository.UserRepository;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,17 +24,34 @@ public class PostService {
         this.userRepository = userRepository;
     }
 
-    public List<PostDTO> getAllPosts() {
-        return postRepository.findAll().stream()
-                .map(PostMapper::toDTO)
+//    public List<PostDTO> getAllPosts() {
+//        return postRepository.findAll().stream()
+//                .map(PostMapper::toDTO)
+//                .collect(Collectors.toList());
+//    }
+    public List<PostDTO> getAllPostsByBoardId(int boardId) {
+        // 리포지토리에서 특정 게시판의 게시물들을 조회
+        List<Post> posts = postRepository.findByBoardId(boardId);
+
+        // Entity를 DTO로 변환 (예: Post -> PostDTO)
+        return posts.stream()
+                .map(post -> new PostDTO(post))
                 .collect(Collectors.toList());
     }
 
-    public PostDTO getPostById(int id) {
-        return postRepository.findById(id)
-                .map(PostMapper::toDTO)
-                .orElse(null);
+    public PostDTO getPostById(int boardId, int postId) {
+        // 리포지토리에서 boardId와 postId에 해당하는 게시물을 조회
+        Optional<Post> post = postRepository.findByBoardIdAndId(boardId, postId);
+
+        // 게시물이 존재하면 DTO로 변환 후 반환
+        return post.map(PostDTO::new).orElse(null);
     }
+
+//    public PostDTO getPostById(int id) {
+//        return postRepository.findById(id)
+//                .map(PostMapper::toDTO)
+//                .orElse(null);
+//    }
 
     public PostDTO savePost(PostDTO postDTO) {
         Post post = PostMapper.toEntity(postDTO);

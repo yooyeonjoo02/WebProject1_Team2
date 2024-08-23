@@ -19,20 +19,36 @@ public class PostController {
         this.postService = postService;
     }
 
-    @GetMapping
-    public List<PostDTO> getAllPosts() {
-        return postService.getAllPosts();
+//    @GetMapping
+//    public List<PostDTO> getAllPosts() {
+//        return postService.getAllPosts();
+//    }
+    @GetMapping("/boards/{boardId}/posts")
+    public List<PostDTO> getAllPostsByBoardId(@PathVariable("boardId") int boardId) {
+        return postService.getAllPostsByBoardId(boardId);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<PostDTO> getPostById(@PathVariable("id") int id) {
-        PostDTO post = postService.getPostById(id);
+    @GetMapping("/boards/{boardId}/posts/{postId}")
+    public ResponseEntity<PostDTO> getPostById(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
+        PostDTO post = postService.getPostById(boardId, postId);
         if (post != null) {
             return ResponseEntity.ok(post);
         } else {
             return ResponseEntity.notFound().build();
         }
     }
+
+
+
+//    @GetMapping("/{id}")
+//    public ResponseEntity<PostDTO> getPostById(@PathVariable("id") int id) {
+//        PostDTO post = postService.getPostById(id);
+//        if (post != null) {
+//            return ResponseEntity.ok(post);
+//        } else {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
 
     @PostMapping
     public ResponseEntity<String> createPost(@RequestBody PostDTO postDTO, HttpSession session) {
