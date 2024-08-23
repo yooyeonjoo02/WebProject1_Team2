@@ -114,8 +114,8 @@ public class UserController {
             model.addAttribute("user", loggedInUser);
 
             // 유저가 쓴 게시글 리스트 추가
-//            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
-//            model.addAttribute("userPosts", userPosts);
+            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
+            model.addAttribute("userPosts", userPosts);
 
             return "user/user-profile";  // 프로필 페이지
         } else {
