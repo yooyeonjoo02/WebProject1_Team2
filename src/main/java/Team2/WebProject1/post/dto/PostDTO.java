@@ -1,4 +1,5 @@
 package Team2.WebProject1.post.dto;
+import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.post.entity.Post;
 import lombok.*;
 import java.time.LocalDateTime;
