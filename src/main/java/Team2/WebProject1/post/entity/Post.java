@@ -21,16 +21,16 @@ public class Post {
     @Column(name = "post_id", nullable = false)
     private int postId;
 
-    @Column(name = "post_name", nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String postName;
 
-    @Column(name = "post_content", nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String postContent;
 
-    @Column(name = "post_date", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime postDate;
 
-    @Column(name = "post_updated")
+    @Column
     private LocalDateTime postUpdated;
 
 //    @Column(name = "post_created")
