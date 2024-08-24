@@ -10,15 +10,25 @@
 <div th:fragment="header">
     <header>
         <div class="header-content">
-            <h1>My Application</h1>
-            <nav>
-                <ul>
-                    <li><a th:href="@{/}">Home</a></li>
-                    <li><a th:href="@{/about}">About</a></li>
-                    <li><a th:href="@{/contact}">Contact</a></li>
-                    <li><a th:href="@{/profile}">Profile</a></li>
-                </ul>
-            </nav>
+            <!-- 게시판 모음 아이콘 -->
+            <div class="menu-icon">
+                <a th:href="@{/boards}" title="게시판 모음">
+                    <img src="@{/images/menu-icon.png}" alt="Menu Icon">
+                </a>
+            </div>
+
+            <!-- 로고 -->
+            <div class="logo">
+                <h1><a th:href="@{/}">FitHub</a></h1>
+            </div>
+
+            <!-- 마이페이지 아이콘 -->
+            <div class="my-page-icon">
+                <a th:href="@{/users/profile}" title="My Page"> <!-- 링크 수정 -->
+                    <img src="@{/images/user-icon.png}" alt="User Icon">
+                    <span>My Page</span>
+                </a>
+            </div>
         </div>
     </header>
 </div>
