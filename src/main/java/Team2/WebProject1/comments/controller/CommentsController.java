@@ -25,6 +25,7 @@ public class CommentsController {
         return commentsService.getAllCommentsByPostId(postId);
     }
 
+
     @GetMapping("/{id}")
     public ResponseEntity<CommentsDTO> getCommentById(@PathVariable("id") int id, @PathVariable("postId") int postId) {
         CommentsDTO comment = commentsService.getCommentById(id);
