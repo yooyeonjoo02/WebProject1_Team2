@@ -10,6 +10,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import Team2.WebProject1.user.repository.UserRepository;
+
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -29,12 +31,29 @@ public class PostService {
     }
     //------------------------------------------------------------------------
     // 해당 게시판의 해당 postId 게시글 가져오기
-    public List<PostDTO> getPostById(int boardId, int postId) {
+//    public List<PostDTO> getPostById(int boardId, int postId) {
+//        // 1. Board 엔티티를 boardId로 조회
+//        Board board = boardRepository.findById(boardId).orElse(null);
+//
+//        // 2. Post 엔티티를 board와 postId로 조회
+//        List<Post> posts = postRepository.findByBoardAndPostId(boardId, postId);
+//
+//        // 3. 조회된 게시물 리스트를 DTO 리스트로 변환
+//        return posts.stream()
+//                .map(PostDTO::new)
+//                .collect(Collectors.toList());
+//    }
+    public List<PostDTO> getPostById(Board boardId, int postId) {
         // 1. Board 엔티티를 boardId로 조회
-        Board board = boardRepository.findById(boardId).orElse(null);
+        Optional<Board> boardOptional = boardRepository.findById(boardId.getBoardId());
+        if (!boardOptional.isPresent()) {
+            // Board 엔티티가 존재하지 않을 경우 처리 (예: 빈 리스트 반환)
+            return Collections.emptyList();
+        }
+        Board board = boardOptional.get();
 
         // 2. Post 엔티티를 board와 postId로 조회
-        List<Post> posts = postRepository.findByBoardAndId(boardId, postId);
+        List<Post> posts = postRepository.findByBoardAndPostId(boardId, postId);
 
         // 3. 조회된 게시물 리스트를 DTO 리스트로 변환
         return posts.stream()

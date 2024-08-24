@@ -24,7 +24,7 @@ public class PostController {
     // ---------------------------------------------------------------------------------
     // 게시판에 있는 특정 게시글 가져오기
     @GetMapping("/boards/{board_id}/posts/{post_id}")
-    public ResponseEntity<PostDTO> getPostById(@PathVariable("board_id") int boardId, @PathVariable("post_id") int postId) {
+    public ResponseEntity<PostDTO> getPostById(@PathVariable("board_id") Board boardId, @PathVariable("post_id") int postId) {
         PostDTO post = (PostDTO) postService.getPostById(boardId, postId);
         if (post != null) {
             return ResponseEntity.ok(post);
