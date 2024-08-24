@@ -1,31 +1,109 @@
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Navigation -->
 <head>
+    <!-- Required meta tags -->
     <meta charset="UTF-8">
-    <title>게시판 작성/수정</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.rtl.min.css" integrity="sha384-gXt9imSW0VcJVHezoNQsP+TNrjYXoGcrqBZJpry9zJt8PCQjobwmhMGaDHTASo9N" crossorigin="anonymous">
+    <title>게시판 생성</title>
 </head>
 <body>
-<main class="flex-grow container mx-auto px-4 max-w-3xl">
-    <div class="bg-white shadow-2xl rounded-lg overflow-hidden p-8 transform hover:scale-105 transition duration-300">
-        <board>
-            <input type="hidden" id="board-id" th:value="${board.id}">
+<!-- h1 th:text="${#strings.isEmpty(board.id) ? 'Create New Board' : 'Edit Board'}"></h1> -->
+<h1>게시판 생성</h1>
 
-            <header class="mb-6">
-                <input type="text" class="w-full px-4 py-3 text-2xl font-semibold border-b-2 border-purple-300 focus:border-purple-500 transition duration-300 bg-transparent focus:outline-none" placeholder="게시판을 생성하세요" id="title" th:value="${board.title}">
-            </header>
-            <section class="mb-6">
-                <textarea class="w-full px-4 py-3 text-gray-700 border-2 border-purple-200 rounded-lg focus:border-purple-500 focus:outline-none transition duration-300 min-h-[200px]" rows="10" placeholder="게시판을 소개해주세요" id="content" th:text="${board.content}"></textarea>
-            </section>
-            <div class="flex justify-end space-x-4">
-                <button th:if="${board.id} != null" type="button" id="modify-btn" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-2 px-6 rounded-full transition duration-300 ease-in-out flex items-center shadow-lg">
-                    <i data-feather="edit-2" class="mr-2"></i> 수정하기
-                </button>
-                <button th:if="${board.id} == null" type="button" id="create-btn" class="bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white font-semibold py-2 px-6 rounded-full transition duration-300 ease-in-out flex items-center shadow-lg">
-                    <i data-feather="plus" class="mr-2"></i> 만들기
-                </button>
-            </div>
-        </board>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">로그인</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        축구
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#">구인게시판</a></li>
+                        <li><a class="dropdown-item" href="#">축구용품거래</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        농구
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#">구인게시판</a></li>
+                        <li><a class="dropdown-item" href="#">농구용품거래</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        테니스
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#">구인게시판</a></li>
+                        <li><a class="dropdown-item" href="#">테니스용품거래</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        배드민턴
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#">구인게시판</a></li>
+                        <li><a class="dropdown-item" href="#">테니스용품거래</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <!-- <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a></li> 문의 게시판인듯-->
+            </ul>
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
     </div>
-</main>
+</nav>
+<!-- Content -->
+
+<!-- <form th:action="@{${#strings.isEmpty(board.id) ? '/boards/save' : '/boards/update'}}" th:object="${board}" method="post"> -->
+<form action="#" th:action="@{/boards/create}" th:object="${board}" method="post">
+    <div class="form-group">
+        <h1 class="text-center">게시판 생성</h1>
+        <label for="title">게시판 이름</label>
+        <input type="text" id="title" class="form-control" name="title" placeholder="게시판 이름 입력 (최대 50자)">
+    </div>
+    <div class="form-group">
+        <label for="content">게시판 소개</label>
+        <textarea id="content" class="form-control" rows="5" name="content" placeholder="게시판 내용 소개 (최대 255자)"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">게시판 추가</button>
+    <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="window.history.back();"
+    >
+        취소
+    </button>
+</form>
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
 </body>
 </html>

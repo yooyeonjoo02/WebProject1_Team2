@@ -42,7 +42,7 @@ public class BoardService {
     @Transactional
     public Board update(int id, UpdateBoardRequest request) {
         Board board = boardRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(id + "를 찾을 수 없습니다."));
+                .orElseThrow(() -> new IllegalArgumentException("not found : " + id));
 
         board.update(request.getTitle(), request.getContent());
 

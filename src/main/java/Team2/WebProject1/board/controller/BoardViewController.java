@@ -8,23 +8,17 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RequiredArgsConstructor
-@RestController
+// @RestController 안돼서 대체
+@Controller
 public class BoardViewController {
     private final BoardService boardService;
-
-    @PostMapping("/boards/create")
-    public ResponseEntity<Board> createBoard(@RequestBody AddBoardRequest request) {
-        Board savedBoard = boardService.save(request);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedBoard);
-    }
 
     @GetMapping("/boards")
     public ResponseEntity<List<BoardResponse>> findAllBoards() {
@@ -35,28 +29,48 @@ public class BoardViewController {
     }
 
     @GetMapping("/boards/{id}")
-    public String getBoardById(@PathVariable("id") int id, Model model) {
+    public String getBoardById(@PathVariable("id") Integer id, Model model) {
         Board board = boardService.findById(id);
 
         model.addAttribute("board", new BoardListViewResponse(board));
-        return "board.html";
+        return "board";
     }
 
     @GetMapping("/boards/create")
     public String createBoard(@RequestParam(required = false, name = "id") Integer id, Model model) {
-
-        // id가 없으면, 새롭게 게시판 생성
-        // id가 있으면, 게시판 수정
-
         if (id == null) {
             model.addAttribute("board", new BoardViewResponse());
         } else {
             Board board = boardService.findById(id);
             model.addAttribute("board", new BoardViewResponse(board));
         }
-
-        return "board-create";
+        return "board/board-create";
     }
+}
+    /*@GetMapping("/boards/create")
+    public String createBoard(@RequestParam(required = false, name = "id") String id, Model model) {
+        Integer boardId = null;
+
+        try {
+            if (id != null) {
+                boardId = Integer.parseInt(id);  // 문자열을 Integer로 변환 시도
+            }
+        } catch (NumberFormatException e) {
+            // id가 숫자가 아니면 예외 처리
+            model.addAttribute("error", "Invalid board ID");
+            return "error";  // 오류 페이지로 리다이렉트 또는 기본 폼으로 리턴
+        }
+
+        if (boardId == null) {
+            model.addAttribute("board", new BoardViewResponse());
+        } else {
+            Board board = boardService.findById(boardId);
+            model.addAttribute("board", new BoardViewResponse(board));
+        }
+
+        return "board/create";
+    }
+}*/
 
 
 
@@ -113,4 +127,3 @@ public class BoardViewController {
 
         return "redirect:/boards";  // 삭제 후 보드 목록 페이지로 리다이렉트
     }*/
-}
