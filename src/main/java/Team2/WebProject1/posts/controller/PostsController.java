@@ -5,12 +5,14 @@ import Team2.WebProject1.posts.service.PostService;
 import jakarta.servlet.http.HttpSession;
 import Team2.WebProject1.user.dto.UserDTO;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.view.RedirectView;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-@RestController // JSON 형식의 응답을 반환할 때는 @RestController를 사용합니다.
+@Controller
 @RequestMapping("/api/boards/{boardId}/posts")
 public class PostsController {
 
@@ -37,11 +39,12 @@ public class PostsController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> createPost(@PathVariable("boardId") int boardId, @RequestBody PostDTO post, HttpSession session) {
+    public Object createPost(@PathVariable("boardId") int boardId, @ModelAttribute PostDTO post, HttpSession session) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
         if (loggedInUser == null) {
-            return ResponseEntity.status(401).build(); // Unauthorized
+            // Redirect to the login page if the user is not logged in
+            return new RedirectView("/users/login");
         }
 
         post.setUsrId(loggedInUser.getUsrId());
@@ -49,7 +52,9 @@ public class PostsController {
         post.setPostDate(LocalDateTime.now());
 
         postService.savePost(post);
-        return ResponseEntity.status(201).build(); // Created
+
+        // Redirect to the non-API path after successful creation
+        return new RedirectView("/boards/" + boardId + "/posts");
     }
 
     @PutMapping("/{postId}")

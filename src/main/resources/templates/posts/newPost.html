@@ -5,7 +5,8 @@
 </head>
 <body>
 <h1>Add a New Post</h1>
-<form th:action="@{/boards/{boardId}/posts(boardId=${boardId})}" method="post" th:object="${post}">
+<form th:action="@{/api/boards/{boardId}/posts(boardId=${boardId})}" method="post" th:object="${post}">
+
     <label for="postName">Title:</label>
     <input type="text" id="postName" name="postName" th:field="*{postName}"/>
     <label for="postContent">Content:</label>

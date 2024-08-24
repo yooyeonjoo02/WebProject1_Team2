@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/boards/{boardId}/posts/view") // 명확하게 뷰를 제공하는 경로로 분리
+@RequestMapping("/boards/{boardId}/posts") // 명확하게 뷰를 제공하는 경로로 분리
 public class PostViewController {
 
     private final PostService postService;
@@ -31,6 +31,14 @@ public class PostViewController {
         model.addAttribute("post", new PostDTO());
         model.addAttribute("boardId", boardId);
         return "posts/newPost"; // 새 게시글 작성 페이지
+    }
+
+    @GetMapping("/{postId}")
+    public String getPostDetailsPage(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, Model model) {
+        PostDTO post = postService.getPostById(postId);
+        model.addAttribute("post", post);
+        model.addAttribute("boardId", boardId);
+        return "posts/postDetails"; // 게시글 상세 페이지
     }
 
     @GetMapping("/{postId}/edit")
