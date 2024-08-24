@@ -1,4 +1,5 @@
 package Team2.WebProject1.post.controller;
+import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.post.dto.PostDTO;
 import Team2.WebProject1.post.service.PostService;
 import Team2.WebProject1.user.dto.UserDTO;
@@ -7,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
 @RestController
@@ -20,11 +22,11 @@ public class PostController {
     }
 
     // ---------------------------------------------------------------------------------
-    // 모든 게시글 가져오기
-    @GetMapping
-    public List<PostDTO> getAllPosts() {
-        return postService.getAllPosts();
-    }
+//    // 모든 게시글 가져오기
+//    @GetMapping
+//    public List<PostDTO> getAllPosts() {
+//        return postService.getAllPosts();
+//    }
 
     // boardId로 게시글 가져오기
     @GetMapping("/boards/{boardId}/posts")
@@ -43,39 +45,48 @@ public class PostController {
 //        }
 //    }
 
-    // 특정 게시글 가져오기
-    @GetMapping("/{postId}")
-    public ResponseEntity<PostDTO> getPostById(@PathVariable("postId") int postId) {
-        PostDTO post = postService.getPostById(postId);
-        if (post != null) {
-            return ResponseEntity.ok(post);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
+//    // 특정 게시글 가져오기
+//    @GetMapping("/{postId}")
+//    public ResponseEntity<PostDTO> getPostById(@PathVariable("postId") int postId) {
+//        PostDTO post = postService.getPostById(postId);
+//        if (post != null) {
+//            return ResponseEntity.ok(post);
+//        } else {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
     //------------------------------------------------------------------------------
 
-    @PostMapping("/boards/{boardId}/posts")
-    public ResponseEntity<String> createPost(@PathVariable("boardId") int boardId, @RequestBody PostDTO postDTO, HttpSession session) {
-        // 세션에서 로그인된 사용자 정보 가져오기
-        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-
-        // 사용자가 로그인되어 있는지 확인
-        if (loggedInUser == null) {
-            // 로그인되지 않은 경우 401 Unauthorized 응답 반환
-            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");
-        }
-
-        // 세션에서 가져온 유저 정보를 DTO에 설정
-        postDTO.setUsrId(loggedInUser.getUsrId());
-        //postDTO.setUsrName(loggedInUser.getUsrName());
-        postDTO.setBoardId(boardId);
-
-        // 게시글 생성 서비스 호출
-        postService.createPost(postDTO);
-
-        // 성공 메시지와 함께 200 OK 응답 반환
-        return ResponseEntity.ok("게시글이 성공적으로 생성되었습니다.");
+//    @PostMapping("/boards/{boardId}/posts")
+//    public ResponseEntity<String> createPost(@PathVariable("boardId") int boardId, @RequestBody PostDTO postDTO, HttpSession session) {
+//        // 세션에서 로그인된 사용자 정보 가져오기
+//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+//
+//        // 사용자가 로그인되어 있는지 확인
+//        if (loggedInUser == null) {
+//            // 로그인되지 않은 경우 401 Unauthorized 응답 반환
+//            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");
+//        }
+//
+//        // 세션에서 가져온 유저 정보를 DTO에 설정
+//        postDTO.setUsrId(loggedInUser.getUsrId());
+//        //postDTO.setUsrName(loggedInUser.getUsrName());
+//        postDTO.setBoardId(boardId);
+//
+//        // 게시글 생성 서비스 호출
+//        postService.createPost(postDTO);
+//
+//        // 성공 메시지와 함께 200 OK 응답 반환
+//        return ResponseEntity.ok("게시글이 성공적으로 생성되었습니다.");
+//    }
+    @PostMapping("/posts/boards/{boardId}/posts")
+    public String createPost(@RequestParam String title,
+                             @RequestParam String detail,
+                             @PathVariable Board boardId,
+                             RedirectAttributes redirectAttributes) {
+        postService.savePost(title, detail, boardId);
+        redirectAttributes.addFlashAttribute("message", "게시글이 성공적으로 등록되었습니다!");
+        return "redirect:/some-page"; // 성공 후 이동할 페이지
     }
 
 

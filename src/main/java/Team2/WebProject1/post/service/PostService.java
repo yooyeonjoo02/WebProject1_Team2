@@ -73,9 +73,16 @@ public class PostService {
     }
     //-------------------------------------------------------------------------------
 
-    public PostDTO savePost(PostDTO postDTO) {
-        Post post = PostMapper.toEntity(postDTO);
-        return PostMapper.toDTO(postRepository.save(post));
+//    public PostDTO savePost(PostDTO postDTO) {
+//        Post post = PostMapper.toEntity(postDTO);
+//        return PostMapper.toDTO(postRepository.save(post));
+//    }
+    public Post savePost(String title, String detail, Board boardId) {
+        Post post = new Post();
+        post.setPostName(title);
+        post.setPostContent(detail);
+        post.setBoard(boardId);
+        return postRepository.save(post);
     }
 
     public PostDTO updatePost(int id, PostDTO postDetails) {
