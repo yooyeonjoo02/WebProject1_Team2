@@ -82,22 +82,34 @@ public class PostController {
 
     //-----------------------------------------------------------------------------------------------
 
-    @PutMapping("/{id}")
-    public ResponseEntity<PostDTO> updatePost(@PathVariable int id, @RequestBody PostDTO postDetails) {
-        PostDTO updatedPost = postService.updatePost(id, postDetails);
-        if (updatedPost != null) {
-            return ResponseEntity.ok(updatedPost);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+//    @PutMapping("/posts/update/{id}")
+//    public ResponseEntity<PostDTO> updatePost(@PathVariable int id, @RequestBody PostDTO postDetails) {
+//        PostDTO updatedPost = postService.updatePost(id, postDetails);
+//        if (updatedPost != null) {
+//            return ResponseEntity.ok(updatedPost);
+//        } else {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
+//
+//    @DeleteMapping("/posts/delete/{id}")
+//    public ResponseEntity<Void> deletePost(@PathVariable int id) {
+//        if (postService.deletePost(id)) {
+//            return ResponseEntity.noContent().build();
+//        } else {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
+    @PostMapping("/posts/update/{id}")
+    public String updatePost(@PathVariable Long id, @RequestParam String title, @RequestParam String detail) {
+        // Post 업데이트 로직
+        return "redirect:/posts/" + id;
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePost(@PathVariable int id) {
-        if (postService.deletePost(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    @PostMapping("/posts/delete/{id}")
+    public String deletePost(@PathVariable Long id) {
+        // Post 삭제 로직
+        return "redirect:/posts";
     }
+
 }
