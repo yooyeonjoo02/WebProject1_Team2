@@ -34,13 +34,16 @@ public class UserController {
         return "user/register-form";  // 회원가입 폼 페이지
     }
 
-    @PostMapping
-    public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) {
+    // 회원가입 처리
+    @PostMapping("/register")
+    public String createUser(@ModelAttribute("user") UserDTO userDTO, Model model) {
         try {
             UserDTO createdUser = userService.createUser(userDTO);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+            model.addAttribute("user", createdUser);
+            return "redirect:/users/login";  // 회원가입 후 로그인 페이지로 리디렉션
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            model.addAttribute("error", "회원가입 중 오류가 발생했습니다.");
+            return "user/register-form";  // 오류 시 다시 회원가입 폼으로 리디렉션
         }
     }
 
