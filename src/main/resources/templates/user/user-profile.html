@@ -6,6 +6,7 @@
 	<link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
 </head>
 <body>
+<div th:replace="fragments/header :: header"></div>
 <div class="profile-container">
 	<h1>User Profile</h1>
 	<p>Email: <span th:text="${user.usrEmail}"></span></p>
@@ -25,8 +26,8 @@
 			<button type="submit">Logout</button>
 		</form>
 
-		<form th:action="@{/users/edit}" method="get" style="display:inline;">
-			<button type="submit" class="edit-button">Edit Profile</button>
+		<form th:action="@{/users/delete}" method="post" style="display:inline;">
+			<button type="submit" class="delete-button">Delete Account</button>
 		</form>
 	</div>
 </div>
