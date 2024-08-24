@@ -12,7 +12,6 @@ body {
 
 /* 공통 버튼 스타일 */
 button {
-    width: 100%;
     padding: 10px;
     background-color: #004b64;
     color: white;
@@ -27,13 +26,76 @@ button:hover {
     background-color: #003b52;
 }
 
-/* Create User 폼 스타일 */
+/* 헤더 스타일 */
+header {
+    width: 100%;
+    background-color: #2F4F6F;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* 본문 내용에 대한 스타일 */
+.content {
+    margin-top: 80px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 로그인 및 회원가입 페이지 폼 스타일 */
 form {
     background-color: #ffffff;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 300px;
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 h1 {
@@ -67,7 +129,7 @@ input[type="text"] {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 80%;
     max-width: 1200px;
-    height: 90%;
+    margin: 100px auto 0 auto; /* 헤더에 공간을 위해 추가 */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
