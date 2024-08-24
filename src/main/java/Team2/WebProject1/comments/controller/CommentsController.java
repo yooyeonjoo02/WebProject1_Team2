@@ -4,12 +4,14 @@ import Team2.WebProject1.comments.dto.CommentsDTO;
 import Team2.WebProject1.comments.service.CommentsService;
 import Team2.WebProject1.user.dto.UserDTO;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import jakarta.servlet.http.HttpSession;
 
-@RestController
+@Controller
 @RequestMapping("/posts/{postId}/comments")
 public class CommentsController {
 
@@ -37,11 +39,11 @@ public class CommentsController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createComment(@PathVariable("postId") int postId, @RequestBody CommentsDTO comment, HttpSession session) {
+    public String createComment(@PathVariable("postId") int postId, @ModelAttribute CommentsDTO comment, HttpSession session) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
         if (loggedInUser == null) {
-            return ResponseEntity.status(401).body("Unauthorized: Please log in first.");
+            return "redirect:/users/login";
         }
 
         // 세션에서 가져온 유저 정보를 DTO에 설정
@@ -50,17 +52,25 @@ public class CommentsController {
         // 요청 경로에서 가져온 게시글 ID를 DTO에 설정
         comment.setPostId(postId);
 
+        // 현재 시간을 댓글의 date 필드에 설정
+        comment.setDate(LocalDateTime.now());
+
         commentsService.saveComment(comment);
-        return ResponseEntity.ok("댓글이 성공적으로 생성되었습니다.");
+        return String.format("redirect:/posts/%d/comments/view", postId); // Redirect to the comments view page
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CommentsDTO> updateComment(@PathVariable("id") int id, @PathVariable("postId") int postId, @RequestBody CommentsDTO commentDetails) {
+    public String updateComment(@PathVariable("id") int id, @PathVariable("postId") int postId, @ModelAttribute CommentsDTO commentDetails) {
+        // date 필드를 현재 시간으로 설정
+        commentDetails.setDate(LocalDateTime.now());
+
         CommentsDTO updatedComment = commentsService.updateComment(id, commentDetails);
         if (updatedComment != null && updatedComment.getPostId() == postId) {
-            return ResponseEntity.ok(updatedComment);
+            // 댓글 수정 후 리디렉션할 경로 설정
+            return String.format("redirect:/posts/%d/comments/view", postId);
         } else {
-            return ResponseEntity.notFound().build();
+
+            return "redirect:/error";
         }
     }
 
