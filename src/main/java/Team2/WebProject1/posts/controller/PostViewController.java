@@ -1,0 +1,51 @@
+package Team2.WebProject1.posts.controller;
+
+import Team2.WebProject1.posts.dto.PostDTO;
+import Team2.WebProject1.posts.service.PostService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@Controller
+@RequestMapping("/boards/{boardId}/posts") // 명확하게 뷰를 제공하는 경로로 분리
+public class PostViewController {
+
+    private final PostService postService;
+
+    public PostViewController(PostService postService) {
+        this.postService = postService;
+    }
+
+    @GetMapping
+    public String getPostsPage(@PathVariable("boardId") int boardId, Model model) {
+        List<PostDTO> posts = postService.getAllPostsByBoardId(boardId);
+        model.addAttribute("posts", posts);
+        model.addAttribute("boardId", boardId);
+        return "posts/posts"; // 게시글 목록 페이지
+    }
+
+    @GetMapping("/new")
+    public String getNewPostPage(@PathVariable("boardId") int boardId, Model model) {
+        model.addAttribute("post", new PostDTO());
+        model.addAttribute("boardId", boardId);
+        return "posts/newPost"; // 새 게시글 작성 페이지
+    }
+
+    @GetMapping("/{postId}")
+    public String getPostDetailsPage(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, Model model) {
+        PostDTO post = postService.getPostById(postId);
+        model.addAttribute("post", post);
+        model.addAttribute("boardId", boardId);
+        return "posts/postDetails"; // 게시글 상세 페이지
+    }
+
+    @GetMapping("/{postId}/edit")
+    public String getEditPostPage(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, Model model) {
+        PostDTO post = postService.getPostById(postId);
+        model.addAttribute("post", post);
+        model.addAttribute("boardId", boardId);
+        return "posts/editPost"; // 게시글 수정 페이지
+    }
+}

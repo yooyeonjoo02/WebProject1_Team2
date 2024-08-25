@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Posts</title>
+</head>
+<body>
+<h1>Posts for Board ID: <span th:text="${boardId}"></span></h1>
+
+<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>
+
+<ul>
+    <li th:each="post : ${posts}">
+        <h2 th:text="${post.postName}"></h2>
+        <p th:text="${post.postContent}"></p>
+        <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>
+        <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
+        <form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
+            <input type="hidden" name="_method" value="delete"/>
+            <button type="submit">Delete</button>
+        </form>
+    </li>
+</ul>
+</body>
+</html>

@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import Team2.WebProject1.post.entity.Post;
-import Team2.WebProject1.post.dto.PostDTO;
-import Team2.WebProject1.post.repository.PostRepository;
+import Team2.WebProject1.posts.entity.Post;
+import Team2.WebProject1.posts.dto.PostDTO;
+import Team2.WebProject1.posts.repository.PostRepository;
 
 @Service
 public class UserService {

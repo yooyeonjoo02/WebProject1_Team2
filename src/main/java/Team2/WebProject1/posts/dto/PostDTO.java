@@ -1,6 +1,5 @@
-package Team2.WebProject1.post.dto;
-import Team2.WebProject1.board.entity.Board;
-import Team2.WebProject1.post.entity.Post;
+package Team2.WebProject1.posts.dto;
+import Team2.WebProject1.posts.entity.Post;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -17,10 +16,10 @@ public class PostDTO {
     private String postContent;
     private LocalDateTime postDate;
     private LocalDateTime postUpdated;
-//    private LocalDateTime postCreated;
+
     private int usrId;  // User ID만 포함
     private int boardId;
-    //private String usrPassword;
+
 
     public PostDTO(Post post) {
         this.postId = post.getPostId();
