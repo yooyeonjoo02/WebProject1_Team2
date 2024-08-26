@@ -71,13 +71,6 @@ public class PostService {
         }).orElse(null);
     }
 
-
-//    public boolean deletePost(int id) {
-//        return postRepository.findById(id).map(post -> {
-//            postRepository.delete(post);
-//            return true;
-//        }).orElse(false);
-//    }
     public PostDTO deletePost(int id) {
         return postRepository.findById(id).map(post -> {
             commentsRepository.deleteByPost_PostId(id); // 참조된 댓글 먼저 삭제
@@ -85,8 +78,4 @@ public class PostService {
             return PostMapper.toDTO(post);
         }).orElse(null);
     }
-
-
-
-
 }

@@ -37,19 +37,7 @@ public class PostsController {
         // Redirect to the non-API path after successful creation
         return new RedirectView("/boards/" + boardId + "/posts");
     }
-
     //----------------------------------------------------------------------------------
-//    @PutMapping("/{postId}")
-//    public ResponseEntity<Void> updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @RequestBody PostDTO postDetails) {
-//        postDetails.setPostUpdated(LocalDateTime.now());
-//
-//        PostDTO updatedPost = postService.updatePost(postId, postDetails);
-//        if (updatedPost != null && updatedPost.getBoardId() == boardId) {
-//            return ResponseEntity.noContent().build(); // No Content
-//        } else {
-//            return ResponseEntity.notFound().build(); // Not Found
-//        }
-//    }
     @PutMapping("/{postId}")
     public RedirectView updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @ModelAttribute PostDTO postDetails) {
         postDetails.setPostUpdated(LocalDateTime.now());
@@ -62,38 +50,6 @@ public class PostsController {
         }
     }
     //---------------------------------------------------------------------------------------------------------
-//    @DeleteMapping("/{postId}")
-//    public ResponseEntity<PostDTO> deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
-//        PostDTO post = postService.getPostById(postId);
-//        if (post != null && post.getBoardId() == boardId) {
-//            PostDTO deletedPost = postService.deletePost(postId);
-//            if (deletedPost != null) {
-//                return ResponseEntity.ok(deletedPost); // 성공적으로 삭제된 PostDTO 반환
-//            }
-//        }
-//        return ResponseEntity.notFound().build(); // 찾을 수 없음
-//    }
-
-//    @PostMapping("/{postId}")
-//    public RedirectView deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
-//        PostDTO post = postService.getPostById(postId);
-//        if (post != null && post.getBoardId() == boardId) {
-//            postService.deletePost(postId);
-//        }
-//        //return "redirect:/boards/" + boardId + "/posts";
-//        return new RedirectView("/boards/" + boardId + "/posts");
-//    }
-
-//    // 삭제 요청을 처리하는 컨트롤러 메소드
-//    @DeleteMapping("/{postId}")
-//    public String deletePost(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
-//        PostDTO post = postService.getPostById(postId);
-//        if (post != null && post.getBoardId() == boardId) {
-//            postService.deletePost(postId);
-//        }
-//        return "redirect:/boards/" + boardId + "/posts";
-//    }
-
     // 게시글 삭제하기
     @DeleteMapping("/{postId}")
     public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {

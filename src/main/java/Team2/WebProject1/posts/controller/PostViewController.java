@@ -48,8 +48,5 @@ public class PostViewController {
         model.addAttribute("boardId", boardId);
         //return "posts/editPost"; // 게시글 수정 페이지
         return "posts/updatePost-form";
-
     }
-
-
 }
