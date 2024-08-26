@@ -101,12 +101,9 @@
         <h2 th:text="${post.postName}">(Title) 번개 농구 모임</h2>
         <p th:text="${post.postContent}">본문 내용</p>
 
-        <!-- 게시글 수정 및 삭제 링크 -->
+        <!-- 게시글 수정 및 "Back to post" 링크 -->
         <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${post.boardId}, postId=${post.postId})}">수정</a>
-        <form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${post.boardId}, postId=${post.postId})}" method="post">
-            <input type="hidden" name="_method" value="delete"/>
-            <button type="submit">삭제</button>
-        </form>
+        <a th:href="@{/boards/{boardId}(boardId=${post.boardId})}">Back to post</a> <!-- New Back to post button -->
     </div>
 
     <!-- 댓글 섹션 -->
