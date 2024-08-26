@@ -108,4 +108,19 @@ public class PostService {
         // 게시글 객체를 데이터베이스에 저장
         postRepository.save(post);
     }
+
+    // 8/24 18시 추가
+    public List<Post> findPostsByBoardName(String boardName) {
+        return postRepository.findByBoard_BrdName(boardName);
+    }
+
+    public List<Post> findPostsByBoardId(int id) {
+        return postRepository.findByBoard_BoardId(id);
+    }
+
+
+    public void savePost(Post post) {
+        postRepository.save(post);
+    }
+    //
 }
