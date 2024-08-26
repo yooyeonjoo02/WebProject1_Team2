@@ -3,10 +3,13 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Edit User Profile</title>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Edit User Profile</h1>
+<div th:replace="fragments/header :: header"></div>
+
 <form th:action="@{/users/edit}" th:object="${user}" method="post">
+	<h1>Edit User Profile</h1>
 	<!-- User ID hidden field -->
 	<input type="hidden" th:field="*{usrId}" />
 
