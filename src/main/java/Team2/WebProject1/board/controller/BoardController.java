@@ -95,10 +95,10 @@ public class BoardController {
 
     // 게시판 수정 페이지로 이동
     @GetMapping("/{boardId}/edit")
-    public String showEditBoardForm(@PathVariable("id") int boardId, Model model) {
+    public String showEditBoardForm(@PathVariable("boardId") int boardId, Model model) {
         BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("boardRequestDTO", board);
-        return "board/board-edit";  // "board-edit.html"을 반환하여 게시판 수정 폼을 표시
+        return "board/board-edit";  //
     }
 
     // 게시판 수정
@@ -109,22 +109,8 @@ public class BoardController {
         return "redirect:/boards/" + boardId;  // 게시판 수정 후 해당 게시판 상세 페이지로 리다이렉트
     }
 
-    // 게시판 삭제
-    /*@PostMapping("/{id}/delete")
-    public String deleteBoard(@PathVariable("id") int id) {
-        boardService.deleteBoard(id);
-        return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
-    }*/
-    /*@DeleteMapping("/{id}/delete")
-    public ResponseEntity<String> deleteBoard(@PathVariable int boardId) {
-        try {
-            boardService.deleteBoardById(boardId);
-            return ResponseEntity.ok("게시판이 삭제되었습니다.");
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body("게시판 삭제에 실패했습니다.");
-        }
-    }*/
 
+    // 게시판 삭제
     @PostMapping("/{boardId}/delete")
     public String deleteBoard(@PathVariable("boardId") int boardId) {
         boardService.deleteBoardById(boardId);

@@ -15,7 +15,6 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-//@Table(name = "Boards")
 public class Board {
 
 
@@ -41,6 +40,13 @@ public class Board {
     @PrePersist
     protected void onCreate() {
         this.brdDate = LocalDateTime.now();
+    }
+    // 게시판 수정을 위해 추가한 코딩
+    @PreUpdate
+    protected void onUpdate() {
+        if (this.brdDate == null) {
+            this.brdDate = LocalDateTime.now();
+        }
     }
 
     @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
