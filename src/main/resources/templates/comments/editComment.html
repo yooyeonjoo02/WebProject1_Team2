@@ -1,14 +1,87 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Edit Comment</title>
+    <meta charset="UTF-8">
+    <title>댓글 수정</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            border-collapse: separate;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        h2 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 10px solid #87CEEB;
+            color: #333;
+        }
+
+        textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            height: 150px;
+            resize: vertical;
+        }
+
+        input[type="submit"] {
+            background-color: #87CEEB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00BFFF;
+        }
+
+        tr:not(:last-child) {
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* 스타일링을 위한 여백 추가 */
+        td[colspan="2"] {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-<h1>Edit Comment</h1>
 <form th:action="@{/posts/{postId}/comments/{id}(postId=${postId}, id=${comment.commentId})}" method="post" th:object="${comment}">
-    <input type="hidden" name="_method" value="put"/>
-    <textarea name="content" th:field="*{content}"></textarea>
-    <button type="submit">Update</button>
+    <input type="hidden" name="_method" value="put"/> <!-- PUT 메서드 사용을 지정 -->
+
+    <table>
+        <tr><td><h2>댓글 수정하기</h2></td></tr>
+        <tr><td><textarea name="content" th:field="*{content}" placeholder="댓글을 입력하세요"></textarea></td></tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="수정 완료" onclick="alert('수정 완료!')">
+            </td>
+        </tr>
+    </table>
 </form>
 </body>
 </html>
