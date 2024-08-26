@@ -30,7 +30,7 @@ public class PostService {
         this.boardRepository = boardRepository;
         this.commentsRepository = commentsRepository;
     }
-
+    //------------------------------------------------------------------
     public List<PostDTO> getAllPosts() {
         return postRepository.findAll().stream()
                 .map(PostMapper::toDTO)
