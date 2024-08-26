@@ -17,7 +17,7 @@ public class PostViewController {
     public PostViewController(PostService postService) {
         this.postService = postService;
     }
-
+    //--------------------------------------------------------------------------------
     @GetMapping
     public String getPostsPage(@PathVariable("boardId") int boardId, Model model) {
         List<PostDTO> posts = postService.getAllPostsByBoardId(boardId);
@@ -46,6 +46,8 @@ public class PostViewController {
         PostDTO post = postService.getPostById(postId);
         model.addAttribute("post", post);
         model.addAttribute("boardId", boardId);
-        return "posts/editPost"; // 게시글 수정 페이지
+        //return "posts/editPost"; // 게시글 수정 페이지
+        return "posts/updatePost-form";
+
     }
 }
