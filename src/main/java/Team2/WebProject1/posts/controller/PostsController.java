@@ -44,7 +44,8 @@ public class PostsController {
 
         PostDTO updatedPost = postService.updatePost(postId, postDetails);
         if (updatedPost != null && updatedPost.getBoardId() == boardId) {
-            return new RedirectView("/boards/" + boardId + "/posts/" + postId); // 게시글 상세 페이지로 리디렉션
+//            return new RedirectView("/boards/" + boardId + "/posts/" + postId); // 게시글 상세 페이지로 리디렉션
+            return new RedirectView("/posts/" + postId + "/comments/view2");
         } else {
             return new RedirectView("/error"); // 에러 처리
         }
