@@ -13,20 +13,19 @@
             <!-- 게시판 모음 아이콘 -->
             <div class="menu-icon">
                 <a th:href="@{/boards}" title="게시판 모음">
-                    <img src="@{/images/menu-icon.png}" alt="Menu Icon">
+                    <img th:src="@{/images/menu-icon.png}" alt="Menu Icon" width="50" height="50">
                 </a>
             </div>
 
             <!-- 로고 -->
             <div class="logo">
-                <h1><a th:href="@{/}">FitHub</a></h1>
+                <h1><a>FitHub</a></h1>
             </div>
 
             <!-- 마이페이지 아이콘 -->
             <div class="my-page-icon">
                 <a th:href="@{/users/profile}" title="My Page"> <!-- 링크 수정 -->
-                    <img src="@{/images/user-icon.png}" alt="User Icon">
-                    <span>My Page</span>
+                    <img th:src="@{/images/my-page-icon.png}" alt="User Icon" width="50" height="50">
                 </a>
             </div>
         </div>
