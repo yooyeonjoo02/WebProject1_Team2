@@ -3,6 +3,8 @@ body {
     margin: 0;
     padding: 20px;
     background-color: #fff;
+    /*justify-content: center; !* 이 부분은 수평으로 콘텐츠를 중앙 정렬합니다 *!*/
+    /*align-items: flex-start;*/
 }
 
 h1 {
@@ -45,17 +47,20 @@ a:hover {
     display: flex;
     justify-content: space-between;
     padding: 20px;
+    max-width: 80%; /* 너비를 80%로 설정하여 여백 줄이기 */
+    margin: 0 auto; /* 가운데 정렬 */
 }
 
 .post-content {
-    width: 70%;
+    width: 75%; /* 글 섹션의 너비를 75%로 설정 */
 }
 
 .comments-section {
-    width: 25%;
+    width: 20%; /* 댓글 섹션의 너비를 20%로 설정 */
     border-left: 2px solid #ccc;
     padding-left: 20px;
 }
+
 
 .comment {
     background-color: #f1f1f1;
