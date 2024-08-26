@@ -1,9 +1,9 @@
-package Team2.WebProject1.post.entity;
+package Team2.WebProject1.posts.entity;
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
+
 import java.time.LocalDateTime;
 
 @Getter
@@ -33,8 +33,7 @@ public class Post {
     @Column
     private LocalDateTime postUpdated;
 
-//    @Column(name = "post_created")
-//    private LocalDateTime postCreated;
+
 
     @ManyToOne
     @JoinColumn(name = "usr_id", nullable = false)

@@ -2,10 +2,9 @@ package Team2.WebProject1;
 
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.comments.entity.Comments;
-import Team2.WebProject1.post.entity.Post;
+import Team2.WebProject1.posts.entity.Post;
 import Team2.WebProject1.user.entity.User;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 

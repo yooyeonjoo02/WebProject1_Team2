@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpSession;
-import Team2.WebProject1.post.dto.PostDTO;
+import Team2.WebProject1.posts.dto.PostDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -124,6 +124,29 @@ public class UserController {
             return "user/user-profile";  // 프로필 페이지
         } else {
             return "redirect:/users/login";  // 로그인되지 않은 경우 로그인 페이지로 리디렉션
+        }
+    }
+
+    @GetMapping("/edit")
+    public String editUserForm(HttpSession session, Model model) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+        if (loggedInUser != null) {
+            model.addAttribute("user", loggedInUser);
+            return "user/user-edit";
+        } else {
+            return "redirect:/users/login"; // 로그인되지 않은 경우 로그인 페이지로 리디렉션
+        }
+    }
+
+    @PostMapping("/edit")
+    public String updateUser(@ModelAttribute("user") UserDTO userDTO, HttpSession session, Model model) {
+        try {
+            UserDTO updatedUser = userService.updateUser(userDTO);
+            session.setAttribute("loggedInUser", updatedUser); // 업데이트된 유저 정보 세션에 저장
+            return "redirect:/users/profile"; // 프로필 페이지로 리디렉션
+        } catch (Exception e) {
+            model.addAttribute("error", "회원 정보 수정 중 오류가 발생했습니다.");
+            return "user/user-edit"; // 수정된 부분: 오류 발생 시에도 user-edit으로 리디렉션
         }
     }
 }

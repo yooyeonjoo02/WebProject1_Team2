@@ -106,89 +106,113 @@
 <!--</body>-->
 <!--</html>-->
 
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>UpdatePost</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            margin: 0;-->
+<!--            padding: 20px;-->
+<!--            background-color: #fff;-->
+<!--        }-->
+
+<!--        table {-->
+<!--            width: 100%;-->
+<!--            max-width: 600px;-->
+<!--            margin: 0 auto;-->
+<!--            background: #fff;-->
+<!--            border-radius: 10px;-->
+<!--            border-collapse: separate;-->
+<!--        }-->
+
+<!--        td {-->
+<!--            padding: 10px;-->
+<!--            vertical-align: top;-->
+<!--        }-->
+
+<!--        h2 {-->
+<!--            margin: 0;-->
+<!--            padding-bottom: 10px;-->
+<!--            border-bottom: 10px solid #87CEEB;-->
+<!--            color: #333;-->
+<!--        }-->
+
+<!--        input[type="text"], textarea {-->
+<!--            width: calc(100% - 20px);-->
+<!--            padding: 10px;-->
+<!--            border-radius: 8px;-->
+<!--            border: 1px solid #ccc;-->
+<!--            box-sizing: border-box;-->
+<!--            margin-bottom: 0.01px;-->
+<!--        }-->
+
+<!--        textarea {-->
+<!--            height: 150px;-->
+<!--            resize: vertical;-->
+<!--        }-->
+
+<!--        input[type="submit"] {-->
+<!--            background-color: #87CEEB;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 8px;-->
+<!--            cursor: pointer;-->
+<!--            font-size: 16px;-->
+<!--            margin-right: 10px;-->
+<!--        }-->
+
+<!--        input[type="submit"]:hover {-->
+<!--            background-color: #00BFFF;-->
+<!--        }-->
+
+<!--        tr:not(:last-child) {-->
+<!--            border-bottom: 1px solid #ddd;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<form action="/posts/update/${id}" method="POST"> &lt;!&ndash; 수정 작업을 위한 폼 &ndash;&gt;-->
+<!--    <table>-->
+<!--        <tr><td><h2>게시글 수정하기</h2></td></tr>-->
+<!--        <tr><td><input type="text" placeholder="제목을 입력하세요" name="title" value="${post.title}"></td></tr>-->
+<!--        <tr><td><textarea placeholder="내용을 입력하세요" name="detail">${post.detail}</textarea></td></tr>-->
+<!--        <tr>-->
+<!--            <td colspan="2" style="text-align: center;">-->
+<!--                <input type="submit" value="수정완료" onclick="alert('수정 완료!')">-->
+<!--                <input type="submit" formaction="/posts/delete/${id}" formmethod="POST" value="삭제" onclick="alert('삭제 완료!')">-->
+<!--            </td>-->
+<!--        </tr>-->
+<!--    </table>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>UpdatePost</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #fff;
-        }
-
-        table {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 10px;
-            border-collapse: separate;
-        }
-
-        td {
-            padding: 10px;
-            vertical-align: top;
-        }
-
-        h2 {
-            margin: 0;
-            padding-bottom: 10px;
-            border-bottom: 10px solid #87CEEB;
-            color: #333;
-        }
-
-        input[type="text"], textarea {
-            width: calc(100% - 20px);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            margin-bottom: 0.01px;
-        }
-
-        textarea {
-            height: 150px;
-            resize: vertical;
-        }
-
-        input[type="submit"] {
-            background-color: #87CEEB;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-right: 10px;
-        }
-
-        input[type="submit"]:hover {
-            background-color: #00BFFF;
-        }
-
-        tr:not(:last-child) {
-            border-bottom: 1px solid #ddd;
-        }
-    </style>
+    <title>게시글 수정</title>
 </head>
 <body>
-<form action="/posts/update/${id}" method="POST"> <!-- 수정 작업을 위한 폼 -->
+<form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
+    <input type="hidden" name="_method" value="put"/> <!-- PUT 메서드 사용을 지정 -->
+
     <table>
         <tr><td><h2>게시글 수정하기</h2></td></tr>
-        <tr><td><input type="text" placeholder="제목을 입력하세요" name="title" value="${post.title}"></td></tr>
-        <tr><td><textarea placeholder="내용을 입력하세요" name="detail">${post.detail}</textarea></td></tr>
+        <tr><td><input type="text" placeholder="제목을 입력하세요" name="postName" th:value="${post.postName}"></td></tr>
+        <tr><td><textarea placeholder="내용을 입력하세요" name="postContent" th:text="${post.postContent}"></textarea></td></tr>
         <tr>
             <td colspan="2" style="text-align: center;">
                 <input type="submit" value="수정완료" onclick="alert('수정 완료!')">
-                <input type="submit" formaction="/posts/delete/${id}" formmethod="POST" value="삭제" onclick="alert('삭제 완료!')">
+                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">
             </td>
         </tr>
     </table>
 </form>
 </body>
 </html>
+
 
 
