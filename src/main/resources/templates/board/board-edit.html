@@ -9,7 +9,8 @@
 <body>
 <div class="container mt-5">
     <h1 class="text-center">게시판 수정</h1>
-    <form th:action="@{/boards/{boardId}/edit(boardId=${boardRequestDTO.boardId})}" th:object="${boardRequestDTO}" method="post">
+    <form th:action="@{/boards/{boardId}/edit(boardId=${boardRequestDTO.boardId})}" th:object="${boardRequestDTO}"
+          method="post">
         <div class="mb-3">
             <label for="brdName" class="form-label">게시판 이름</label>
             <input type="text" class="form-control" id="brdName" name="brdName" th:value="*{brdName}" required>
