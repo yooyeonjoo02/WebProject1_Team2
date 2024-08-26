@@ -17,7 +17,7 @@
 	<h2>Your Posts</h2>
 	<ul>
 		<li th:each="post : ${userPosts}">
-			<a th:href="@{/posts/{id}(id=${post.postId})}" th:text="${post.postName}"></a>
+			<a th:href="@{/posts/{postId}/comments/view2(postId=${post.postId})}" th:text="${post.postName}"></a>
 		</li>
 	</ul>
 
