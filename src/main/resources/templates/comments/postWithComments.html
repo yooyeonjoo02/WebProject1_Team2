@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Post and Comments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #006699;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: #f1f1f1;
+            padding: 10px;
+        }
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #006699;
+        }
+        .post-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .post-content {
+            width: 70%;
+        }
+        .comments-section {
+            width: 25%;
+            border-left: 2px solid #ccc;
+            padding-left: 20px;
+        }
+        .comment {
+            background-color: #f1f1f1;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .new-comment {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .new-comment textarea {
+            resize: none;
+            height: 50px;
+        }
+        .new-comment button {
+            margin-top: 10px;
+            background-color: #006699;
+            color: white;
+            border: none;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 상단 메뉴 -->
+<div class="header">
+    <h1>FitHub</h1>
+</div>
+<div class="nav">
+    <a href="#">테니스 게시판</a>
+    <a href="#">농구 게시판</a>
+    <a href="#">축구 게시판</a>
+    <a href="#">배구 게시판</a>
+    <a href="#" style="margin-left: auto;">LOGIN</a>
+</div>
+
+<!-- 게시글 및 댓글 섹션 -->
+<div class="post-container">
+    <!-- 게시글 섹션 -->
+    <div class="post-content">
+        <h2 th:text="${post.postName}">(Title) 번개 농구 모임</h2>
+        <p th:text="${post.postContent}">본문 내용</p>
+
+        <!-- 게시글 수정 및 삭제 링크 -->
+        <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${post.boardId}, postId=${post.postId})}">수정</a>
+        <form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${post.boardId}, postId=${post.postId})}" method="post">
+            <input type="hidden" name="_method" value="delete"/>
+            <button type="submit">삭제</button>
+        </form>
+    </div>
+
+    <!-- 댓글 섹션 -->
+    <div class="comments-section">
+        <h3>댓글</h3>
+        <div th:each="comment : ${comments}" class="comment">
+            <p th:text="${comment.content}">댓글 내용</p>
+            <small>By: <span th:text="${comment.usrId}">유저 ID</span></small>
+            <a th:href="@{/posts/{postId}/comments/{id}/edit(postId=${post.postId}, id=${comment.commentId})}">수정</a>
+            <form th:action="@{/posts/{postId}/comments/{id}(postId=${post.postId}, id=${comment.commentId})}" method="post">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">삭제</button>
+            </form>
+        </div>
+
+        <!-- 새로운 댓글 작성 -->
+        <div class="new-comment">
+            <form th:action="@{/posts/{postId}/comments(postId=${post.postId})}" method="post">
+                <textarea name="content" placeholder="새 댓글 작성" required></textarea>
+                <button type="submit">등록</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
