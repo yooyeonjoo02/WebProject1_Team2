@@ -18,7 +18,7 @@ VALUES ('테니스 게시판', '테니스 관련 모임 및 글을 올리는 게
 
 -- 'Football Training Tips' 포스트는 'Football Forum' 보드(1)에 속함
 INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, board_id)
-VALUES ('참가 희망합니다.', '글 내용을 입력하세요', '2024-08-23 09:00:00', '2024-08-23 09:30:00', 1, 1);
+VALUES ('축구 모임 0830, 장소: 앨리스 성수랩', '축구 모임 모집합니다. 장소는 성수 앨리스랩, 일시는 0830입니다. 참가 희망하시는 분들 댓글 달아주세요', '2024-08-23 09:00:00', '2024-08-23 09:30:00', 1, 1);
 
 -- 'Basketball Tactics' 포스트는 'Basketball Insights' 보드(2)에 속함
 INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, board_id)
@@ -29,7 +29,7 @@ INSERT INTO Posts (post_name, post_content, post_date, post_updated, usr_id, boa
 VALUES ('헤드 래디컬 테니스 라켓 팝니다', '헤드 래디컬 라켓 팝니다. 무게 300g, 3그립, 13만원에 팔아요', '2024-08-25 11:00:00', '2024-08-25 11:20:00', 3, 3);
 
 INSERT INTO Comments (content, date, registration, usr_id, post_id)
-VALUES ('Great tips! I will try them out.', '2024-08-23 10:00:00', true, 2, 1);
+VALUES ('참가 희망합니다.', '2024-08-23 10:00:00', true, 2, 1);
 
 INSERT INTO Comments (content, date, registration, usr_id, post_id)
 VALUES ('와! 꿀팁 감사합니다', '2024-08-24 11:00:00', true, 3, 2);
