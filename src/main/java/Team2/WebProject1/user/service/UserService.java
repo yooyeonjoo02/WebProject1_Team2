@@ -44,9 +44,31 @@ public class UserService {
     }
     //todo 유저업데이트시 이메일 중복에 의해 작동 안하는 이슈 발생
     public UserDTO updateUser(UserDTO userDTO) {
-        User user = UserMapper.toEntity(userDTO);
-        User updatedUser = userRepository.save(user);
-        return UserMapper.toDTO(updatedUser);
+        // 유저 아이디로 기존 유저 조회
+        Optional<User> existingUserOpt = userRepository.findById(userDTO.getUsrId());
+
+        if (existingUserOpt.isPresent()) {
+            User existingUser = existingUserOpt.get();
+
+            // 아이디와 이메일을 제외한 다른 정보 업데이트
+            if (userDTO.getUsrPassword() != null) {
+                existingUser.setUsrPassword(userDTO.getUsrPassword());
+            }
+            if (userDTO.getUsrName() != null) {
+                existingUser.setUsrName(userDTO.getUsrName());
+            }
+            if (userDTO.getUsrPhone() != null) {
+                existingUser.setUsrPhone(userDTO.getUsrPhone());
+            }
+            if (userDTO.getUsrSports() != null) {
+                existingUser.setUsrSports(userDTO.getUsrSports());
+            }
+
+            User updatedUser = userRepository.save(existingUser);
+            return UserMapper.toDTO(updatedUser);
+        } else {
+            throw new IllegalArgumentException("User not found");
+        }
     }
 
     public void deleteUserById(Integer id) {

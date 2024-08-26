@@ -7,37 +7,19 @@
 <body>
 <h1>Edit User Profile</h1>
 <form th:action="@{/users/edit}" th:object="${user}" method="post">
+	<!-- User ID hidden field -->
+	<input type="hidden" th:field="*{usrId}" />
 
-	<div>
-		<label for="usrEmail">이메일:</label>
-		<input type="email" id="usrEmail" th:field="*{usrEmail}" readonly>
-	</div>
+	<!-- Email field - read-only -->
+	<input type="email" th:field="*{usrEmail}" readonly="readonly" placeholder="Email" />
 
-	<div>
-		<label for="usrPassword">비밀번호:</label>
-		<input type="text" id="usrPassword" th:field="*{usrPassword}">
-	</div>
+	<!-- Other fields -->
+	<input type="password" th:field="*{usrPassword}" placeholder="Password" />
+	<input type="text" th:field="*{usrName}" placeholder="Name" />
+	<input type="text" th:field="*{usrPhone}" placeholder="Phone" />
+	<input type="text" th:field="*{usrSports}" placeholder="Sports" />
 
-	<div>
-		<label for="usrName">이름:</label>
-		<input type="text" id="usrName" th:field="*{usrName}" required>
-	</div>
-
-	<div>
-		<label for="usrPhone">전화번호:</label>
-		<input type="text" id="usrPhone" th:field="*{usrPhone}" required>
-	</div>
-
-	<div>
-		<label for="usrSports">좋아하는 운동:</label>
-		<input type="text" id="usrSports" th:field="*{usrSports}" required>
-	</div>
-
-	<button type="submit">회원정보 수정</button>
-	<!-- 회원 탈퇴 버튼 -->
-	<form th:action="@{/users/delete}" method="post" style="display:inline;">
-		<button type="submit" onclick="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">Delete Account</button>
-	</form>
+	<button type="submit">Update</button>
 </form>
 </body>
 </html>
