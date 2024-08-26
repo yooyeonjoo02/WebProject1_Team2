@@ -38,7 +38,8 @@ public class PostViewController {
         PostDTO post = postService.getPostById(postId);
         model.addAttribute("post", post);
         model.addAttribute("boardId", boardId);
-        return "posts/postDetails"; // 게시글 상세 페이지
+        //return "posts/postDetails"; // 게시글 상세 페이지
+        return "postWithComments";
     }
 
     @GetMapping("/{postId}/edit")
