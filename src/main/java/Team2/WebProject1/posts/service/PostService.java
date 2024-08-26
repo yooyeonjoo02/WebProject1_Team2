@@ -68,6 +68,7 @@ public class PostService {
         }).orElse(null);
     }
 
+
     public boolean deletePost(int id) {
         return postRepository.findById(id).map(post -> {
             postRepository.delete(post);
