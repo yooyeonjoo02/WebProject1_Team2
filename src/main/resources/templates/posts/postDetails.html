@@ -1,17 +1,114 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Post Details</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1 th:text="${post.postName}"></h1>-->
+<!--<p th:text="${post.postContent}"></p>-->
+
+<!--<a th:href="@{/boards/{boardId}/posts(boardId=${boardId})}">Back to Posts</a>-->
+<!--<a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit Post</a>-->
+<!--<form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">-->
+<!--    <input type="hidden" name="_method" value="delete"/>-->
+<!--    <button type="submit">Delete Post</button>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Post Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px; /* 박스를 더 크게 만듦 */
+            min-height: 1500px;
+            margin: 0 auto; /* 중앙 정렬 */
+            background: #fff;
+            border-radius: 10px;
+            padding: 40px; /* 내부 여백을 증가시킴 */
+            box-sizing: border-box;
+            position: relative; /* 상대적 위치 설정 */
+            left: 0; /* 위치 조정 제거 */
+        }
+
+        h1 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 10px solid #87CEEB;
+            color: #333;
+            font-size: 24px;
+        }
+
+        p {
+            margin: 20px 0;
+            font-size: 16px;
+            color: #555;
+            white-space: pre-line; /* 줄바꿈을 유지 */
+            padding: 15px; /* 내부 여백 */
+            border: 1px solid #ccc; /* 테두리 색상 */
+            border-radius: 10px; /* 모서리 둥글게 */
+            background-color: #f9f9f9; /* 배경색 */
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            color: #87CEEB;
+            font-size: 16px;
+            margin-right: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background-color: #87CEEB;
+            color: white;
+        }
+
+        button {
+            background-color: #87CEEB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #00BFFF;
+        }
+
+        /* 스타일링을 위한 여백 추가 */
+        form {
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-<h1 th:text="${post.postName}"></h1>
-<p th:text="${post.postContent}"></p>
+<div class="container">
+    <h1 th:text="${post.postName}"></h1>
+    <p th:text="${post.postContent}"></p>
 
-<a th:href="@{/boards/{boardId}/posts(boardId=${boardId})}">Back to Posts</a>
-<a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit Post</a>
-<form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
-    <input type="hidden" name="_method" value="delete"/>
-    <button type="submit">Delete Post</button>
-</form>
+    <a th:href="@{/boards/{boardId}/posts(boardId=${boardId})}">Back to Posts</a>
+    <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit Post</a>
+
+    <form th:action="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
+        <input type="hidden" name="_method" value="delete"/>
+        <button type="submit">Delete Post</button>
+    </form>
+</div>
 </body>
 </html>
+
