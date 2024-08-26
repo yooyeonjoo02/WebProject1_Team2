@@ -1,73 +1,54 @@
-package Team2.WebProject1.board.controller;
+/*package Team2.WebProject1.board.controller;
 
-import Team2.WebProject1.board.dto.AddBoardRequest;
-//import Team2.WebProject1.board.dto.BoardRequestDTO;
-import Team2.WebProject1.board.dto.BoardResponse;
-import Team2.WebProject1.board.dto.UpdateBoardRequest;
-import Team2.WebProject1.board.entity.Board;
+import Team2.WebProject1.board.dto.BoardRequestDTO;
+import Team2.WebProject1.board.dto.BoardResponseDTO;
 import Team2.WebProject1.board.service.BoardService;
-import Team2.WebProject1.user.dto.UserDTO;
-import jakarta.servlet.http.HttpSession;
-import lombok.RequiredArgsConstructor;
+import Team2.WebProject1.user.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RequiredArgsConstructor
 @RestController
+@RequestMapping("/api/boards")
 public class BoardApiController {
 
     @Autowired
     private BoardService boardService;
 
+    @PostMapping
+    public ResponseEntity<BoardResponseDTO> createBoard(@RequestBody BoardRequestDTO boardRequestDTO, @AuthenticationPrincipal User currentUser) {
+        boardRequestDTO.setUsrId(currentUser.getUsrId());
+        boardRequestDTO.setUsrName(currentUser.getUsrName());
 
-    // todo 08/22 15:53 createBoard 수정
-    @PostMapping("/api/boards")
-    public ResponseEntity<Board> createBoard(@RequestBody AddBoardRequest request) {
-        Board savedBoard = boardService.save(request);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedBoard);
+        BoardResponseDTO savedBoard = boardService.createBoard(boardRequestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedBoard);
     }
 
-
-    // 모든 게시판 조회
-    @GetMapping("/api/boards")
-    public ResponseEntity<List<BoardResponse>> getAllBoard() {
-        List<BoardResponse> boards = boardService.findAll()
-                .stream()
-                .map(BoardResponse::new)
-                .toList();
-
-        return ResponseEntity.ok()
-                .body(boards);
+    @GetMapping
+    public ResponseEntity<List<BoardResponseDTO>> getAllBoards() {
+        List<BoardResponseDTO> boards = boardService.getAllBoards();
+        return ResponseEntity.ok(boards);
     }
 
-    @GetMapping("/api/boards/{id}")
-    public ResponseEntity<BoardResponse> getBoardById(@PathVariable("id") int id) {
-        Board board = boardService.findById(id);
-
-        return ResponseEntity.ok()
-                .body(new BoardResponse(board));
+    @GetMapping("/{id}")
+    public ResponseEntity<BoardResponseDTO> getBoardById(@PathVariable int id) {
+        BoardResponseDTO board = boardService.getBoardById(id);
+        return ResponseEntity.ok(board);
     }
 
-    @PutMapping("/api/boards/{id}")
-    public ResponseEntity<Board> updateBoard(@PathVariable("id") int id,
-                                                 @RequestBody UpdateBoardRequest request) {
-        Board updatedBoard = boardService.update(id, request);
-
-        return ResponseEntity.ok()
-                .body(updatedBoard);
+    @PutMapping("/{id}")
+    public ResponseEntity<BoardResponseDTO> updateBoard(@PathVariable int id, @RequestBody BoardRequestDTO requestDTO) {
+        BoardResponseDTO updatedBoard = boardService.updateBoard(id, requestDTO);
+        return ResponseEntity.ok(updatedBoard);
     }
 
-    @DeleteMapping("/api/boards/{id}")
-    public ResponseEntity<Void> deleteBoard(@PathVariable("id") int id) {
-        boardService.delete(id);
-
-        return ResponseEntity.ok()
-                .build();
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteBoard(@PathVariable int id) {
+        boardService.deleteBoard(id);
+        return ResponseEntity.noContent().build();
     }
-}
+}*/
