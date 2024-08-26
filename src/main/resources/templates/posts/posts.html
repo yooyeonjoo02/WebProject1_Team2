@@ -23,28 +23,285 @@
 <!--</body>-->
 <!--</html>-->
 
+
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Posts</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            margin: 0;-->
+<!--            padding: 20px;-->
+<!--            background-color: #fff;-->
+<!--        }-->
+
+<!--        h1 {-->
+<!--            margin: 0;-->
+<!--            padding-bottom: 10px;-->
+<!--            border-bottom: 10px solid #87CEEB;-->
+<!--            color: #333;-->
+<!--            font-size: 24px;-->
+<!--        }-->
+
+<!--        a {-->
+<!--            display: inline-block;-->
+<!--            text-decoration: none;-->
+<!--            color: #87CEEB;-->
+<!--            font-size: 16px;-->
+<!--            margin-right: 15px;-->
+<!--            padding: 10px;-->
+<!--            border-radius: 8px;-->
+<!--        }-->
+
+<!--        a:hover {-->
+<!--            background-color: #87CEEB;-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        .post-container {-->
+<!--            display: grid;-->
+<!--            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Adjust the minimum width of the boxes */-->
+<!--            gap: 20px;-->
+<!--        }-->
+
+<!--        .post {-->
+<!--            box-sizing: border-box;-->
+<!--            padding: 20px;-->
+<!--            border: 1px solid #ddd;-->
+<!--            border-radius: 10px;-->
+<!--            background-color: #f9f9f9;-->
+<!--            height: auto; /* Allow dynamic height */-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            justify-content: space-between; /* Space out elements */-->
+<!--            position: relative; /* For absolute positioning of the separator */-->
+<!--        }-->
+
+<!--        .post-content {-->
+<!--            flex: 1; /* Allow content area to grow */-->
+<!--            max-height: 5.6em; /* Approximate height for 3 lines of text */-->
+<!--            overflow: hidden; /* Hide overflow content */-->
+<!--            position: relative; /* For absolute positioning of the ellipsis */-->
+<!--        }-->
+
+<!--        .post-content::after {-->
+<!--            content: '...'; /* Show ellipsis if content is clipped */-->
+<!--            position: absolute;-->
+<!--            bottom: 0;-->
+<!--            right: 0;-->
+<!--            background: #f9f9f9; /* Match background color */-->
+<!--            padding-left: 5px;-->
+<!--        }-->
+
+<!--        .post-buttons {-->
+<!--            border-top: 1px solid #ddd; /* Add a separator */-->
+<!--            padding-top: 10px;-->
+<!--            margin-top: 10px;-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            gap: 10px;-->
+<!--        }-->
+
+<!--        h2 {-->
+<!--            margin: 0;-->
+<!--            padding-bottom: 10px;-->
+<!--            border-bottom: 2px solid #87CEEB;-->
+<!--            color: #333;-->
+<!--            font-size: 20px;-->
+<!--        }-->
+
+<!--        p {-->
+<!--            margin: 10px 0;-->
+<!--            font-size: 16px;-->
+<!--            color: #555;-->
+<!--            white-space: pre-line; /* Preserve line breaks */-->
+<!--        }-->
+
+<!--        button {-->
+<!--            background-color: #87CEEB;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 8px;-->
+<!--            cursor: pointer;-->
+<!--            font-size: 16px;-->
+<!--            margin-right: 10px;-->
+<!--        }-->
+
+<!--        button:hover {-->
+<!--            background-color: #00BFFF;-->
+<!--        }-->
+
+<!--        /* For the form to display inline with the button */-->
+<!--        form {-->
+<!--            display: inline;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>Posts for Board ID: <span th:text="${boardId}"></span></h1>-->
+
+<!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
+
+<!--<div class="post-container">-->
+<!--    <div class="post" th:each="post : ${posts}">-->
+<!--        <div class="post-content">-->
+<!--            <h2 th:text="${post.postName}"></h2>-->
+<!--            <p th:text="${post.postContent}"></p>-->
+<!--        </div>-->
+<!--        <div class="post-buttons">-->
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>-->
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>-->
+<!--            <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">-->
+<!--                <input type="hidden" name="_method" value="delete"/>-->
+<!--                <button type="submit">Delete</button>-->
+<!--            </form>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Posts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 10px solid #2F4F6F; /* Changed to Dark Slate Blue */
+            color: #333;
+            font-size: 24px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            color: #2F4F6F; /* Changed to Dark Slate Blue */
+            font-size: 16px;
+            margin-right: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background-color: #2F4F6F; /* Changed to Dark Slate Blue */
+            color: white;
+        }
+
+        .post-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Adjust the minimum width of the boxes */
+            gap: 20px;
+        }
+
+        .post {
+            box-sizing: border-box;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            height: auto; /* Allow dynamic height */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Space out elements */
+            position: relative; /* For absolute positioning of the separator */
+        }
+
+        .post-content {
+            flex: 1; /* Allow content area to grow */
+            max-height: 5.6em; /* Approximate height for 3 lines of text */
+            overflow: hidden; /* Hide overflow content */
+            position: relative; /* For absolute positioning of the ellipsis */
+        }
+
+        .post-content::after {
+            content: '...'; /* Show ellipsis if content is clipped */
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #f9f9f9; /* Match background color */
+            padding-left: 5px;
+        }
+
+        .post-buttons {
+            border-top: 1px solid #ddd; /* Add a separator */
+            padding-top: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        h2 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2F4F6F; /* Changed to Dark Slate Blue */
+            color: #333;
+            font-size: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #555;
+            white-space: pre-line; /* Preserve line breaks */
+        }
+
+        button {
+            background-color: #2F4F6F; /* Changed to Dark Slate Blue */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #1E3A4F; /* Slightly darker shade for hover effect */
+        }
+
+        /* For the form to display inline with the button */
+        form {
+            display: inline;
+        }
+    </style>
 </head>
 <body>
 <h1>Posts for Board ID: <span th:text="${boardId}"></span></h1>
 
 <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>
 
-<ul>
-    <li th:each="post : ${posts}">
-        <h2 th:text="${post.postName}"></h2>
-        <p th:text="${post.postContent}"></p>
-        <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>
-        <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
-        <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post" style="display:inline">
-            <input type="hidden" name="_method" value="delete"/>
-            <button type="submit">Delete</button>
-        </form>
-    </li>
-</ul>
+<div class="post-container">
+    <div class="post" th:each="post : ${posts}">
+        <div class="post-content">
+            <h2 th:text="${post.postName}"></h2>
+            <p th:text="${post.postContent}"></p>
+        </div>
+        <div class="post-buttons">
+            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>
+            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
+            <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
 </body>
 </html>
+
 

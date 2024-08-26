@@ -190,10 +190,109 @@
 <!--</form>-->
 <!--</body>-->
 <!--</html>-->
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>게시글 수정</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">-->
+<!--    <input type="hidden" name="_method" value="put"/> &lt;!&ndash; PUT 메서드 사용을 지정 &ndash;&gt;-->
+
+<!--    <table>-->
+<!--        <tr><td><h2>게시글 수정하기</h2></td></tr>-->
+<!--        <tr><td><input type="text" placeholder="제목을 입력하세요" name="postName" th:value="${post.postName}"></td></tr>-->
+<!--        <tr><td><textarea placeholder="내용을 입력하세요" name="postContent" th:text="${post.postContent}"></textarea></td></tr>-->
+<!--        <tr>-->
+<!--            <td colspan="2" style="text-align: center;">-->
+<!--                <input type="submit" value="수정완료" onclick="alert('수정 완료!')">-->
+<!--                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">-->
+<!--            </td>-->
+<!--        </tr>-->
+<!--    </table>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>게시글 수정</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            border-collapse: separate;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        h2 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 10px solid #87CEEB;
+            color: #333;
+        }
+
+        input[type="text"], textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        input[type="submit"] {
+            background-color: #87CEEB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00BFFF;
+        }
+
+        tr:not(:last-child) {
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* 스타일링을 위한 여백 추가 */
+        td[colspan="2"] {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
 <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
@@ -206,13 +305,14 @@
         <tr>
             <td colspan="2" style="text-align: center;">
                 <input type="submit" value="수정완료" onclick="alert('수정 완료!')">
-                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">
+<!--                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">-->
             </td>
         </tr>
     </table>
 </form>
 </body>
 </html>
+
 
 
 
