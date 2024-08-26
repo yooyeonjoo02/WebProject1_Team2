@@ -109,9 +109,24 @@ public class BoardController {
     }
 
     // 게시판 삭제
-    @PostMapping("/{id}/delete")
+    /*@PostMapping("/{id}/delete")
     public String deleteBoard(@PathVariable("id") int id) {
         boardService.deleteBoard(id);
+        return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
+    }*/
+    /*@DeleteMapping("/{id}/delete")
+    public ResponseEntity<String> deleteBoard(@PathVariable int boardId) {
+        try {
+            boardService.deleteBoardById(boardId);
+            return ResponseEntity.ok("게시판이 삭제되었습니다.");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("게시판 삭제에 실패했습니다.");
+        }
+    }*/
+
+    @PostMapping("/{id}/delete")
+    public String deleteBoard(@PathVariable("id") int id) {
+        boardService.deleteBoardById(id);
         return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
     }
 }

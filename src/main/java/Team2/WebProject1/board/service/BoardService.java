@@ -8,6 +8,7 @@ import Team2.WebProject1.user.entity.User;
 import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -79,9 +80,11 @@ public class BoardService {
     }
 
     // 게시판 삭제
-    public void deleteBoard(int id) {
+    @Transactional
+    public void deleteBoardById(int id) {
         Board board = boardRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Board not found"));
         boardRepository.delete(board);
     }
+
 }

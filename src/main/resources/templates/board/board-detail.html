@@ -9,7 +9,7 @@
 <body>
 <div class="container mt-5">
     <h1 class="text-center" th:text="${board.brdName}">게시판 제목</h1>
-    <p class="text-center text-muted" th:text="'Created by ' + ${board.usrName} + ' on ' + ${#dates.format(board.brdDate, 'yyyy-MM-dd HH:mm')}">작성자 및 날짜 정보</p>
+    <p th:text="${#temporals.format(board.brdDate, 'yyyy-MM-dd HH:mm:ss')}"></p>
     <hr>
 
     <div class="row mt-4">
@@ -26,7 +26,7 @@
                 <ul class="list-group">
                     <li class="list-group-item" th:each="post : ${posts}">
                         <a th:href="@{/posts/{postId}(postId=${post.postId})}" th:text="${post.postName}">게시물 제목</a>
-                        <p class="text-center text-muted" th:text="'Created by ' + ${board.usrName} + ' on ' + ${#temporals.format(board.brdDate, 'yyyy-MM-dd HH:mm')}">1</p>
+                        <p class="text-center text-muted" th:text="'Created by ' + ${post.usrName} + ' on ' + ${#temporals.format(post.postDate, 'yyyy-MM-dd HH:mm')}">1</p>
                     </li>
                 </ul>
             </div>
@@ -35,9 +35,47 @@
             </div>
         </div>
     </div>
+
+    <!-- 삭제 버튼 추가 -->
+    <div class="row mt-4">
+        <div class="col-md-8 offset-md-2 text-center">
+            <form th:action="@{/boards/{id}/delete(id=${board.boardId})}" method="post">
+                <button type="submit" class="btn btn-danger">게시판 삭제</button>
+            </form>
+        </div>
+    </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 </body>
 </html>
+
+<!-- 삭제 기능 스크립트 -->
+<script>
+    function confirmDelete() {
+        if (confirm("정말로 이 게시판을 삭제하시겠습니까?")) {
+            // 삭제 요청을 서버로 전송
+            fetch('/boards/' + /* Replace with boardId */, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': /* Insert CSRF Token if needed */
+                }
+            }).then(response => {
+                if (response.ok) {
+                    alert("게시판이 삭제되었습니다.");
+                    window.location.href = '/boards'; // 게시판 목록으로 이동
+                } else {
+                    alert("게시판 삭제에 실패했습니다.");
+                }
+            }).catch(error => {
+                console.error('Error:', error);
+                alert("게시판 삭제 중 오류가 발생했습니다.");
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
+

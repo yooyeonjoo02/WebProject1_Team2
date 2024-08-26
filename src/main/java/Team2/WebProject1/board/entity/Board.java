@@ -1,5 +1,6 @@
 package Team2.WebProject1.board.entity;
 
+import Team2.WebProject1.posts.entity.Post;
 import Team2.WebProject1.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -7,6 +8,7 @@ import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Data
@@ -40,4 +42,8 @@ public class Board {
     protected void onCreate() {
         this.brdDate = LocalDateTime.now();
     }
+
+    @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Post> posts;
+
 }
