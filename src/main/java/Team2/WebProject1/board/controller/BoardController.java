@@ -85,27 +85,28 @@ public class BoardController {
     }
 
     // 특정 게시판 조회
-    @GetMapping("/{id}")
-    public String getBoardById(@PathVariable("id") int id, Model model) {
-        BoardResponseDTO board = boardService.getBoardById(id);
+    @GetMapping("/{boardId}")
+    public String getBoardById(@PathVariable("boardId") int boardId, Model model) {
+        BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("board", board);
         return "board/board-detail";  // "board-detail.html"을 반환하여 특정 게시판을 표시
+        //return "posts/posts";
     }
 
     // 게시판 수정 페이지로 이동
-    @GetMapping("/{id}/edit")
-    public String showEditBoardForm(@PathVariable("id") int id, Model model) {
-        BoardResponseDTO board = boardService.getBoardById(id);
+    @GetMapping("/{boardId}/edit")
+    public String showEditBoardForm(@PathVariable("id") int boardId, Model model) {
+        BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("boardRequestDTO", board);
         return "board/board-edit";  // "board-edit.html"을 반환하여 게시판 수정 폼을 표시
     }
 
     // 게시판 수정
-    @PostMapping("/{id}/edit")
-    public String updateBoard(@PathVariable("id") int id, @ModelAttribute BoardRequestDTO requestDTO, Model model) {
-        BoardResponseDTO updatedBoard = boardService.updateBoard(id, requestDTO);
+    @PostMapping("/{boardId}/edit")
+    public String updateBoard(@PathVariable("boardId") int boardId, @ModelAttribute BoardRequestDTO requestDTO, Model model) {
+        BoardResponseDTO updatedBoard = boardService.updateBoard(boardId, requestDTO);
         model.addAttribute("board", updatedBoard);
-        return "redirect:/boards/" + id;  // 게시판 수정 후 해당 게시판 상세 페이지로 리다이렉트
+        return "redirect:/boards/" + boardId;  // 게시판 수정 후 해당 게시판 상세 페이지로 리다이렉트
     }
 
     // 게시판 삭제
@@ -124,9 +125,9 @@ public class BoardController {
         }
     }*/
 
-    @PostMapping("/{id}/delete")
-    public String deleteBoard(@PathVariable("id") int id) {
-        boardService.deleteBoardById(id);
+    @PostMapping("/{boardId}/delete")
+    public String deleteBoard(@PathVariable("boardId") int boardId) {
+        boardService.deleteBoardById(boardId);
         return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
     }
 }

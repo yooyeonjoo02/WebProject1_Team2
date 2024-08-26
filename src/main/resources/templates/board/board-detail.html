@@ -12,29 +12,24 @@
     <p th:text="${#temporals.format(board.brdDate, 'yyyy-MM-dd HH:mm:ss')}"></p>
     <hr>
 
-    <div class="row mt-4">
-        <div class="col-md-8 offset-md-2">
-            <h4>게시판 설명</h4>
-            <p th:text="${board.brdIntro}">이곳에 게시판 설명이 표시됩니다.</p>
-        </div>
-    </div>
+    <h1>Posts for Board ID: <span th:text="${boardId}"></span></h1>
 
-    <div class="row mt-5">
-        <div class="col-md-8 offset-md-2">
-            <h4>게시물 목록</h4>
-            <div th:if="${posts != null}">
-                <ul class="list-group">
-                    <li class="list-group-item" th:each="post : ${posts}">
-                        <a th:href="@{/posts/{postId}(postId=${post.postId})}" th:text="${post.postName}">게시물 제목</a>
-                        <p class="text-center text-muted" th:text="'Created by ' + ${post.usrName} + ' on ' + ${#temporals.format(post.postDate, 'yyyy-MM-dd HH:mm')}">1</p>
-                    </li>
-                </ul>
-            </div>
-            <div th:if="${posts == null}">
-                <p>이 게시판에 게시물이 없습니다.</p>
-            </div>
-        </div>
-    </div>
+    <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>
+
+    <ul>
+        <li th:each="post : ${posts}">
+            <h2 th:text="${post.postName}"></h2>
+            <p th:text="${post.postContent}"></p>
+            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>
+            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
+            <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post" style="display:inline">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    </ul>
+
+
 
     <!-- 삭제 버튼 추가 -->
     <div class="row mt-4">
