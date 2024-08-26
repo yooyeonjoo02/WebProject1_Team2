@@ -56,7 +56,7 @@ public class CommentsController {
         comment.setDate(LocalDateTime.now());
 
         commentsService.saveComment(comment);
-        return String.format("redirect:/posts/%d/comments/view", postId); // Redirect to the comments view page
+        return String.format("redirect:/posts/%d/comments/view2", postId); // Redirect to the comments view page
     }
 
     @PutMapping("/{id}")
@@ -67,7 +67,7 @@ public class CommentsController {
         CommentsDTO updatedComment = commentsService.updateComment(id, commentDetails);
         if (updatedComment != null && updatedComment.getPostId() == postId) {
             // 댓글 수정 후 리디렉션할 경로 설정
-            return String.format("redirect:/posts/%d/comments/view", postId);
+            return String.format("redirect:/posts/%d/comments/view2", postId);
         } else {
 
             return "redirect:/error";
@@ -75,13 +75,13 @@ public class CommentsController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteComment(@PathVariable("id") int id, @PathVariable("postId") int postId) {
+    public String deleteComment(@PathVariable("id") int id, @PathVariable("postId") int postId) {
         CommentsDTO comment = commentsService.getCommentById(id);
         if (comment != null && comment.getPostId() == postId) {
             if (commentsService.deleteComment(id)) {
-                return ResponseEntity.noContent().build();
+                return String.format("redirect:/posts/%d/comments/view2", postId); // Redirect to the comments view page
             }
         }
-        return ResponseEntity.notFound().build();
+        return String.valueOf(ResponseEntity.notFound().build());
     }
 }
