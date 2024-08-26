@@ -94,6 +94,7 @@
     <a href="/boards/create" class="btn btn-primary mb-3">새로운 게시판 생성</a>
 </div>
 
+
 <!-- Board Cards -->
 <p th:if="${boardList != null}" th:text="'Board list size: ' + ${#lists.size(boardList)}"></p>
 <p th:if="${boardList == null}">No boards available.</p>
@@ -103,16 +104,19 @@
         <div class="row">
             <div th:each="board : ${boardList}" class="col-md-3">
                 <div class="card">
-                    <a th:href="@{/boards/{boardId}(boardId=${board.boardId})}" class="text-decoration-none">
+                    <a th:href="@{/boards/{boardId}(boardId=${board.boardId})}" class="text-decoration-none">-->
                         <div class="card-body">
                             <h5 class="card-title" th:text="${board.brdName}">Board Title</h5>
                             <p class="card-text" th:text="${board.brdIntro}">Board Content</p>
                         </div>
                     </a>
-                    <form th:action="@{/boards/{boardId}/delete(boardId=${board.boardId})}" method="post" style="display:inline;">
-                        <button type="submit" class="delete-button" onclick="return confirm('정말 이 게시판을 삭제하시겠습니까?');">삭제</button>
+                    <form th:action="@{/boards/{boardId}/delete(boardId=${board.boardId})}" method="post"
+                          style="display:inline;">
+                        <button type="submit" class="delete-button" onclick="return confirm('정말 이 게시판을 삭제하시겠습니까?');">
+                            삭제
+                        </button>
                     </form>
-                    <a th:href="@{/boards/{boardId}/edit(boardId=${board.boardId})}" class="edit-button">수정</a>
+                    <a th:href="@{/boards/{boardId}/edit(boardId=${board.boardId})}" class="edit-button" onclick="return confirm('게시판을 수정하시겠습니까?');">수정</a>
                 </div>
             </div>
         </div>

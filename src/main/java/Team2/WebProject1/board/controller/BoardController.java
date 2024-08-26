@@ -24,7 +24,13 @@ public class BoardController {
 
     // 게시판 생성 페이지 이동
     @GetMapping("/create")
-    public String createBoardForm(Model model) {
+    public String createBoardForm(Model model, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
+        }
+
         model.addAttribute("boardRequestDTO", new BoardRequestDTO());
         return "board/board-create";  // 게시판 생성 폼 페이지로 이동
     }
@@ -95,15 +101,28 @@ public class BoardController {
 
     // 게시판 수정 페이지로 이동
     @GetMapping("/{boardId}/edit")
-    public String showEditBoardForm(@PathVariable("boardId") int boardId, Model model) {
+    public String showEditBoardForm(@PathVariable("boardId") int boardId, Model model, HttpSession session, RedirectAttributes redirectAttributes) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            redirectAttributes.addFlashAttribute("errorMessage", "로그인이 필요합니다. 로그인 후 다시 시도해주세요.");
+            return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
+        }
+
         BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("boardRequestDTO", board);
-        return "board/board-edit";  //
+        return "board/board-edit";
     }
 
     // 게시판 수정
     @PostMapping("/{boardId}/edit")
-    public String updateBoard(@PathVariable("boardId") int boardId, @ModelAttribute BoardRequestDTO requestDTO, Model model) {
+    public String updateBoard(@PathVariable("boardId") int boardId, @ModelAttribute BoardRequestDTO requestDTO, Model model, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
+        }
+
         BoardResponseDTO updatedBoard = boardService.updateBoard(boardId, requestDTO);
         model.addAttribute("board", updatedBoard);
         return "redirect:/boards/" + boardId;  // 게시판 수정 후 해당 게시판 상세 페이지로 리다이렉트
@@ -112,7 +131,13 @@ public class BoardController {
 
     // 게시판 삭제
     @PostMapping("/{boardId}/delete")
-    public String deleteBoard(@PathVariable("boardId") int boardId) {
+    public String deleteBoard(@PathVariable("boardId") int boardId, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
+        }
+
         boardService.deleteBoardById(boardId);
         return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
     }
