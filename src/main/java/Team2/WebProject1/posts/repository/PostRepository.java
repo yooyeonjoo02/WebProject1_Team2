@@ -14,4 +14,6 @@ public interface PostRepository extends JpaRepository<Post, Integer> {
 
     // 특정 유저에 대한 모든 포스트를 조회하는 메서드 정의
     List<Post> findByUser_UsrId(int usrId);
+
+
 }

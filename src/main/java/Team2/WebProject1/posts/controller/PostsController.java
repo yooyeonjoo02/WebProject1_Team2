@@ -4,13 +4,11 @@ import Team2.WebProject1.posts.dto.PostDTO;
 import Team2.WebProject1.posts.service.PostService;
 import jakarta.servlet.http.HttpSession;
 import Team2.WebProject1.user.dto.UserDTO;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Controller
 @RequestMapping("/api/boards/{boardId}/posts")
@@ -65,30 +63,26 @@ public class PostsController {
         }
     }
     //---------------------------------------------------------------------------------------------------------
-    @DeleteMapping("/{postId}")
-    public ResponseEntity<Void> deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
-        PostDTO post = postService.getPostById(postId);
-        if (post != null && post.getBoardId() == boardId) {
-            if (postService.deletePost(postId)) {
-                return ResponseEntity.noContent().build(); // No Content
-            }
-        }
-        return ResponseEntity.notFound().build(); // Not Found
-    }
-
-    //    @GetMapping
-//    public ResponseEntity<List<PostDTO>> getAllPosts(@PathVariable("boardId") int boardId) {
-//        List<PostDTO> posts = postService.getAllPostsByBoardId(boardId);
-//        return ResponseEntity.ok(posts);
-//    }
-//
-//    @GetMapping("/{postId}")
-//    public ResponseEntity<PostDTO> getPostById(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
+//    @DeleteMapping("/{postId}")
+//    public ResponseEntity<PostDTO> deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
 //        PostDTO post = postService.getPostById(postId);
 //        if (post != null && post.getBoardId() == boardId) {
-//            return ResponseEntity.ok(post);
-//        } else {
-//            return ResponseEntity.notFound().build();
+//            PostDTO deletedPost = postService.deletePost(postId);
+//            if (deletedPost != null) {
+//                return ResponseEntity.ok(deletedPost); // 성공적으로 삭제된 PostDTO 반환
+//            }
 //        }
+//        return ResponseEntity.notFound().build(); // 찾을 수 없음
 //    }
+
+    @PostMapping("/{postId}")
+    public RedirectView deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
+        PostDTO post = postService.getPostById(postId);
+        if (post != null && post.getBoardId() == boardId) {
+            postService.deletePost(postId);
+        }
+        //return "redirect:/boards/" + boardId + "/posts";
+        return new RedirectView("/boards/" + boardId + "/posts");
+    }
+
 }

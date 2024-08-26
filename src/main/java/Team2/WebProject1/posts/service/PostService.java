@@ -1,5 +1,6 @@
 package Team2.WebProject1.posts.service;
 
+import Team2.WebProject1.comments.repository.CommentsRepository;
 import Team2.WebProject1.posts.dto.PostDTO;
 import Team2.WebProject1.posts.entity.Post;
 import Team2.WebProject1.posts.mapper.PostMapper;
@@ -20,12 +21,14 @@ public class PostService {
     private final PostRepository postRepository;
     private final UserRepository userRepository;
     private final BoardRepository boardRepository;
+    private final CommentsRepository commentsRepository;
 
     @Autowired
-    public PostService(PostRepository postRepository, UserRepository userRepository, BoardRepository boardRepository) {
+    public PostService(PostRepository postRepository, UserRepository userRepository, BoardRepository boardRepository, CommentsRepository commentsRepository) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
         this.boardRepository = boardRepository;
+        this.commentsRepository = commentsRepository;
     }
 
     public List<PostDTO> getAllPosts() {
@@ -69,10 +72,19 @@ public class PostService {
     }
 
 
-    public boolean deletePost(int id) {
+//    public boolean deletePost(int id) {
+//        return postRepository.findById(id).map(post -> {
+//            postRepository.delete(post);
+//            return true;
+//        }).orElse(false);
+//    }
+    public PostDTO deletePost(int id) {
         return postRepository.findById(id).map(post -> {
+            commentsRepository.deleteByPost_PostId(id); // 참조된 댓글 먼저 삭제
             postRepository.delete(post);
-            return true;
-        }).orElse(false);
+            return PostMapper.toDTO(post);
+        }).orElse(null);
     }
+
+
 }
