@@ -1,5 +1,4 @@
 package Team2.WebProject1.posts.controller;
-
 import Team2.WebProject1.posts.dto.PostDTO;
 import Team2.WebProject1.posts.service.PostService;
 import jakarta.servlet.http.HttpSession;
@@ -75,14 +74,33 @@ public class PostsController {
 //        return ResponseEntity.notFound().build(); // 찾을 수 없음
 //    }
 
-    @PostMapping("/{postId}")
-    public RedirectView deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
-        PostDTO post = postService.getPostById(postId);
-        if (post != null && post.getBoardId() == boardId) {
-            postService.deletePost(postId);
-        }
-        //return "redirect:/boards/" + boardId + "/posts";
-        return new RedirectView("/boards/" + boardId + "/posts");
+//    @PostMapping("/{postId}")
+//    public RedirectView deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
+//        PostDTO post = postService.getPostById(postId);
+//        if (post != null && post.getBoardId() == boardId) {
+//            postService.deletePost(postId);
+//        }
+//        //return "redirect:/boards/" + boardId + "/posts";
+//        return new RedirectView("/boards/" + boardId + "/posts");
+//    }
+
+//    // 삭제 요청을 처리하는 컨트롤러 메소드
+//    @DeleteMapping("/{postId}")
+//    public String deletePost(@PathVariable("boardId") int boardId, @PathVariable("postId") int postId) {
+//        PostDTO post = postService.getPostById(postId);
+//        if (post != null && post.getBoardId() == boardId) {
+//            postService.deletePost(postId);
+//        }
+//        return "redirect:/boards/" + boardId + "/posts";
+//    }
+
+    // 게시글 삭제하기
+    @DeleteMapping("/{postId}")
+    public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
+        postService.deletePost(postId);
+        // 삭제 후 목록 페이지로 리다이렉션
+        return "redirect:/boards/" + boardId + "/posts";
     }
+
 
 }
