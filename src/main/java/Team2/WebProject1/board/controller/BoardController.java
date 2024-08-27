@@ -35,24 +35,6 @@ public class BoardController {
         return "board/board-create";  // 게시판 생성 폼 페이지로 이동
     }
 
-    // 게시판 생성
-    /*@PostMapping("/create")
-    public String createBoard(@ModelAttribute BoardRequestDTO boardRequestDTO, HttpSession session, RedirectAttributes redirectAttributes) {
-        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) {
-            return "redirect:/boards";
-        }
-
-        boardRequestDTO.setUsrId(loggedInUser.getUsrId());
-        boardRequestDTO.setUsrName(loggedInUser.getUsrName());
-
-        boardService.createBoard(boardRequestDTO);
-
-        redirectAttributes.addFlashAttribute("successMessage", "Board created successfully!");
-        return "redirect:/boards";
-    }*/
-
     @PostMapping("/create")
     public ResponseEntity<String> createBoard(@RequestBody BoardRequestDTO boardRequestDTO, HttpSession session) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
@@ -74,14 +56,7 @@ public class BoardController {
         return ResponseEntity.ok("게시판 생성이 성공했습니다.");
     }
 
-
     // 모든 게시판 목록 조회
-    /*@GetMapping
-    public String getAllBoards(Model model) {
-        List<BoardResponseDTO> boards = boardService.getAllBoards();
-        model.addAttribute("boards", boards);
-        return "board/board-list";  // "board-list.html"을 반환하여 모든 게시판 목록을 표시
-    }*/
 
     @GetMapping
     public String getAllBoards(Model model) {

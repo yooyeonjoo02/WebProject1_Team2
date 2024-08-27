@@ -68,28 +68,50 @@
         <h1>FitHub</h1>
     </a>
 </head>
-<body>
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container-fluid">
-        <a class="navbar-brand ms-3" href="/users/login">로그인</a>
+        <!-- 로그인 상태에 따라 로그인/로그아웃 버튼을 표시 -->
+        <a class="navbar-brand" th:if="${session.loggedInUser != null}" th:href="@{/users/logout}" th:text="'로그아웃'"></a>
+        <a class="navbar-brand" th:if="${session.loggedInUser == null}" th:href="@{/users/login}" th:text="'로그인'"></a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <!-- Dropdown menus for different sports (축구, 농구, etc.) -->
-                <!-- Content here remains unchanged -->
+
+        <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+            <div class="d-flex">
+                <!-- Home 버튼을 왼쪽에 위치 -->
+                <a class="btn btn-outline-primary me-2" aria-current="page" th:href="@{/boards}">Home</a>
+            </div>
+
+            <!-- 자동으로 생성되는 네비게이션 항목들을 오른쪽에 위치 -->
+            <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                <li th:each="board : ${boardList}" class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" th:href="@{/boards/{boardId}/posts(boardId=${board.boardId})}" id="navbarDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false" th:text="${board.brdName}">
+                        Board Name
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" th:href="@{/boards/{boardId}/posts(boardId=${board.boardId})}">구인게시판</a></li>
+                        <li><a class="dropdown-item" href="#">용품거래</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
             </ul>
-            <form class="d-flex ms-4">
-                <input class="form-control me-6" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
         </div>
     </div>
 </nav>
 <!-- Navigation -->
+
+
+
+
+<body>
 <div class="form-group mt-3">
     <a href="/boards/create" class="btn btn-primary mb-3">새로운 게시판 생성</a>
 </div>
@@ -99,15 +121,12 @@
 <p th:if="${boardList != null}" th:text="'Board list size: ' + ${#lists.size(boardList)}"></p>
 <p th:if="${boardList == null}">No boards available.</p>
 
-<p th:if="${boardList != null}" th:text="'Board list size: ' + ${#lists.size(boardList)}"></p>
-<p th:if="${boardList == null}">No boards available.</p>
-
 <div th:if="${boardList != null}">
     <div class="container">
         <div class="row">
             <div th:each="board : ${boardList}" class="col-md-3">
                 <div class="card">
-                    <a th:href="@{/posts/{boardId}/comments/view2(boardId=${board.boardId})}" class="text-decoration-none">
+                    <a th:href="@{boards/{boardId}/posts(boardId=${board.boardId})}" class="text-decoration-none">
                         <div class="card-body">
                             <h5 class="card-title" th:text="${board.brdName}">Board Title</h5>
                             <p class="card-text" th:text="${board.brdIntro}">Board Content</p>
