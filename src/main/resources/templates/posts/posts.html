@@ -18,7 +18,11 @@
 <div th:replace="fragments/header :: header"></div>
 <h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>
 
-<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>
+<!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
+
+<div class="button-container">
+    <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}" class="add-post-button">Add New Post</a>
+</div>
 
 <div class="post-container">
     <div class="post" th:each="post : ${posts}">
@@ -30,7 +34,7 @@
 <!--            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>-->
             <a th:href="@{/posts/{postId}/comments/{commentView}(postId=${post.postId}, commentView='view2')}">View</a>
 
-            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>-->
             <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post" onsubmit="confirmDeletion(event)">
                 <input type="hidden" name="_method" value="delete"/>
                 <button type="submit">Delete</button>
