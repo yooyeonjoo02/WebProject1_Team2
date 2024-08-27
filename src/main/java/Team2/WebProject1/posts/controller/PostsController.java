@@ -21,8 +21,8 @@ public class PostsController {
     //----------------------------------------------------------------------------------------
     @PostMapping
     public Object createPost(@PathVariable("boardId") int boardId, @ModelAttribute PostDTO post, HttpSession session) {
-        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
         if (loggedInUser == null) {
             // Redirect to the login page if the user is not logged in
             return new RedirectView("/users/login");
@@ -39,8 +39,14 @@ public class PostsController {
     }
     //----------------------------------------------------------------------------------
     @PutMapping("/{postId}")
-    public RedirectView updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @ModelAttribute PostDTO postDetails) {
+    public RedirectView updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @ModelAttribute PostDTO postDetails, HttpSession session) {
         postDetails.setPostUpdated(LocalDateTime.now());
+
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+        if (loggedInUser == null) {
+            // Redirect to the login page if the user is not logged in
+            return new RedirectView("/users/login");
+        }
 
         PostDTO updatedPost = postService.updatePost(postId, postDetails);
         if (updatedPost != null && updatedPost.getBoardId() == boardId) {
@@ -53,7 +59,14 @@ public class PostsController {
     //---------------------------------------------------------------------------------------------------------
     // 게시글 삭제하기
     @DeleteMapping("/{postId}")
-    public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId) {
+    public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, HttpSession session) {
+
+//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+//        if (loggedInUser == null) {
+//            // Redirect to the login page if the user is not logged in
+//            return new RedirectView("/users/login");
+//        }
+
         postService.deletePost(postId);
         // 삭제 후 목록 페이지로 리다이렉션
         return "redirect:/boards/" + boardId + "/posts";

@@ -1,0 +1,66 @@
+body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            border-collapse: separate;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        h2 {
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 10px solid #87CEEB;
+            color: #333;
+        }
+
+        input[type="text"], textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        input[type="submit"] {
+            background-color: #87CEEB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00BFFF;
+        }
+
+        tr:not(:last-child) {
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* 스타일링을 위한 여백 추가 */
+        td[colspan="2"] {
+            text-align: center;
+        }
