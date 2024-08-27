@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>게시판 수정</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/board.css}">
-    <a href="/boards" style="color: inherit; text-decoration: none;">
-        <h1>FitHub</h1>
-    </a>
 </head>
+
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
 <!-- Content -->
 <div class="container mt-5">
     <h1 class="text-center">게시판 수정</h1>
