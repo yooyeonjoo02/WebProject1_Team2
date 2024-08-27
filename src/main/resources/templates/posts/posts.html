@@ -24,7 +24,6 @@
     <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}" class="add-post-button">Add New Post</a>
 </div>
 
-
 <div class="post-container">
     <div class="post" th:each="post : ${posts}">
         <div class="post-content">

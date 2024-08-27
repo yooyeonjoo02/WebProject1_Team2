@@ -1,10 +1,4 @@
 /* 기존 CSS 코드 */
-body {
-    font-family: Arial, sans-serif; /* Arial 폰트와 sans-serif 대체 폰트를 사용합니다. */
-    margin: 0; /* 페이지의 기본 외부 여백을 없앱니다. */
-    padding: 20px; /* 페이지 전체에 20px의 내부 여백을 설정합니다. */
-    background-color: #fff; /* 배경색을 흰색(#fff)으로 설정합니다. */
-}
 
 /*게시판 제목*/
 h2 {
