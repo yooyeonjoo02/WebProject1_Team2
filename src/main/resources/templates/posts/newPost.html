@@ -9,7 +9,8 @@
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
-<h1>Add a New Post</h1>
+
+<h2>Add a New Post</h2>
 <form th:action="@{/api/boards/{boardId}/posts(boardId=${boardId})}" method="post" th:object="${post}">
     <label for="postName">Title:</label>
     <input type="text" id="postName" name="postName" th:field="*{postName}"/>
