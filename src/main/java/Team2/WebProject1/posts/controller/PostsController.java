@@ -59,17 +59,18 @@ public class PostsController {
     //---------------------------------------------------------------------------------------------------------
     // 게시글 삭제하기
     @DeleteMapping("/{postId}")
-    public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, HttpSession session) {
+    public RedirectView deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, HttpSession session) {
 
-//        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-//        if (loggedInUser == null) {
-//            // Redirect to the login page if the user is not logged in
-//            return new RedirectView("/users/login");
-//        }
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+        if (loggedInUser == null) {
+            // Redirect to the login page if the user is not logged in
+            return new RedirectView("/users/login");
+        }
 
         postService.deletePost(postId);
         // 삭제 후 목록 페이지로 리다이렉션
-        return "redirect:/boards/" + boardId + "/posts";
+//        return "redirect:/boards/" + boardId + "/posts";
+        return new RedirectView("redirect:/boards/" + boardId + "/posts");
     }
 
 

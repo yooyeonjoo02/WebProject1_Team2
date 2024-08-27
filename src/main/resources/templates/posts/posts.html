@@ -34,7 +34,7 @@
 <!--            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>-->
             <a th:href="@{/posts/{postId}/comments/{commentView}(postId=${post.postId}, commentView='view2')}">View</a>
 
-            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>-->
             <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post" onsubmit="confirmDeletion(event)">
                 <input type="hidden" name="_method" value="delete"/>
                 <button type="submit">Delete</button>
