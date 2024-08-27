@@ -2,24 +2,61 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Post and Comments</title>
-
     <link rel="stylesheet" type="text/css" th:href="@{/css/comments.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+    <script>
+        // 수정 폼 보여주기
+        function showEditForm(button) {
+            const commentDiv = button.closest('.comment');
+            const commentContent = commentDiv.querySelector('.comment-content');
+            const editForm = commentDiv.querySelector('form.edit-form');
 
+            // 댓글 내용을 숨기고 수정 폼을 보여줌
+            commentContent.style.display = 'none';
+            editForm.style.display = 'block';
+        }
+
+        // 수정 폼 제출 처리
+        function submitEditForm(event, form) {
+            event.preventDefault(); // 기본 폼 제출 방지
+
+            const formData = new FormData(form);
+            const url = form.getAttribute('action');
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        throw new Error('댓글 수정 실패');
+                    }
+                })
+                .then(data => {
+                    // 댓글 내용을 새로 업데이트
+                    const commentDiv = form.closest('.comment');
+                    const commentContent = commentDiv.querySelector('.comment-content');
+                    commentContent.textContent = data.content;
+
+                    // 수정 폼을 숨기고 업데이트된 댓글 내용 보여줌
+                    commentContent.style.display = 'block';
+                    form.style.display = 'none';
+
+                    alert('수정 완료!');
+                })
+                .catch(error => {
+                    alert('오류: ' + error.message);
+                });
+        }
+    </script>
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
-<!--&lt;!&ndash; 상단 메뉴 &ndash;&gt;-->
-<!--<div class="header">-->
-<!--    <h1>FitHub</h1>-->
-<!--</div>-->
-<!--<div class="nav">-->
-<!--    <a href="#">테니스 게시판</a>-->
-<!--    <a href="#">농구 게시판</a>-->
-<!--    <a href="#">축구 게시판</a>-->
-<!--    <a href="#">배구 게시판</a>-->
-<!--    <a href="#" style="margin-left: auto;">LOGIN</a>-->
-<!--</div>-->
 
 <!-- 게시글 및 댓글 섹션 -->
 <div class="post-container">
@@ -30,16 +67,27 @@
 
         <!-- 게시글 수정 및 "Back to post" 링크 -->
         <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${post.boardId}, postId=${post.postId})}">수정</a>
-        <a th:href="@{/boards/{boardId}(boardId=${post.boardId})}">Back to post</a> <!-- New Back to post button -->
+        <a th:href="@{/boards/{boardId}(boardId=${post.boardId})}">Back to post</a>
     </div>
 
     <!-- 댓글 섹션 -->
     <div class="comments-section">
         <h3>댓글</h3>
         <div th:each="comment : ${comments}" class="comment">
-            <p th:text="${comment.content}">댓글 내용</p>
+            <p th:text="${comment.content}" class="comment-content">댓글 내용</p>
             <small>By: <span th:text="${comment.usrId}">유저 ID</span></small>
-            <a th:href="@{/posts/{postId}/comments/{id}/edit(postId=${post.postId}, id=${comment.commentId})}">수정</a>
+
+            <!-- 수정 버튼을 클릭하면 인라인 수정 폼을 보여줌 -->
+            <button type="button" onclick="showEditForm(this)">수정</button>
+
+            <!-- 인라인 수정 폼 (초기에는 숨겨져 있음) -->
+            <form th:action="@{/posts/{postId}/comments/{id}(postId=${post.postId}, id=${comment.commentId})}" method="post" class="edit-form" style="display:none;" onsubmit="submitEditForm(event, this)">
+                <textarea name="content" th:text="${comment.content}" required></textarea>
+                <input type="hidden" name="_method" value="put"/>
+                <button type="submit">수정 완료</button>
+            </form>
+
+            <!-- 삭제 폼 -->
             <form th:action="@{/posts/{postId}/comments/{id}(postId=${post.postId}, id=${comment.commentId})}" method="post">
                 <input type="hidden" name="_method" value="delete"/>
                 <button type="submit">삭제</button>
