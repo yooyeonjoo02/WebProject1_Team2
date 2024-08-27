@@ -1,25 +1,68 @@
 /* 공통 스타일 */
-body {
+/*body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
     margin: 0;
     padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center; *//* 왼쪽 정렬 *//*
+    align-items: center;
 }
 
-/* 페이지 제목 스타일 */
-h1 {
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 10px solid #2F4F6F; /* Dark Slate Blue */
-    color: #333;
+*//* 헤더 스타일 *//*
+header {
+    width: 100%;
+    background-color: #2F4F6F;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #ffffff;
     font-size: 24px;
+    margin: 0;
 }
 
-/* 링크 스타일 */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+*//* 링크 스타일 *//*
 a {
     display: inline-block;
     text-decoration: none;
-    color: #2F4F6F; /* Dark Slate Blue */
+    color: #2F4F6F; *//* Dark Slate Blue *//*
     font-size: 16px;
     margin-right: 15px;
     padding: 10px;
@@ -27,27 +70,27 @@ a {
 }
 
 a:hover {
-    background-color: #2F4F6F; /* Dark Slate Blue */
+    background-color: #2F4F6F; *//* Dark Slate Blue *//*
     color: white;
 }
 
-/* 네비게이션 바 스타일 */
+*//* 네비게이션 바 스타일 *//*
 .nav {
-    position: fixed; /* 화면 상단에 고정 */
+    position: fixed; *//* 화면 상단에 고정 *//*
     top: 0;
     width: 100%;
     display: flex;
     justify-content: center;
     background-color: #f1f1f1;
     padding: 10px;
-    z-index: 1000; /* 다른 콘텐츠보다 위에 위치 */
+    z-index: 1000; *//* 다른 콘텐츠보다 위에 위치 *//*
 }
 
 .nav a {
     margin: 0 15px;
     text-decoration: none;
     color: #006699;
-}
+}*/
 
 /* 게시판 컨테이너 스타일 */
 .board-container {
@@ -58,6 +101,7 @@ a:hover {
     margin: 100px auto 0 auto; /* 네비게이션 바 아래로 여백 추가 */
     gap: 20px; /* 각 게시판 아이템 사이의 간격 */
     padding: 0 20px; /* 좌우 패딩 추가 */
+    flex-direction: row; /* 수평 방향으로 카드 배치 */
 }
 
 /* 게시판 카드 스타일 */
@@ -67,7 +111,7 @@ a:hover {
     margin-bottom: 20px;
     padding: 20px;
     border-radius: 10px;
-    text-align: center;
+    text-align: left;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 카드에 그림자 효과 */
     transition: transform 0.2s ease-in-out;
 }
@@ -85,7 +129,7 @@ a:hover {
 .board-description {
     margin-top: 10px;
     font-size: 16px;
-    color: #333;
+    color: #2F4F6F;
 }
 
 /* 버튼 스타일 */
@@ -95,7 +139,7 @@ a:hover {
     font-size: 16px;
     font-weight: bold;
     color: white;
-    background-color: #006699;
+    background-color: #2F4F6F;
     border: none;
     border-radius: 8px;
     cursor: pointer;

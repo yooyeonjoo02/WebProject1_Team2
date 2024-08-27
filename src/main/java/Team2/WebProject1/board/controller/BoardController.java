@@ -70,13 +70,13 @@ public class BoardController {
     }
 
     // 특정 게시판 조회
-    @GetMapping("/{boardId}")
+    /*@GetMapping("/{boardId}")
     public String getBoardById(@PathVariable("boardId") int boardId, Model model) {
         BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("board", board);
         return "board/board-detail";  // "board-detail.html"을 반환하여 특정 게시판을 표시
         //return "posts/posts";
-    }
+    }*/
 
     // 게시판 수정 페이지로 이동
     @GetMapping("/{boardId}/edit")
@@ -106,11 +106,17 @@ public class BoardController {
             return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
         }
 
+        // 게시판 정보를 가져와 만든 유저와 비교
+        BoardResponseDTO existingBoard = boardService.getBoardById(boardId);
+        if (existingBoard == null || existingBoard.getUsrId() != loggedInUser.getUsrId()) {
+            // 권한이 없거나 존재하지 않는 게시판인 경우
+            return "redirect:/boards"; // 게시판 목록 페이지로 리다이렉트
+        }
+
         BoardResponseDTO updatedBoard = boardService.updateBoard(boardId, requestDTO);
         model.addAttribute("board", updatedBoard);
-        return "redirect:/boards";  // 게시판 수정 게시판 페이지로 리다이렉트
+        return "redirect:/boards";  // 게시판 수정 후 게시판 목록 페이지로 리다이렉트
     }
-
 
     // 게시판 삭제
     @PostMapping("/{boardId}/delete")
@@ -121,7 +127,15 @@ public class BoardController {
             return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
         }
 
+        // 게시판 정보를 가져와 만든 유저와 비교
+        BoardResponseDTO existingBoard = boardService.getBoardById(boardId);
+        if (existingBoard == null || existingBoard.getUsrId() != loggedInUser.getUsrId()) {
+            // 권한이 없거나 존재하지 않는 게시판인 경우
+            return "redirect:/boards"; // 게시판 목록 페이지로 리다이렉트
+        }
+
         boardService.deleteBoardById(boardId);
         return "redirect:/boards";  // 게시판 삭제 후 게시판 목록으로 리다이렉트
     }
+
 }
