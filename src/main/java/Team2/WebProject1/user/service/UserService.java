@@ -26,6 +26,10 @@ public class UserService {
         this.postRepository = postRepository;
     }
 
+    public boolean isEmailDuplicate(String email) {
+        return userRepository.findByUsrEmail(email).isPresent();
+    }
+
     public Optional<UserDTO> getUserById(Integer id) {
         return userRepository.findById(id)
                 .map(UserMapper::toDTO);
@@ -38,6 +42,9 @@ public class UserService {
     }
 
     public UserDTO createUser(UserDTO userDTO) {
+        if (isEmailDuplicate(userDTO.getUsrEmail())) {
+            throw new IllegalArgumentException("Email is already in use");
+        }
         User user = UserMapper.toEntity(userDTO);
         User savedUser = userRepository.save(user);
         return UserMapper.toDTO(savedUser);
