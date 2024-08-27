@@ -9,6 +9,7 @@ import Team2.WebProject1.user.entity.User;
 import Team2.WebProject1.user.repository.UserRepository;
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.board.repository.BoardRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -49,6 +50,7 @@ public class PostService {
                 .orElse(null);
     }
 
+    @Transactional
     public PostDTO savePost(PostDTO postDTO) {
         User user = userRepository.findById(postDTO.getUsrId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
@@ -62,6 +64,7 @@ public class PostService {
         return PostMapper.toDTO(savedPost);
     }
 
+    @Transactional
     public PostDTO updatePost(int id, PostDTO postDetails) {
         return postRepository.findById(id).map(post -> {
             post.setPostName(postDetails.getPostName());
@@ -70,7 +73,7 @@ public class PostService {
             return PostMapper.toDTO(postRepository.save(post));
         }).orElse(null);
     }
-
+    @Transactional
     public PostDTO deletePost(int id) {
         return postRepository.findById(id).map(post -> {
             commentsRepository.deleteByPost_PostId(id); // 참조된 댓글 먼저 삭제
