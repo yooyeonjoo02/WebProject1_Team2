@@ -1,0 +1,174 @@
+/* 공통 스타일 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* 페이지 제목 스타일 */
+h1 {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 10px solid #2F4F6F; /* Dark Slate Blue */
+    color: #333;
+    font-size: 24px;
+}
+
+/* 링크 스타일 */
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: #2F4F6F; /* Dark Slate Blue */
+    font-size: 16px;
+    margin-right: 15px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+a:hover {
+    background-color: #2F4F6F; /* Dark Slate Blue */
+    color: white;
+}
+
+/* 네비게이션 바 스타일 */
+.nav {
+    position: fixed; /* 화면 상단에 고정 */
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    z-index: 1000; /* 다른 콘텐츠보다 위에 위치 */
+}
+
+.nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #006699;
+}
+
+/* 게시판 컨테이너 스타일 */
+.board-container {
+    display: flex;
+    flex-wrap: wrap; /* 게시판 아이템을 여러 줄에 걸쳐서 배치 */
+    justify-content: flex-start; /* 왼쪽 정렬 */
+    max-width: 100%; /* 너비를 100%로 설정 */
+    margin: 100px auto 0 auto; /* 네비게이션 바 아래로 여백 추가 */
+    gap: 20px; /* 각 게시판 아이템 사이의 간격 */
+    padding: 0 20px; /* 좌우 패딩 추가 */
+}
+
+/* 게시판 카드 스타일 */
+.board-card {
+    background-color: #f1f1f1;
+    width: calc(33.333% - 20px); /* 세 칸에 배치되도록 계산 */
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 카드에 그림자 효과 */
+    transition: transform 0.2s ease-in-out;
+}
+
+.board-card:hover {
+    transform: translateY(-5px); /* 호버 시 카드가 살짝 올라가도록 */
+}
+
+.board-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2F4F6F; /* Dark Slate Blue */
+}
+
+.board-description {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* 버튼 스타일 */
+.button {
+    display: inline-block;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #006699;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #004466;
+}
+
+/* 새로운 게시판 생성 버튼 스타일 */
+.create-board-button {
+    margin: 20px 0;
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #28a745; /* Green */
+}
+
+.create-board-button:hover {
+    background-color: #218838; /* Darker Green */
+}
+
+/* 게시판 상세 페이지의 게시물 리스트 스타일 */
+.post-list {
+    margin-top: 20px;
+}
+
+.post-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.post-item a {
+    text-decoration: none;
+    color: #006699;
+    font-size: 18px;
+}
+
+.post-item a:hover {
+    text-decoration: underline;
+}
+
+/* 게시판 수정/삭제 버튼 스타일 */
+.edit-button, .delete-button {
+    padding: 10px 15px;
+    font-size: 14px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.edit-button {
+    background-color: #007bff; /* Blue */
+}
+
+.edit-button:hover {
+    background-color: #0056b3; /* Darker Blue */
+}
+
+.delete-button {
+    background-color: #dc3545; /* Red */
+    margin-left: 10px;
+}
+
+.delete-button:hover {
+    background-color: #c82333; /* Darker Red */
+}

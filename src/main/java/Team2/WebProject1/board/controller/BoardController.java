@@ -31,6 +31,10 @@ public class BoardController {
             return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
         }
 
+        // 웹 네비게이션 바에 있는 게시판 목록을 구현하기 위한 코드(2줄)
+        List<BoardResponseDTO> boardList = boardService.getAllBoards();
+        model.addAttribute("boardList", boardList);
+
         model.addAttribute("boardRequestDTO", new BoardRequestDTO());
         return "board/board-create";  // 게시판 생성 폼 페이지로 이동
     }
@@ -84,6 +88,10 @@ public class BoardController {
             return "redirect:/users/login"; // 로그인 페이지로 리다이렉트
         }
 
+        // 웹 네비게이션 바에 있는 게시판 목록을 구현하기 위한 코드(2줄)
+        List<BoardResponseDTO> boardList = boardService.getAllBoards();
+        model.addAttribute("boardList", boardList);
+
         BoardResponseDTO board = boardService.getBoardById(boardId);
         model.addAttribute("boardRequestDTO", board);
         return "board/board-edit";
@@ -100,7 +108,7 @@ public class BoardController {
 
         BoardResponseDTO updatedBoard = boardService.updateBoard(boardId, requestDTO);
         model.addAttribute("board", updatedBoard);
-        return "redirect:/boards/" + boardId;  // 게시판 수정 후 해당 게시판 상세 페이지로 리다이렉트
+        return "redirect:/boards";  // 게시판 수정 게시판 페이지로 리다이렉트
     }
 
 
