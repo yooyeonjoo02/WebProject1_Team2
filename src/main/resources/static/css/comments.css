@@ -1,34 +1,34 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
-    background-color: #fff;
-    /*justify-content: center; !* 이 부분은 수평으로 콘텐츠를 중앙 정렬합니다 *!*/
-    /*align-items: flex-start;*/
-}
+/*body {*/
+/*    font-family: Arial, sans-serif;*/
+/*    margin: 0;*/
+/*    padding: 20px;*/
+/*    background-color: #fff;*/
+/*    !*justify-content: center; !* 이 부분은 수평으로 콘텐츠를 중앙 정렬합니다 *!*!*/
+/*    !*align-items: flex-start;*!*/
+/*}*/
 
-h1 {
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 10px solid #2F4F6F; /* Dark Slate Blue */
-    color: #333;
-    font-size: 24px;
-}
+/*h1 {*/
+/*    margin: 0;*/
+/*    padding-bottom: 10px;*/
+/*    border-bottom: 10px solid #2F4F6F; !* Dark Slate Blue *!*/
+/*    color: #333;*/
+/*    font-size: 24px;*/
+/*}*/
 
-a {
-    display: inline-block;
-    text-decoration: none;
-    color: #2F4F6F; /* Dark Slate Blue */
-    font-size: 16px;
-    margin-right: 15px;
-    padding: 10px;
-    border-radius: 8px;
-}
+/*a {*/
+/*    display: inline-block;*/
+/*    text-decoration: none;*/
+/*    color: #2F4F6F; !* Dark Slate Blue *!*/
+/*    font-size: 16px;*/
+/*    margin-right: 15px;*/
+/*    padding: 10px;*/
+/*    border-radius: 8px;*/
+/*}*/
 
-a:hover {
-    background-color: #2F4F6F; /* Dark Slate Blue */
-    color: white;
-}
+/*a:hover {*/
+/*    background-color: #2F4F6F; !* Dark Slate Blue *!*/
+/*    color: white;*/
+/*}*/
 
 .nav {
     display: flex;

@@ -67,7 +67,7 @@
 
         <!-- 게시글 수정: 페이지 이동 방식 -->
         <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${post.boardId}, postId=${post.postId})}">수정</a>
-        <a th:href="@{/boards/{boardId}(boardId=${post.boardId})}">Back to post</a> <!-- 게시글 목록으로 돌아가기 -->
+        <a th:href="@{/boards/{boardId}/posts(boardId=${post.boardId})}">Back to post</a>
     </div>
 
     <!-- 댓글 섹션 -->
