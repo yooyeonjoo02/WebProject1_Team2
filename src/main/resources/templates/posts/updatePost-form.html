@@ -1,31 +1,61 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>게시글 수정</title>-->
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">-->
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/update.css}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<div th:replace="fragments/header :: header"></div>-->
+<!--<form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">-->
+<!--    <input type="hidden" name="_method" value="put"/> &lt;!&ndash; PUT 메서드 사용을 지정 &ndash;&gt;-->
+
+<!--    <table>-->
+<!--        <tr><td><h2>게시글 수정하기</h2></td></tr>-->
+<!--        <tr><td><input type="text" placeholder="제목을 입력하세요" name="postName" th:value="${post.postName}"></td></tr>-->
+<!--        <tr><td><textarea placeholder="내용을 입력하세요" name="postContent" th:text="${post.postContent}"></textarea></td></tr>-->
+<!--        <tr>-->
+<!--            <td colspan="2" style="text-align: center;">-->
+<!--                <input type="submit" value="수정완료" onclick="alert('수정 완료!')">-->
+<!--&lt;!&ndash;                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">&ndash;&gt;-->
+<!--            </td>-->
+<!--        </tr>-->
+<!--    </table>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>게시글 수정</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
-    <link rel="stylesheet" type="text/css" th:href="@{/css/update.css}">
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/update.css}">-->
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
+
+<h2>게시글  수정하기</h2>
 <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
     <input type="hidden" name="_method" value="put"/> <!-- PUT 메서드 사용을 지정 -->
 
     <table>
-        <tr><td><h2>게시글 수정하기</h2></td></tr>
+<!--        <tr><td><h2>게시글 수정하기</h2></td></tr>-->
         <tr><td><input type="text" placeholder="제목을 입력하세요" name="postName" th:value="${post.postName}"></td></tr>
         <tr><td><textarea placeholder="내용을 입력하세요" name="postContent" th:text="${post.postContent}"></textarea></td></tr>
         <tr>
             <td colspan="2" style="text-align: center;">
                 <input type="submit" value="수정완료" onclick="alert('수정 완료!')">
-<!--                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">-->
+                <!--                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">-->
             </td>
         </tr>
     </table>
 </form>
 </body>
 </html>
-
-
 
 
