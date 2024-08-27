@@ -42,7 +42,7 @@ public class UserController {
             model.addAttribute("user", createdUser);
             return "redirect:/users/login";  // 회원가입 후 로그인 페이지로 리디렉션
         } catch (IllegalArgumentException e) {
-            model.addAttribute("error", "회원가입 중 오류가 발생했습니다.");
+            model.addAttribute("error", "이미 사용 중인 이메일입니다. 다른 이메일을 사용해주세요.");
             return "user/register-form";  // 오류 시 다시 회원가입 폼으로 리디렉션
         }
     }
