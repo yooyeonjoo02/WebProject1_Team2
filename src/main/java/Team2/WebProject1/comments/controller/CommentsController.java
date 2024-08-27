@@ -60,18 +60,31 @@ public class CommentsController {
     }
 
     @PutMapping("/{id}")
-    public String updateComment(@PathVariable("id") int id, @PathVariable("postId") int postId, @ModelAttribute CommentsDTO commentDetails) {
-        // date 필드를 현재 시간으로 설정
-        commentDetails.setDate(LocalDateTime.now());
+    public ResponseEntity<?> updateComment(@PathVariable("id") int id, @PathVariable("postId") int postId, @ModelAttribute CommentsDTO commentDetails, HttpSession session) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
 
-        CommentsDTO updatedComment = commentsService.updateComment(id, commentDetails);
-        if (updatedComment != null && updatedComment.getPostId() == postId) {
-            // 댓글 수정 후 리디렉션할 경로 설정
-            return String.format("redirect:/posts/%d/comments/view2", postId);
-        } else {
-
-            return "redirect:/error";
+        if (loggedInUser == null) {
+            // 사용자가 로그인하지 않은 경우 401 Unauthorized 응답
+            return ResponseEntity.status(401).body("로그인이 필요합니다.");
         }
+
+        CommentsDTO existingComment = commentsService.getCommentById(id);
+        if (existingComment == null || existingComment.getPostId() != postId) {
+            // 댓글이 존재하지 않거나 게시글 ID가 일치하지 않는 경우 404 Not Found 응답
+            return ResponseEntity.status(404).body("댓글을 찾을 수 없습니다.");
+        }
+
+        if (existingComment.getUsrId() != loggedInUser.getUsrId()) {
+            // 로그인된 사용자가 이 댓글을 수정할 권한이 없음
+            return ResponseEntity.status(403).body("수정 권한이 없습니다!");
+        }
+
+        // 댓글 내용을 수정하고 현재 시간을 설정
+        existingComment.setContent(commentDetails.getContent());
+        existingComment.setDate(LocalDateTime.now());
+        CommentsDTO updatedComment = commentsService.updateComment(id, existingComment);
+
+        return ResponseEntity.ok(updatedComment); // 수정된 댓글 데이터를 JSON으로 반환
     }
 
     @DeleteMapping("/{id}")
