@@ -43,11 +43,13 @@ public class PostsController {
     public RedirectView updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @ModelAttribute PostDTO postDetails, HttpSession session) {
         postDetails.setPostUpdated(LocalDateTime.now());
 
-        PostDTO existingPost = postService.getPostById(boardId);
+        PostDTO existingPost = postService.getPostById(postId);
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-        if (loggedInUser == null || existingPost.getUsrId() != loggedInUser.getUsrId()) {
+        if (loggedInUser == null) {
             // Redirect to the login page if the user is not logged in
             return new RedirectView("/users/login");
+        } else if(existingPost.getUsrId() != loggedInUser.getUsrId()){
+            return new RedirectView("/posts/" + postId + "/comments/view2");
         }
 
         PostDTO updatedPost = postService.updatePost(postId, postDetails);
@@ -63,11 +65,13 @@ public class PostsController {
     @DeleteMapping("/{postId}")
     public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, HttpSession session) {
 
-        PostDTO existingPost = postService.getPostById(boardId);
+        PostDTO existingPost = postService.getPostById(postId);
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-        if (loggedInUser == null || existingPost.getUsrId() != loggedInUser.getUsrId()) {
+        if (loggedInUser == null) {
             // 절대 경로로 로그인 페이지로 리다이렉트
             return "redirect:/users/login";
+        } else if(existingPost.getUsrId() != loggedInUser.getUsrId()){
+            return "redirect:/boards/" + boardId + "/posts";
         }
 
         postService.deletePost(postId);

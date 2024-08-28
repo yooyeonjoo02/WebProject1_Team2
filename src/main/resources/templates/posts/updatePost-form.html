@@ -18,11 +18,36 @@
         <tr><td><textarea placeholder="내용을 입력하세요" name="postContent" th:text="${post.postContent}"></textarea></td></tr>
         <tr>
             <td colspan="2" style="text-align: center;">
-                <input type="submit" value="수정완료" onclick="alert('수정 완료!')">
-                <!--                <input type="submit" formaction="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" formmethod="post" value="삭제" onclick="alert('삭제 완료!')">-->
+<!--                <input type="submit" value="수정완료" onclick="alert('수정 완료!')">-->
+                <input type="submit" value="수정완료" onclick="handleSubmit(event)">
             </td>
         </tr>
     </table>
 </form>
+<script>
+    function handleSubmit(event) {
+        // 기본 폼 제출 동작 방지
+        event.preventDefault();
+
+        // 로그인 상태 확인
+            try {
+                const response = await fetch('/api/checkLogin');
+                const isLoggedIn = await response.json();
+
+                if (!isLoggedIn) {
+                    alert('로그인 상태가 아닙니다. 로그인 페이지로 이동합니다.');
+                    window.location.href = '/users/login';
+                    return;
+                }
+
+                // 입력값 가져오기
+                const inputValue = document.getElementById('userInput').value;
+
+            } catch (error) {
+                console.error('Error checking login status:', error);
+                alert('로그인 상태를 확인하는 데 문제가 발생했습니다.');
+            }
+    }
+</script>
 </body>
 </html>
