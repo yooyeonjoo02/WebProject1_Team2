@@ -11,9 +11,13 @@
     <link rel="stylesheet" type="text/css" th:href="@{/css/board.css}">
 </head>
 
+<body>
 
 <div th:replace="~{fragments/header :: header}"></div>
-<body>
+
+<!-- Navigation -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
 <!-- Content -->
 <div class="container mt-5">
     <h1 class="text-center">게시판 수정</h1>

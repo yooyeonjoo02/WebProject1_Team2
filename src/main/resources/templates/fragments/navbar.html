@@ -53,13 +53,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- 로그인 상태일 때 -->
-                <a class="btn btn-outline-primary ms-auto" th:if="${session.loggedInUser != null}"
-                   th:href="@{/users/logout}" th:text="'로그아웃'"></a>
-
-                <!-- 로그아웃 상태일 때 -->
-                <a class="btn btn-outline-primary ms-auto" th:if="${session.loggedInUser == null}"
-                   th:href="@{/users/login}" th:text="'로그인'"></a>
             </div>
         </div>
     </nav>

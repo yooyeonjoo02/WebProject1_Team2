@@ -15,7 +15,7 @@
     #board-container {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 20px;
+        gap: 20px; /* 카드 사이 갭*/
         margin-top: 700px; /* 헤더와 겹치지 않도록 마진 설정 */
         max-height: 70vh; /* 컨테이너의 최대 높이 설정 */
         overflow-y: auto; /* 세로 스크롤 활성화 */
@@ -26,11 +26,12 @@ body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
     margin: 0;
-    padding-top: 140px;    /* 위쪽 패딩 */
-    /*padding-right: 100px;  *//* 오른쪽 패딩 */
-    padding-bottom: 100px; /* 아래쪽 패딩 */
-    /*padding-left: 100px;*/
-    /*padding: 100px 0 0 0;  헤더와 네비게이션 바의 높이만큼 패딩 추가 */
+    /*padding: 80px; *//*추가*/
+
+    /*padding-top: 140px;    *//* 위쪽 패딩 *//*
+
+    padding-bottom: 100px; *//* 아래쪽 패딩 */
+    align-items: flex-start; /*추가1*/
     display: block; /* 기존 flex(왼쪽 정렬) 대신 block(가운데 정렬)으로 변경 */
     height: 100vh;
 }
@@ -85,9 +86,9 @@ nav ul {
     display: flex;
 }
 
-nav ul li {
+/*nav ul li {
     margin-left: 20px;
-}
+}*/
 
 nav ul li a {
     color: #ffffff;
@@ -99,21 +100,10 @@ nav ul li a:hover {
     text-decoration: underline;
 }
 
-/*.container {
-    margin-top: 700px; *//* 헤더의 높이에 맞게 조정 *//*
-    display: flex;
-    flex-wrap: wrap; *//* 여러 줄로 배치될 수 있도록 설정 *//*
-    gap: 20px; *//* 카드 사이의 간격 *//*
-    justify-content: flex-start; *//* 카드를 왼쪽 정렬 *//*
-}*/
-/* 게시판 컨테이너 스타일 (2~55, board-list 게시판 카드)*/
-
-
-
-/* 각 카드의 스타일 */
+/* 게시판 카드 */
 .card {
     border-radius: 20px;
-    border: 2px solid #2F4F6F;
+    border: 2px solid #2F4F6F; /*연한 회색으로 변경*/
     text-align: center;
     width: 100%; /* 그리드 셀에 맞춰 카드 너비를 100%로 설정 */
     height: 300px; /* 높이도 그리드 셀에 맞추어 조정 */
@@ -242,28 +232,6 @@ nav ul li a:hover {
     background-color: #218838; /* Darker Green */
 }
 
-/*
- 게시판 상세 페이지의 게시물 리스트 스타일
-.post-list {
-    margin-top: 20px;
-}
-
-.post-item {
-    padding: 15px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #ccc;
-}
-
-.post-item a {
-    text-decoration: none;
-    color: #006699;
-    font-size: 18px;
-}
-
-.post-item a:hover {
-    text-decoration: underline;
-}
-*/
 
 /* 게시판 수정/삭제 버튼 스타일 */
 .edit-button, .delete-button {
