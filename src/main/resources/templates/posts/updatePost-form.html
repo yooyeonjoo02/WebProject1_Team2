@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>게시글 수정</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/updatePost.css}">
 
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
 <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post">
     <input type="hidden" name="_method" value="put"/> <!-- PUT 메서드 사용을 지정 -->
 

@@ -6,6 +6,7 @@ body {
     background-color: #f4f4f4; /* 페이지 배경색을 연한 회색으로 설정 */
 }
 
+
 /*게시판 제목*/
 h2 {
     position: absolute; /* 요소를 절대 위치로 설정합니다. */
@@ -95,21 +96,7 @@ h2 {
     gap: 10px; /* 버튼들 사이에 10px의 간격을 둡니다. */
 }
 
-/*view버튼*/
-a {
-    display: inline-block; /* a 요소를 인라인 블록으로 설정하여 여백과 패딩을 적용할 수 있도록 합니다. */
-    text-decoration: none; /* 링크의 밑줄을 제거합니다. */
-    color: #2F4F6F; /* 텍스트 색상을 어두운 파란색(#2F4F6F)으로 설정합니다. */
-    font-size: 16px; /* 텍스트 크기를 16px로 설정합니다. */
-    margin-right: 15px; /* 오른쪽에 15px의 외부 여백을 설정합니다. */
-    padding: 10px; /* 내부에 10px의 여백을 추가합니다. */
-    border-radius: 8px; /* 모서리를 8px 만큼 둥글게 만듭니다. */
-}
 
-a:hover {
-    background-color: #2F4F6F; /* 링크에 마우스를 올리면 배경색이 어두운 파란색(#2F4F6F)으로 바뀝니다. */
-    color: white; /* 링크에 마우스를 올리면 텍스트 색상이 흰색으로 바뀝니다. */
-}
 
 h3 {
     margin: 0; /* h2 요소의 기본 외부 여백을 없앱니다. */
