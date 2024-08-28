@@ -1,7 +1,7 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 80px 20px 20px; /* 헤더 높이에 맞춰 패딩 추가 */
+    /*padding: 80px 20px 20px; !* 헤더 높이에 맞춰 패딩 추가 *!*/
     background-color: #fff;
     justify-content: center;
     align-items: flex-start;
