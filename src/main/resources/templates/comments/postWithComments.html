@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Post and Comments</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" type="text/css" th:href="@{/css/comments.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
     <script>
@@ -57,6 +58,7 @@
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <!-- 게시글 및 댓글 섹션 -->
 <div class="post-container">
