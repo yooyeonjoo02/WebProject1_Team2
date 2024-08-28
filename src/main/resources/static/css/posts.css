@@ -10,7 +10,7 @@ body {
 /*게시판 제목*/
 h2 {
     position: absolute; /* 요소를 절대 위치로 설정합니다. */
-    top: 130px; /* 상단에서 140px 떨어진 위치에 배치합니다. */
+    top: 150px; /* 상단에서 140px 떨어진 위치에 배치합니다. */
     left: 100px; /* 왼쪽에서 30px 떨어진 위치에 배치합니다. */
     margin: 0; /* h1 요소의 기본 외부 여백을 없앱니다. */
     padding-bottom: 10px; /* 하단에 10px의 내부 여백을 추가합니다. */
@@ -33,7 +33,7 @@ h2 {
     text-decoration: none;
     border-radius: 5px;
     position: absolute;
-    top: 190px; /* 상단에서 180px 떨어진 위치 */
+    top: 210px; /* 상단에서 180px 떨어진 위치 */
     left: 100px; /* 왼쪽에서 20px 떨어진 위치 */
 }
 
@@ -56,7 +56,7 @@ h2 {
 
 /* 게시글 박스 내부*/
 .post {
-    top: 200px; /* 상단에서 180px 떨어진 위치 */
+    top: 150px; /* 상단에서 180px 떨어진 위치 */
     left: 20px; /* 왼쪽에서 20px 떨어진 위치 */
     box-sizing: border-box; /* 패딩과 테두리를 포함한 전체 크기를 설정합니다. */
     padding: 20px; /* 내부에 20px의 여백을 추가합니다. */
