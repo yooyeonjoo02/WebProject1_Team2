@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Posts</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/posts.css}">
-
     <script>
         function confirmDeletion(event) {
             if (!confirm("진짜로 게시물을 삭제하시겠습니까?")) {
@@ -14,15 +13,21 @@
         }
     </script>
 </head>
+
+
+
 <body>
 <div th:replace="fragments/header :: header"></div>
 <h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>
-
+<!--<h2>Posts for Board ID: <span th:text="${board.board_id}"></span></h2>-->
 <!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
 
 <div class="button-container">
     <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}" class="add-post-button">Add New Post</a>
 </div>
+
+
+
 
 <div class="post-container">
     <div class="post" th:each="post : ${posts}">
