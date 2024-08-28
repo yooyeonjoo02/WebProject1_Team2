@@ -21,8 +21,8 @@
 <body>
 <div th:replace="fragments/header :: header"></div>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
-<h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>
-<!--<h2>Posts for Board ID: <span th:text="${board.board_id}"></span></h2>-->
+<!--<h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>-->
+<h2><span th:text="${brdName}"></span></h2>
 <!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
 
 <div class="button-container">

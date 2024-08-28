@@ -28,6 +28,7 @@ public class PostMapper {
                 .postUpdated(post.getPostUpdated())
                 .usrId(post.getUser().getUsrId())
                 .boardId(post.getBoard().getBoardId())
+                .brdName(post.getBoard().getBrdName())
                 .build();
     }
 }

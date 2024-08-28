@@ -20,6 +20,8 @@ public class PostDTO {
     private int usrId;  // User ID만 포함
     private int boardId;
 
+    private String brdName;
+
 
     public PostDTO(Post post) {
         this.postId = post.getPostId();
@@ -29,5 +31,6 @@ public class PostDTO {
         this.postUpdated = post.getPostUpdated();
         this.usrId = post.getUser().getUsrId();
         this.boardId = post.getBoard().getBoardId();
+        this.brdName = post.getBoard().getBrdName();
     }
 }
