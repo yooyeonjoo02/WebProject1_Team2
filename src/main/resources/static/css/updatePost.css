@@ -1,7 +1,7 @@
 body {
     font-family: Arial, sans-serif; /* 페이지의 기본 폰트를 Arial로 설정하고, Arial이 없으면 sans-serif를 사용 */
     margin: 0; /* 페이지의 기본 외부 여백을 제거 */
-    padding: 20px; /* 페이지 전체에 20px의 내부 여백을 추가 */
+    /*padding: 20px; /* 페이지 전체에 20px의 내부 여백을 추가 */
     background-color: #fff; /* 페이지 배경색을 흰색으로 설정 */
 }
 
