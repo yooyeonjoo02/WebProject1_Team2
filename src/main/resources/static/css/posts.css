@@ -96,6 +96,23 @@ h2 {
     gap: 10px; /* 버튼들 사이에 10px의 간격을 둡니다. */
 }
 
+.post-buttons a {
+    display: inline-block; /* a 태그를 인라인 블록 요소로 설정 */
+    background-color: #2F4F6F; /* 버튼의 배경색을 어두운 파란색으로 설정 */
+    color: white; /* 버튼 텍스트 색상을 흰색으로 설정 */
+    padding: 10px 20px; /* 버튼 내부에 상하 10px, 좌우 20px의 여백을 추가 */
+    text-decoration: none; /* 링크의 밑줄을 제거 */
+    border-radius: 8px; /* 버튼의 모서리를 8px 만큼 둥글게 설정 */
+    font-size: 16px; /* 버튼 텍스트 크기를 16px로 설정 */
+    margin-right: 10px; /* 버튼들 간의 간격을 위해 오른쪽에 10px의 여백을 추가 */
+    transition: background-color 0.3s ease; /* 배경색이 변경될 때 부드럽게 전환 */
+    cursor: pointer; /* 버튼 위에 커서를 올리면 포인터 모양으로 변경 */
+}
+
+/* 버튼 호버 스타일 */
+.post-buttons a:hover {
+    background-color: #1E3A4F; /* 버튼에 마우스를 올리면 배경색을 더 짙은 파란색으로 변경 */
+}
 
 
 h3 {
