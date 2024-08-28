@@ -7,6 +7,9 @@ body {
 
 /* 테이블 스타일 */
 table {
+position: relative; /* 상대 위치 지정 */
+    top: 80px; /* 상단에서 20px 아래로 이동 */
+    left: 525px; /* 왼쪽에서 10px 오른쪽으로 이동 */
     width: 800px; /* 테이블 너비를 부모 요소의 100%로 설정 */
     max-width: 1000px; /* 테이블의 최대 너비를 600px로 설정 */
     min-width: 300px;

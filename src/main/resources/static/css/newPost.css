@@ -9,7 +9,7 @@ body {
 /* 제목 스타일 */
 h2 {
     position: absolute; /* 요소를 절대 위치로 설정합니다. */
-    top: 120px; /* 상단에서 140px 떨어진 위치에 배치합니다. */
+    top: 150px; /* 상단에서 140px 떨어진 위치에 배치합니다. */
     left: 100px; /* 왼쪽에서 30px 떨어진 위치에 배치합니다. */
     margin: 0; /* h1 요소의 기본 외부 여백을 없앱니다. */
     padding-bottom: 10px; /* 하단에 10px의 내부 여백을 추가합니다. */
@@ -20,6 +20,9 @@ h2 {
 
 /* 폼 스타일 */
 form {
+position: relative; /* 상대 위치 지정 */
+    top: 100px; /* 상단에서 20px 아래로 이동 */
+    left: 10px; /* 왼쪽에서 10px 오른쪽으로 이동 */
     width: 800px; /* 폼의 너비를 800px로 설정 */
     max-width: 1000px; /* 폼의 최대 너비를 1000px로 설정 */
     min-width: 300px; /* 폼의 최소 너비를 300px로 설정 */
@@ -29,6 +32,7 @@ form {
     border-radius: 10px; /* 폼의 모서리를 10px 만큼 둥글게 설정 */
     padding: 20px; /* 폼 내부에 20px의 여백을 추가 */
     box-shadow: 0 0 10px rgba(0,0,0,0.1); /* 폼에 0, 0 위치에서 10px 크기의 그림자를 추가 */
+
 }
 
 /* 레이블 스타일 */
@@ -55,7 +59,7 @@ textarea {
 }
 
 /* 제출 버튼 스타일 */
-input[type="submit"] {
+button[type="submit"] {
     background-color: #2F4F6F; /* 버튼의 배경색을 어두운 파란색으로 설정 */
     color: white; /* 버튼 텍스트 색상을 흰색으로 설정 */
     border: none; /* 버튼의 테두리를 없앰 */
@@ -63,10 +67,13 @@ input[type="submit"] {
     border-radius: 8px; /* 버튼의 모서리를 8px 만큼 둥글게 설정 */
     cursor: pointer; /* 버튼 위에 커서를 올리면 포인터 모양으로 변경 */
     font-size: 16px; /* 버튼 텍스트 크기를 16px로 설정 */
+    transition: background-color 0.3s ease; /* 배경색이 변경될 때 부드럽게 전환 */
+    margin-top: 10px; /* 위쪽에 10px의 여백을 추가 */
+    margin-left: 330px;
 }
 
-/* 제출 버튼 호버 스타일 */
-input[type="submit"]:hover {
+/* 버튼 호버 스타일 */
+button[type="submit"]:hover {
     background-color: #1E3A4F; /* 버튼에 마우스를 올리면 배경색을 더 짙은 파란색으로 변경 */
 }
 
