@@ -77,7 +77,7 @@
         <h3>댓글</h3>
         <div th:each="comment : ${comments}" class="comment">
             <p th:text="${comment.content}" class="comment-content">댓글 내용</p>
-            <small>By: <span th:text="${comment.usrId}">유저 ID</span></small>
+            <small>By: <span th:text="${commentUserNames[comment.commentId]}">유저 ID</span></small>
 
             <!-- 댓글 수정: 인라인 수정 방식 -->
             <button type="button" onclick="showEditForm(this)">수정</button>

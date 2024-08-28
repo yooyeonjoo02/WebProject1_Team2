@@ -27,12 +27,16 @@ public class CommentsService {
         this.userRepository = userRepository;
         this.postRepository = postRepository;
     }
-
+    // 사용자 이름 조회 메서드
+    public String getUserNameByUsrId(int usrId) {
+        return userRepository.findUsrNameByUsrId(usrId).orElse("Unknown User");
+    }
     public List<CommentsDTO> getAllComments() {
         return commentsRepository.findAll().stream()
                 .map(CommentsMapper::toDTO)
                 .collect(Collectors.toList());
     }
+
     public List<CommentsDTO> getAllCommentsByPostId(int postId) {
         return commentsRepository.findByPost_PostId(postId).stream()
                 .map(CommentsMapper::toDTO)
