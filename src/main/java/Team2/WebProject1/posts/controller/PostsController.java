@@ -43,8 +43,9 @@ public class PostsController {
     public RedirectView updatePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, @ModelAttribute PostDTO postDetails, HttpSession session) {
         postDetails.setPostUpdated(LocalDateTime.now());
 
+        PostDTO existingPost = postService.getPostById(boardId);
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-        if (loggedInUser == null) {
+        if (loggedInUser == null || existingPost.getUsrId() != loggedInUser.getUsrId()) {
             // Redirect to the login page if the user is not logged in
             return new RedirectView("/users/login");
         }
