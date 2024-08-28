@@ -1,34 +1,11 @@
-/*body {*/
-/*    font-family: Arial, sans-serif;*/
-/*    margin: 0;*/
-/*    padding: 20px;*/
-/*    background-color: #fff;*/
-/*    !*justify-content: center; !* 이 부분은 수평으로 콘텐츠를 중앙 정렬합니다 *!*!*/
-/*    !*align-items: flex-start;*!*/
-/*}*/
-
-/*h1 {*/
-/*    margin: 0;*/
-/*    padding-bottom: 10px;*/
-/*    border-bottom: 10px solid #2F4F6F; !* Dark Slate Blue *!*/
-/*    color: #333;*/
-/*    font-size: 24px;*/
-/*}*/
-
-/*a {*/
-/*    display: inline-block;*/
-/*    text-decoration: none;*/
-/*    color: #2F4F6F; !* Dark Slate Blue *!*/
-/*    font-size: 16px;*/
-/*    margin-right: 15px;*/
-/*    padding: 10px;*/
-/*    border-radius: 8px;*/
-/*}*/
-
-/*a:hover {*/
-/*    background-color: #2F4F6F; !* Dark Slate Blue *!*/
-/*    color: white;*/
-/*}*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 80px 20px 20px; /* 헤더 높이에 맞춰 패딩 추가 */
+    background-color: #fff;
+    justify-content: center;
+    align-items: flex-start;
+}
 
 .nav {
     display: flex;
@@ -47,20 +24,29 @@
     display: flex;
     justify-content: space-between;
     padding: 20px;
-    max-width: 80%; /* 너비를 80%로 설정하여 여백 줄이기 */
-    margin: 0 auto; /* 가운데 정렬 */
+    max-width: 80%;
+    margin: 0 auto;
+    background-color: #f9f9f9; /* 전체 배경색 */
+    border-radius: 10px; /* 전체 영역의 모서리를 둥글게 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 약간의 그림자 추가 */
 }
 
 .post-content {
-    width: 75%; /* 글 섹션의 너비를 75%로 설정 */
+    width: 75%;
+    background-color: #ffffff; /* 게시글 영역의 배경색 */
+    padding: 20px;
+    border-radius: 10px; /* 게시글 영역의 모서리를 둥글게 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 약간의 그림자 추가 */
 }
 
 .comments-section {
-    width: 20%; /* 댓글 섹션의 너비를 20%로 설정 */
+    width: 20%;
+    background-color: #e9ecef; /* 댓글 영역의 배경색 */
     border-left: 2px solid #ccc;
     padding-left: 20px;
+    border-radius: 10px; /* 댓글 영역의 모서리를 둥글게 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 약간의 그림자 추가 */
 }
-
 
 .comment {
     background-color: #f1f1f1;
