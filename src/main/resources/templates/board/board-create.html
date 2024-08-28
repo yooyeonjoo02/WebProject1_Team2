@@ -1,12 +1,16 @@
+<!-- 게시판 생성 페이지 -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>게시판</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+    <title>게시판 생성</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">-->
     <link rel="stylesheet" type="text/css" th:href="@{/css/board.css}">
 </head>
+
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 <!-- Content -->
@@ -15,19 +19,16 @@
     <form id="boardForm">
         <div class="mb-3">
             <label for="brdName" class="form-label">게시판 제목</label>
-            <input type="text" class="form-control" id="brdName" name="brdName" placeholder="제목 입력">
+            <input type="text" class="form-control" id="brdName" name="brdName" placeholder="제목은 띄어쓰기 포함, 50자까지 작성할 수 있습니다.">
         </div>
         <div class="mb-3">
             <label for="brdIntro" class="form-label">게시판 소개</label>
-            <textarea class="form-control" id="brdIntro" name="brdIntro" rows="3" placeholder="내용 입력"></textarea>
+            <textarea class="form-control" id="brdIntro" name="brdIntro" rows="3" placeholder="내용은 띄어쓰기 포함, 255자까지 작성할 수 있습니다."></textarea>
         </div>
         <button type="submit" class="btn btn-primary">게시판 작성</button>
         <button type="button" class="btn btn-secondary" onclick="window.location.href='/boards';">취소</button>
     </form>
 </div>
-<!-- Content -->
-
-
 <!-- 추가된 JavaScript -->
 <script>
     document.getElementById("boardForm").addEventListener("submit", function(event) {
@@ -57,8 +58,8 @@
             }
         })
         .catch(error => {
-            console.error("Error:", error.message);
-            alert("게시판 생성에 실패했습니다. " + error.message);
+            console.error("Error:");
+            alert("게시판 생성에 실패했습니다. 제목과 소개의 글자 수 제한을 확인해 주세요.");
         });
     });
 </script>
@@ -69,6 +70,5 @@
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
 </script>
 </body>
-
 </html>
 
