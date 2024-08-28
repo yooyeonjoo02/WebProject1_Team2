@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Posts</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">-->
     <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/posts.css}">
     <script>
@@ -18,6 +20,7 @@
 
 <body>
 <div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 <h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>
 <!--<h2>Posts for Board ID: <span th:text="${board.board_id}"></span></h2>-->
 <!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
