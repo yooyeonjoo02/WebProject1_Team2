@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,6 +44,25 @@ public class PostService {
                 .map(PostMapper::toDTO)
                 .collect(Collectors.toList());
     }
+
+//    public String getBoardNameById(String brdName) {
+//        // 게시판 이름으로 게시판을 찾고, 게시판 ID를 반환
+//        return postRepository.findByBoard_BrdName(brdName)
+//                .map(PostMapper::toDTO) // 게시판 ID를 추출
+//                .orElseThrow(() -> new NoSuchElementException("게시판을 찾을 수 없습니다."));
+//    }
+    public String getBoardNameById(int boardId) {
+        return boardRepository.findByBoardId(boardId)
+                .map(Board::getBrdName) // 게시판 이름을 반환
+                .orElseThrow(() -> new NoSuchElementException("게시판을 찾을 수 없습니다."));
+    }
+//    public String getBoardNameById(String brdName) {
+//        return postRepository.findByBoard_BrdName(brdName).stream()
+//                .map(PostMapper::toDTO)
+//                .collect(Collectors.toList());
+//    }
+
+
 
     public PostDTO getPostById(int id) {
         return postRepository.findById(id)
