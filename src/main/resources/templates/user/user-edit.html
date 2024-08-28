@@ -2,12 +2,13 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-	<title>Edit User Profile</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
 	<link rel="stylesheet" type="text/css" th:href="@{/css/user.css}">
 </head>
 <body>
 <div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <form th:action="@{/users/edit}" th:object="${user}" method="post">
 	<h1>Edit User Profile</h1>
