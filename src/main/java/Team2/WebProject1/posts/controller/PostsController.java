@@ -1,4 +1,5 @@
 package Team2.WebProject1.posts.controller;
+import Team2.WebProject1.board.dto.BoardResponseDTO;
 import Team2.WebProject1.posts.dto.PostDTO;
 import Team2.WebProject1.posts.service.PostService;
 import jakarta.servlet.http.HttpSession;
@@ -61,8 +62,9 @@ public class PostsController {
     @DeleteMapping("/{postId}")
     public String deletePost(@PathVariable("postId") int postId, @PathVariable("boardId") int boardId, HttpSession session) {
 
+        PostDTO existingPost = postService.getPostById(boardId);
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
-        if (loggedInUser == null) {
+        if (loggedInUser == null || existingPost.getUsrId() != loggedInUser.getUsrId()) {
             // 절대 경로로 로그인 페이지로 리다이렉트
             return "redirect:/users/login";
         }
