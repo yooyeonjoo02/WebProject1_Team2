@@ -37,7 +37,12 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+// 8/24 19:32 박유찬 추가
+tasks.withType(JavaCompile) {
+	options.compilerArgs << '-parameters'
+}
 
 tasks.named('test') {
 	useJUnitPlatform()
 }
+

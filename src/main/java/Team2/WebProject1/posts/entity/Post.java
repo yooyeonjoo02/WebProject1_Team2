@@ -1,10 +1,12 @@
-package Team2.WebProject1.post.entity;
+package Team2.WebProject1.posts.entity;
+import Team2.WebProject1.comments.entity.Comments;
 import Team2.WebProject1.board.entity.Board;
 import Team2.WebProject1.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
+
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -21,20 +23,17 @@ public class Post {
     @Column(name = "post_id", nullable = false)
     private int postId;
 
-    @Column(name = "post_name", nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String postName;
 
-    @Column(name = "post_content", nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String postContent;
 
-    @Column(name = "post_date", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime postDate;
 
-    @Column(name = "post_updated")
+    @Column
     private LocalDateTime postUpdated;
-
-//    @Column(name = "post_created")
-//    private LocalDateTime postCreated;
 
     @ManyToOne
     @JoinColumn(name = "usr_id", nullable = false)
@@ -43,4 +42,7 @@ public class Post {
     @ManyToOne
     @JoinColumn(name = "board_id", nullable = false)
     private Board board;
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Comments> comments;  // Comments와의 관계 설정
 }

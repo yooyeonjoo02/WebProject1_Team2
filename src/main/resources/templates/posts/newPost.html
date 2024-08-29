@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Post</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/newPost.css}">
+
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<h2>Add a New Post</h2>
+<form th:action="@{/api/boards/{boardId}/posts(boardId=${boardId})}" method="post" th:object="${post}">
+    <label for="postName">Title:</label>
+    <input type="text" id="postName" name="postName" th:field="*{postName}"/>
+
+    <label for="postContent">Content:</label>
+    <textarea id="postContent" name="postContent" th:field="*{postContent}"></textarea>
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

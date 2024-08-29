@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">-->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/myCommon.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/posts.css}">
+    <script>
+        function confirmDeletion(event) {
+            if (!confirm("진짜로 게시물을 삭제하시겠습니까?")) {
+                event.preventDefault();
+            }
+        }
+    </script>
+</head>
+
+
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<!--<h2>Posts for Board ID: <span th:text="${boardId}"></span></h2>-->
+<h2><span th:text="${brdName}"></span></h2>
+<!--<a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}">Add New Post</a>-->
+
+<div class="button-container">
+    <a th:href="@{/boards/{boardId}/posts/new(boardId=${boardId})}" class="add-post-button">Add New Post</a>
+</div>
+
+
+
+
+<div class="post-container">
+    <div class="post" th:each="post : ${posts}">
+        <div class="post-content">
+            <h3 th:text="${post.postName}"></h3>
+            <p th:text="${post.postContent}"></p>
+        </div>
+        <div class="post-buttons">
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}">View</a>-->
+            <a th:href="@{/posts/{postId}/comments/{commentView}(postId=${post.postId}, commentView='view2')}">View</a>
+
+<!--            <a th:href="@{/boards/{boardId}/posts/{postId}/edit(boardId=${boardId}, postId=${post.postId})}">Edit</a>-->
+            <form th:action="@{/api/boards/{boardId}/posts/{postId}(boardId=${boardId}, postId=${post.postId})}" method="post" onsubmit="confirmDeletion(event)">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

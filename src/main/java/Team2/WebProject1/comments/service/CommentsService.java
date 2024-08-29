@@ -4,6 +4,8 @@ import Team2.WebProject1.comments.dto.CommentsDTO;
 import Team2.WebProject1.comments.entity.Comments;
 import Team2.WebProject1.comments.mapper.CommentsMapper;
 import Team2.WebProject1.comments.repository.CommentsRepository;
+import Team2.WebProject1.posts.entity.Post;
+import Team2.WebProject1.posts.repository.PostRepository;
 import Team2.WebProject1.user.entity.User;
 import Team2.WebProject1.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,15 +19,26 @@ public class CommentsService {
 
     private final CommentsRepository commentsRepository;
     private final UserRepository userRepository;
+    private final PostRepository postRepository;
 
     @Autowired
-    public CommentsService(CommentsRepository commentsRepository, UserRepository userRepository) {
+    public CommentsService(CommentsRepository commentsRepository, UserRepository userRepository, PostRepository postRepository) {
         this.commentsRepository = commentsRepository;
         this.userRepository = userRepository;
+        this.postRepository = postRepository;
     }
-
+    // 사용자 이름 조회 메서드
+    public String getUserNameByUsrId(int usrId) {
+        return userRepository.findUsrNameByUsrId(usrId).orElse("Unknown User");
+    }
     public List<CommentsDTO> getAllComments() {
         return commentsRepository.findAll().stream()
+                .map(CommentsMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+
+    public List<CommentsDTO> getAllCommentsByPostId(int postId) {
+        return commentsRepository.findByPost_PostId(postId).stream()
                 .map(CommentsMapper::toDTO)
                 .collect(Collectors.toList());
     }
@@ -37,18 +50,21 @@ public class CommentsService {
     }
 
     public CommentsDTO saveComment(CommentsDTO commentDTO) {
-        // 세션에서 usrId를 가져오고, 이를 통해 User 객체를 조회
+        // 유저 조회
         User user = userRepository.findById(commentDTO.getUsrId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user ID"));
 
-        // User 엔티티와 연결된 Comment 엔티티를 생성
-        Comments comment = CommentsMapper.toEntity(commentDTO, user);
+        // 게시글 조회
+        Post post = postRepository.findById(commentDTO.getPostId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid post ID"));
+
+        // Comment 엔티티 생성
+        Comments comment = CommentsMapper.toEntity(commentDTO, user, post); // user와 post를 함께 전달
 
         // 저장
         Comments savedComment = commentsRepository.save(comment);
         return CommentsMapper.toDTO(savedComment);
     }
-
 
     public CommentsDTO updateComment(int id, CommentsDTO commentDetails) {
         return commentsRepository.findById(id).map(comment -> {

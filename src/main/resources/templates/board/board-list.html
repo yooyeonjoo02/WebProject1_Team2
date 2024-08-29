@@ -1,0 +1,55 @@
+<!-- 게시판 메인 페이지 -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>게시판 리스트</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}"> -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/board.css}">
+</head>
+<body>
+
+<!-- Header (if needed) -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<!-- Navigation -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- New Board Button -->
+<div class="form-group mt-3" style="position: fixed; top: 120px; left: 30px;">
+    <a href="/boards/create" class="btn btn-primary mb-3" style="background-color: #2F4F6F; color: white;">
+        새로운 게시판 생성
+    </a>
+</div>
+
+<!-- Board Cards -->
+<div th:if="${boardList != null}">
+    <div class="container mt-5" id="board-container">
+        <div th:each="board : ${boardList}">
+            <div class="card">
+                <a th:href="@{boards/{boardId}/posts(boardId=${board.boardId})}" class="card-link">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${board.brdName}">Board Title</h5>
+                        <p class="card-text" th:text="${board.brdIntro}">Board Content</p>
+                        <p class="card-text"> 수정일: <span th:text="${#temporals.format(board.brdDate, 'yyyy-MM-dd HH:mm')}"></span></p>
+                    </div>
+                </a>
+                <form th:action="@{/boards/{boardId}/delete(boardId=${board.boardId})}" method="post" style="display:inline;">
+                    <button type="submit" class="delete-button" onclick="return confirm('정말 이 게시판을 삭제하시겠습니까?');">
+                        삭제
+                    </button>
+                </form>
+                <a th:href="@{/boards/{boardId}/edit(boardId=${board.boardId})}" class="edit-button" onclick="return confirm('게시판을 수정하시겠습니까?');">수정</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
+

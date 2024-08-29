@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Fragment</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+</head>
+<body>
+<div th:fragment="header">
+    <header>
+        <div class="header-content">
+            <!-- 게시판 모음 아이콘 -->
+            <div class="menu-icon">
+                <a th:href="@{/boards}" title="게시판 모음">
+                    <img th:src="@{/images/menu-icon.png}" alt="Menu Icon" width="50" height="50">
+                </a>
+            </div>
+
+            <!-- 로고 -->
+            <div class="logo">
+                <h1><a href="/boards" style="color: white; text-decoration: none;">FitHub</a></h1>
+            </div>
+
+            <!-- 마이페이지 아이콘 -->
+            <div class="my-page-icon">
+                <a th:href="@{/users/profile}" title="My Page"> <!-- 링크 수정 -->
+                    <img th:src="@{/images/my-page-icon.png}" alt="User Icon" width="50" height="50">
+                </a>
+            </div>
+        </div>
+    </header>
+</div>
+</body>
+</html>

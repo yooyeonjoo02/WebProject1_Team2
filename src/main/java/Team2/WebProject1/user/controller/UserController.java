@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpSession;
+import Team2.WebProject1.posts.dto.PostDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -26,13 +27,23 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping
-    public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) {
+    // 회원가입 폼 페이지로 이동하는 메서드
+    @GetMapping("/register")
+    public String registerForm(Model model) {
+        model.addAttribute("user", new UserDTO());
+        return "user/register-form";  // 회원가입 폼 페이지
+    }
+
+    // 회원가입 처리
+    @PostMapping("/register")
+    public String createUser(@ModelAttribute("user") UserDTO userDTO, Model model) {
         try {
             UserDTO createdUser = userService.createUser(userDTO);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+            model.addAttribute("user", createdUser);
+            return "redirect:/users/login";  // 회원가입 후 로그인 페이지로 리디렉션
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            model.addAttribute("error", "이미 사용 중인 이메일입니다. 다른 이메일을 사용해주세요.");
+            return "user/register-form";  // 오류 시 다시 회원가입 폼으로 리디렉션
         }
     }
 
@@ -101,11 +112,41 @@ public class UserController {
     @GetMapping("/profile")
     public String userProfile(HttpSession session, Model model) {
         UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+
         if (loggedInUser != null) {
+            // 유저 정보 추가
             model.addAttribute("user", loggedInUser);
+
+            // 유저가 쓴 게시글 리스트 추가
+            List<PostDTO> userPosts = userService.getUserPosts(loggedInUser.getUsrId());
+            model.addAttribute("userPosts", userPosts);
+
             return "user/user-profile";  // 프로필 페이지
         } else {
             return "redirect:/users/login";  // 로그인되지 않은 경우 로그인 페이지로 리디렉션
+        }
+    }
+
+    @GetMapping("/edit")
+    public String editUserForm(HttpSession session, Model model) {
+        UserDTO loggedInUser = (UserDTO) session.getAttribute("loggedInUser");
+        if (loggedInUser != null) {
+            model.addAttribute("user", loggedInUser);
+            return "user/user-edit";
+        } else {
+            return "redirect:/users/login"; // 로그인되지 않은 경우 로그인 페이지로 리디렉션
+        }
+    }
+
+    @PostMapping("/edit")
+    public String updateUser(@ModelAttribute("user") UserDTO userDTO, HttpSession session, Model model) {
+        try {
+            UserDTO updatedUser = userService.updateUser(userDTO);
+            session.setAttribute("loggedInUser", updatedUser); // 업데이트된 유저 정보 세션에 저장
+            return "redirect:/users/profile"; // 프로필 페이지로 리디렉션
+        } catch (Exception e) {
+            model.addAttribute("error", "회원 정보 수정 중 오류가 발생했습니다.");
+            return "user/user-edit"; // 수정된 부분: 오류 발생 시에도 user-edit으로 리디렉션
         }
     }
 }

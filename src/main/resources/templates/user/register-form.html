@@ -3,10 +3,21 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Create User</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/user.css}">
 </head>
 <body>
-<h1>Create User</h1>
-<form th:action="@{/users}" th:object="${user}" method="post">
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<form th:action="@{/users/register}" th:object="${user}" method="post">
+	<h1>Create User</h1>
+
+	<!-- Error message display -->
+	<div th:if="${error}" style="color: red;">
+		<p th:text="${error}"></p>
+	</div>
+
 	<div>
 		<label for="usrEmail">Email:</label>
 		<input type="email" id="usrEmail" th:field="*{usrEmail}" required>

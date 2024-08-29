@@ -1,21 +1,21 @@
-package Team2.WebProject1.post.mapper;
-import Team2.WebProject1.post.dto.PostDTO;
-import Team2.WebProject1.post.entity.Post;
-import Team2.WebProject1.user.entity.User;
+package Team2.WebProject1.posts.mapper;
+
 import Team2.WebProject1.board.entity.Board;
+import Team2.WebProject1.posts.dto.PostDTO;
+import Team2.WebProject1.posts.entity.Post;
+import Team2.WebProject1.user.entity.User;
 
 public class PostMapper {
 
-    public static Post toEntity(PostDTO postDTO) {
+    public static Post toEntity(PostDTO postDTO, User user, Board board) {
         return Post.builder()
                 .postId(postDTO.getPostId())
                 .postName(postDTO.getPostName())
                 .postContent(postDTO.getPostContent())
                 .postDate(postDTO.getPostDate())
                 .postUpdated(postDTO.getPostUpdated())
-//                .postCreated(postDTO.getPostCreated())
-                .user(User.builder().usrId(postDTO.getUsrId()).build())  // usrId를 User로 변환
-                .board(Board.builder().boardId(postDTO.getBoardId()).build())
+                .user(user)
+                .board(board)
                 .build();
     }
 
@@ -26,9 +26,9 @@ public class PostMapper {
                 .postContent(post.getPostContent())
                 .postDate(post.getPostDate())
                 .postUpdated(post.getPostUpdated())
-//                .postCreated(post.getPostCreated())
-                .usrId(post.getUser().getUsrId())  // User에서 usrId만 가져옴
+                .usrId(post.getUser().getUsrId())
                 .boardId(post.getBoard().getBoardId())
+                .brdName(post.getBoard().getBrdName())
                 .build();
     }
 }

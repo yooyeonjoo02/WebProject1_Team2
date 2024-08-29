@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/user.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<form th:action="@{/users/edit}" th:object="${user}" method="post">
+	<h1>Edit User Profile</h1>
+	<!-- User ID hidden field -->
+	<input type="hidden" th:field="*{usrId}" />
+
+	<!-- Email field - read-only -->
+	<input type="email" th:field="*{usrEmail}" readonly="readonly" placeholder="Email" />
+
+	<!-- Other fields -->
+	<input type="password" th:field="*{usrPassword}" placeholder="Password" />
+	<input type="text" th:field="*{usrName}" placeholder="Name" />
+	<input type="text" th:field="*{usrPhone}" placeholder="Phone" />
+	<input type="text" th:field="*{usrSports}" placeholder="Sports" />
+
+	<button type="submit">Update</button>
+</form>
+</body>
+</html>

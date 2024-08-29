@@ -3,15 +3,36 @@
 <head>
 	<meta charset="UTF-8">
 	<title>User Profile</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/common.css}">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/user.css}">
 </head>
 <body>
-<h1>User Profile</h1>
-<p>Email: <span th:text="${user.usrEmail}"></span></p>
-<p>Name: <span th:text="${user.usrName}"></span></p>
-<p>Phone: <span th:text="${user.usrPhone}"></span></p>
-<p>Favorite Sport: <span th:text="${user.usrSports}"></span></p>
-<form th:action="@{/users/logout}" method="post">
-	<button type="submit">Logout</button>
-</form>
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="profile-container">
+	<h1>User Profile</h1>
+	<p>Email: <span th:text="${user.usrEmail}"></span></p>
+	<p>Name: <span th:text="${user.usrName}"></span></p>
+	<p>Phone: <span th:text="${user.usrPhone}"></span></p>
+	<p>Favorite Sport: <span th:text="${user.usrSports}"></span></p>
+
+	<h2>Your Posts</h2>
+	<ul>
+		<li th:each="post : ${userPosts}">
+			<a th:href="@{/posts/{postId}/comments/view2(postId=${post.postId})}" th:text="${post.postName}"></a>
+		</li>
+	</ul>
+
+	<div class="button-container">
+		<form th:action="@{/users/logout}" method="post">
+			<button type="submit">Logout</button>
+		</form>
+
+		<form th:action="@{/users/edit}" method="get">
+			<button type="submit">Edit Profile</button>
+		</form>
+	</div>
+</div>
 </body>
 </html>
