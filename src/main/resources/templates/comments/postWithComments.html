@@ -35,7 +35,7 @@
                     if (response.ok) {
                         return response.json();
                     } else {
-                        throw new Error('댓글 수정 실패');
+                        throw new Error('userID가 달라 수정권한이 없습니다');
                     }
                 })
                 .then(data => {
