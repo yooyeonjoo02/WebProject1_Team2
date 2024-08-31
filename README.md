@@ -58,9 +58,9 @@
 - 게시판 삭제: 사용자(user)가 자신이 생성한 게시판을 삭제할 수 있는 기능.
 
 ### 게시글 페이지
-<img src="img/post1.png" width="300" height="150">
-<img src="img/updatePost.png" width="300" height="150">
-<img src="img/newPost.png" width="300" height="150">
+<img src="img/post1.png" width="280" height="140">
+<img src="img/updatePost.png" width="280" height="140">
+<img src="img/newPost.png" width="280" height="140">
 
 - 게시글 생성 : 로그인한 사용자는 게시글을 새로 생성할 수 있다. 
 - 게시글 조회 : 사용자는 게시판에 존재하는 모든 게시글을 조회할 수 있다. 
