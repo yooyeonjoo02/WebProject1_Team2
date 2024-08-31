@@ -24,6 +24,8 @@
 ### 🔗 ERD
 <img src="./img/erd-diagram.png" width="450" height="450">
 
+### 🔗 와이어프레임
+
 ## 📌 주요 기능
 
 ### 사용자 페이지
