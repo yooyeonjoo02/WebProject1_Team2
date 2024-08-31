@@ -24,11 +24,6 @@
 ### 🔗 ERD
 <img src="./img/erd-diagram.png" width="450" height="450">
 
-###  의존 라이브러리
-알겠습니다. 설명 없이 의존 라이브러리만 정리해서 제공하겠습니다:
-
----
-
 ### 프로젝트 의존 라이브러리
 
 1. `org.springframework.boot:spring-boot-starter-thymeleaf`
