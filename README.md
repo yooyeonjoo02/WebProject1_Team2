@@ -41,10 +41,10 @@
 
 ### 사용자 페이지
 
-<img src="./img/login_page.PNG" width="200" height="100">
-<img src="./img/profile_page.PNG" width="200" height="100">
-<img src="./img/edit_page.PNG" width="200" height="100">
-<img src="./img/register_page.PNG" width="200" height="100">
+<img src="./img/login_page.png" width="200" height="100">
+<img src="./img/profile_page.png" width="200" height="100">
+<img src="./img/edit_page.png" width="200" height="100">
+<img src="./img/register_page.png" width="200" height="100">
 
 - 로그인 기능 : 세션을 이용한 로그인을 구현하여 로그인 페이지에서 등록된 이메일과 비밀변호를 입력하고 로그인를 할 수 있다.
 - 로그아웃 기능 : 마이페이지에 있는 로그아웃 버튼을 통해 로그인 상태를 해제할 수 있다.
