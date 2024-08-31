@@ -66,7 +66,7 @@
 - 댓글 작성 : 댓글 페이지 옆에 등록 버튼을 눌러 댓글을 작성 가능하다.
 <img src="./img/erd-diagram.png" width="450" height="450">
 - 댓글 조회 :  게시글 조회와 함께 댓글 조회도 가능하다. 해당 페이지에는 댓글의 내용과 댓글을 작성한 user의 이름이 나타난다. 
-<img src="./img/erd-diagram.png" width="450" height="450">
+<img src="./img/webpage1.PNG" width="450" height="450">
 - 댓글 수정 : 해당 댓글이 본인이 작성한 댓글일 경우(UserID가 동일) 댓글 수정이 가능하다. 수정 버튼을 누르면 숨겨진 수정 폼이 나타나 댓글 수정이 가능하다.
 <img src="./img/erd-diagram.png" width="450" height="450">
 - 댓글 삭제 : 해당 댓글이 본인이 작성한 댓글일 경우(UserID가 동일) 댓글 삭제가 가능하다. 비동기 방식으로 fetch 함수를 사용해 새로고침하지않아도 삭제된 것을 바로 확인가능하다.
