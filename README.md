@@ -24,7 +24,23 @@
 ### 🔗 ERD
 <img src="./img/erd-diagram.png" width="450" height="450">
 
-### 🔗 와이어프레임
+###  의존 라이브러리
+알겠습니다. 설명 없이 의존 라이브러리만 정리해서 제공하겠습니다:
+
+---
+
+### 프로젝트 의존 라이브러리
+
+1. `org.springframework.boot:spring-boot-starter-thymeleaf`
+2. `org.springframework.boot:spring-boot-starter-data-jpa`
+3. `org.springframework.boot:spring-boot-starter-jdbc`
+4. `org.springframework.boot:spring-boot-starter-web`
+5. `org.projectlombok:lombok`
+6. `org.springframework.boot:spring-boot-devtools`
+7. `com.h2database:h2`
+8. `org.springframework.boot:spring-boot-configuration-processor`
+9. `org.junit.platform:junit-platform-launcher`
+10. `org.springframework.boot:spring-boot-starter-test`
 
 ## 📌 주요 기능
 
