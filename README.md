@@ -65,7 +65,7 @@
 ### 댓글
 
 
-<img src="./img/webpage1.PNG" width="650" height="200">
+<img src="./img/webpage1.PNG" width="600" height="200">
 
 - 댓글 작성 : 댓글 페이지 옆에 등록 버튼을 눌러 댓글을 작성 가능하다.
 - 댓글 조회 :  게시글 조회와 함께 댓글 조회도 가능하다. 해당 페이지에는 댓글의 내용과 댓글을 작성한 user의 이름이 나타난다. 
