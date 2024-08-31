@@ -62,7 +62,7 @@
 - 게시글 수정
 - 게시글 삭제
 
-### 댓글
+### 댓글 페이지
 
 
 <img src="./img/webpage_comment.PNG" width="800" height="400">
